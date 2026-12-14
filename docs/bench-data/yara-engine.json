@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "scope": "Windows x64, isolated classic YARA 4.5.2 from the pinned DiE XYara sources versus BinaryFacet YARA-X 1.24.0. Not a GUI or end-to-end CLI benchmark.",
+  "rules": 16,
+  "xyara_commit": "4b67cb558ac1e6164ec9a4f4f9efa046f7ce8e0d",
+  "workload": "16 data-only header fixtures with 16 nonmatching controls, then four 4 MiB buffers (text, seeded noise, PDF marker, combined RIFF/Tar markers).",
+  "comparison": "Full ordered hit records, including rule metadata and every location, compared separately with the deployed CLI and the classic oracle. No input was executed.",
+  "measurement": "8 alternating pairs in fresh release processes. First compile includes first engine initialization and reading source; filesystem caches not flushed. Warm batches follow one untimed scan of each file. Timeout 60 seconds. Both count matches and hash all offsets and lengths; Rust also constructs ordinary owned reports. Process launch, fixture reads, and JSON output are not timed.",
+  "reproduce": [
+    "python -I -B tools/yara_formats_compare.py --prepare-classic path/to/xyara.zip",
+    "python -I -B tools/yara_formats_compare.py --prepare-rust",
+    "python -I -B tools/yara_formats_compare.py --cli target/release/binaryfacet.exe --rounds 8"
+  ],
+  "suite": "public-formats",
+  "files": {
+    "formats.yar": "5ed23b8c2852c2464b417ef12a9afdfaafc2acc085646fa060fed06dcef886e8"
+  },
+  "root_count": 1,
+  "differences": [],
+  "scans": 36,
+  "classic_warnings": 0,
+  "rust_warnings": 0,
+  "classic_callbacks": 576,
+  "classic_matches": 19,
+  "rust_matches": 19,
+  "classic_patterns": 21,
+  "rust_patterns": 21,
+  "details": {
+    "00.bin": {
+      "classic_sha256": "0d4cb9b0a96199e2e302c3693a41881cc3c39b99b47d90e37015b31f419a7ca1",
+      "classic_ids": [
+        "formats:Format_ELF"
+      ],
+      "rust_sha256": "0d4cb9b0a96199e2e302c3693a41881cc3c39b99b47d90e37015b31f419a7ca1",
+      "rust_ids": [
+        "formats:Format_ELF"
+      ]
+    },
+    "01.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "02.bin": {
+      "classic_sha256": "eb65607ac10e9e9e75b30d3c30206687c6954f3a1a348be5efe6a3f34e0f2024",
+      "classic_ids": [
+        "formats:Format_Dex"
+      ],
+      "rust_sha256": "eb65607ac10e9e9e75b30d3c30206687c6954f3a1a348be5efe6a3f34e0f2024",
+      "rust_ids": [
+        "formats:Format_Dex"
+      ]
+    },
+    "03.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "04.bin": {
+      "classic_sha256": "0c4c8412b267e246b9ad0ef4be9c6eebeb9e929a53f6d6b60a30db16af79223a",
+      "classic_ids": [
+        "formats:Format_WebAssembly"
+      ],
+      "rust_sha256": "0c4c8412b267e246b9ad0ef4be9c6eebeb9e929a53f6d6b60a30db16af79223a",
+      "rust_ids": [
+        "formats:Format_WebAssembly"
+      ]
+    },
+    "05.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "06.bin": {
+      "classic_sha256": "58f6904c327cec216b8d003e5144f94fc78e0f892babb3d152bad67809c0fd98",
+      "classic_ids": [
+        "formats:Format_ZIP"
+      ],
+      "rust_sha256": "58f6904c327cec216b8d003e5144f94fc78e0f892babb3d152bad67809c0fd98",
+      "rust_ids": [
+        "formats:Format_ZIP"
+      ]
+    },
+    "07.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "08.bin": {
+      "classic_sha256": "e663cc4b07cc250e92e3ab9b83ae9d5627138921f50f343723f8af503a7b9375",
+      "classic_ids": [
+        "formats:Format_Gzip"
+      ],
+      "rust_sha256": "e663cc4b07cc250e92e3ab9b83ae9d5627138921f50f343723f8af503a7b9375",
+      "rust_ids": [
+        "formats:Format_Gzip"
+      ]
+    },
+    "09.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "10.bin": {
+      "classic_sha256": "b67cceb921a704694710de2a7bfac8db4fbcd8f61e750e9da0d42e277d6671e7",
+      "classic_ids": [
+        "formats:Format_XZ"
+      ],
+      "rust_sha256": "b67cceb921a704694710de2a7bfac8db4fbcd8f61e750e9da0d42e277d6671e7",
+      "rust_ids": [
+        "formats:Format_XZ"
+      ]
+    },
+    "11.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "12.bin": {
+      "classic_sha256": "226d58c3d4b48a4b82c5ea682af991d3ae0230e4ac0b16062a63978651a2261a",
+      "classic_ids": [
+        "formats:Format_Bzip2"
+      ],
+      "rust_sha256": "226d58c3d4b48a4b82c5ea682af991d3ae0230e4ac0b16062a63978651a2261a",
+      "rust_ids": [
+        "formats:Format_Bzip2"
+      ]
+    },
+    "13.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "14.bin": {
+      "classic_sha256": "a7b3916ef0da1220b31882192b39f17778387f934e00269dff14d0a9b88c35e2",
+      "classic_ids": [
+        "formats:Format_7z"
+      ],
+      "rust_sha256": "a7b3916ef0da1220b31882192b39f17778387f934e00269dff14d0a9b88c35e2",
+      "rust_ids": [
+        "formats:Format_7z"
+      ]
+    },
+    "15.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "16.bin": {
+      "classic_sha256": "ea5c38462fdb874ba94b0237d6429df0856c3c12dde8dd7d290d87b8c7ff32d2",
+      "classic_ids": [
+        "formats:Format_SQLite3"
+      ],
+      "rust_sha256": "ea5c38462fdb874ba94b0237d6429df0856c3c12dde8dd7d290d87b8c7ff32d2",
+      "rust_ids": [
+        "formats:Format_SQLite3"
+      ]
+    },
+    "17.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "18.bin": {
+      "classic_sha256": "4657cc64bd6fe504b9764659001e430d66ec6e5e068b18940def3c1bcd78a4af",
+      "classic_ids": [
+        "formats:Format_PDF"
+      ],
+      "rust_sha256": "4657cc64bd6fe504b9764659001e430d66ec6e5e068b18940def3c1bcd78a4af",
+      "rust_ids": [
+        "formats:Format_PDF"
+      ]
+    },
+    "19.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "20.bin": {
+      "classic_sha256": "c54bf094ec2c48e6442e6e1ca823fba18194d6177832394093e75a32ebdf48b7",
+      "classic_ids": [
+        "formats:Format_PNG"
+      ],
+      "rust_sha256": "c54bf094ec2c48e6442e6e1ca823fba18194d6177832394093e75a32ebdf48b7",
+      "rust_ids": [
+        "formats:Format_PNG"
+      ]
+    },
+    "21.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "22.bin": {
+      "classic_sha256": "993685c1cd600b5cd64928f356d089a1965b50d6319b2cb346abd05d2edb8edf",
+      "classic_ids": [
+        "formats:Format_GIF"
+      ],
+      "rust_sha256": "993685c1cd600b5cd64928f356d089a1965b50d6319b2cb346abd05d2edb8edf",
+      "rust_ids": [
+        "formats:Format_GIF"
+      ]
+    },
+    "23.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "24.bin": {
+      "classic_sha256": "ab3a20d8b5bf08f24bc6adcfafcfc9e9574b2e8dbdce635026f1fbf36314ee46",
+      "classic_ids": [
+        "formats:Format_JPEG"
+      ],
+      "rust_sha256": "ab3a20d8b5bf08f24bc6adcfafcfc9e9574b2e8dbdce635026f1fbf36314ee46",
+      "rust_ids": [
+        "formats:Format_JPEG"
+      ]
+    },
+    "25.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "26.bin": {
+      "classic_sha256": "ec99f8f9415d0a8387d8be30fcb028b369a7e9cfd899be854246e4b4c2c77e9c",
+      "classic_ids": [
+        "formats:Format_RIFF"
+      ],
+      "rust_sha256": "ec99f8f9415d0a8387d8be30fcb028b369a7e9cfd899be854246e4b4c2c77e9c",
+      "rust_ids": [
+        "formats:Format_RIFF"
+      ]
+    },
+    "27.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "28.bin": {
+      "classic_sha256": "4f65795ab6f0c26ee395aa1aec2edb58ff785a5c367c65cab4e5bf3e1f674fe7",
+      "classic_ids": [
+        "formats:Format_Tar"
+      ],
+      "rust_sha256": "4f65795ab6f0c26ee395aa1aec2edb58ff785a5c367c65cab4e5bf3e1f674fe7",
+      "rust_ids": [
+        "formats:Format_Tar"
+      ]
+    },
+    "29.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "30.bin": {
+      "classic_sha256": "5f3de3a99dc4a62ba5acf1f74390b5ecc403317bed1fc17bf573e5283f0469b2",
+      "classic_ids": [
+        "formats:Format_PE"
+      ],
+      "rust_sha256": "5f3de3a99dc4a62ba5acf1f74390b5ecc403317bed1fc17bf573e5283f0469b2",
+      "rust_ids": [
+        "formats:Format_PE"
+      ]
+    },
+    "31.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "32.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "33.bin": {
+      "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "classic_ids": [],
+      "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rust_ids": []
+    },
+    "34.bin": {
+      "classic_sha256": "4657cc64bd6fe504b9764659001e430d66ec6e5e068b18940def3c1bcd78a4af",
+      "classic_ids": [
+        "formats:Format_PDF"
+      ],
+      "rust_sha256": "4657cc64bd6fe504b9764659001e430d66ec6e5e068b18940def3c1bcd78a4af",
+      "rust_ids": [
+        "formats:Format_PDF"
+      ]
+    },
+    "35.bin": {
+      "classic_sha256": "ec69d4b8311a1da78c512b33e525907b4ecae9e932249d5bdf6b5d715490f166",
+      "classic_ids": [
+        "formats:Format_Tar",
+        "formats:Format_RIFF"
+      ],
+      "rust_sha256": "ec69d4b8311a1da78c512b33e525907b4ecae9e932249d5bdf6b5d715490f166",
+      "rust_ids": [
+        "formats:Format_Tar",
+        "formats:Format_RIFF"
+      ]
+    }
+  },
+  "outcome": "identical-on-fixtures",
+  "cli_sha256": "66308bfc4bb87eb4dd9cd0bc1e5c40115c2583454a44d4902decaef69c948aba",
+  "xyara_sha256": "83be82e30ffba08e5c8034ac2eeb9263378aa907e8a1fe6194c663db99415dfd",
+  "inputs": {
+    "00.bin": "52f7647111e89183d937e6ff4e1a76237ea392df361853b66805f04eb82b15b2",
+    "01.bin": "f3e62ca8dff3c378469e50cff79da3beaf6985c52d267887e764552f9aa392ee",
+    "02.bin": "16ac39cfb9aa81b5f701d5a2568e18aea80f75c996dd4c846fd245f1f1603078",
+    "03.bin": "dafc23e3942497dfd2a8b1979cca98ba5413aa074d9d3f8e4e51a5be7841ecdc",
+    "04.bin": "9690285931c1ab08ecd1b82ad96c6e1b97ca1f32002614fee66a6fd985822446",
+    "05.bin": "6e487da3b100575bf4e1cba0a74a1d824321939fd202740d8e719f6ba7855281",
+    "06.bin": "6814e51ba383837c14a7d4fbfbe8d1d1b1cd6b30e2387baf67f65e2401fecaad",
+    "07.bin": "20ace96cc06b4adf949a1e24726dd0e4d82ded1ee2c522f5e8a46b18a953cdcb",
+    "08.bin": "c50b617f302366764da0f257ed3ecd6ed6cd6429f44649a437d1b498333c4e3c",
+    "09.bin": "8ca0c6a5c020f280fff1baa81daa174a1cfe22596e73725810189555fece1e8f",
+    "10.bin": "47fc4db4b31dd6c6c872869ffa28554c2ee9823720af6c506b1c816f7b2d9ec3",
+    "11.bin": "91f3a2d1f224be9635fa699018e2c3b4f732af0063e0935320d9ebae8b266f9f",
+    "12.bin": "dd917670a65e8ee14e71e2fd9184d79f6b67a9453d4888b246ae44036c282d2d",
+    "13.bin": "00eb418c99c66267caca6ac4fd45a4aeb40d8ef44d81dd4d2eab5ce87833108a",
+    "14.bin": "25a120df24aab195f36787c5b3a3b65bc14563852d63c89e5770f8be35ab7212",
+    "15.bin": "a366a4d0ae52218c8c9fc8cf58a42c7d1c81be61641770ee6645df9f54fb188d",
+    "16.bin": "0bf9d2b19705009c5af680377a30019f06f47e6ff8da39e13ac7e6f952ce73f7",
+    "17.bin": "106881d6b343b2ef94bd501ceb4e96e845b7485010f310e0aabb722c90d9c8a7",
+    "18.bin": "cf9c2d29f31449ddab0f8aa867e8035484f8c121c2fd9ba2319783b237da4c9d",
+    "19.bin": "cc140468a176065dd239621a66a181b4938d23fb3abf982d9113e87530a03815",
+    "20.bin": "0cb06197f4d1bc2eb2efe115232b6dba319524742d8732c5ce056a77c60ee67e",
+    "21.bin": "c71446641cf5c7599ed0561b997262d4c41389bc4e01ced7b5e5f5d3a966fe6a",
+    "22.bin": "7026c1663c33519fb3aa595d12e75991b72489b07893c292a0f1bcb4c2b853a6",
+    "23.bin": "37e8516decda9df54960c0e048f7084bc9329c747836bfb373b320e1666d96ed",
+    "24.bin": "c8c8b5a71f2e98eff4e2342344c3f75e9374d25c153eec8da0cb5be01beae9d9",
+    "25.bin": "bb0d11be9d74506d385b24279b5fbaaf5052898c9bebc4cd2b16bd2d4db7cb77",
+    "26.bin": "e070cfcef7264a385a2b373b4e53316ab76a329a6071de3c30ad45be14759d27",
+    "27.bin": "50f91755e75dc89c95384b5111e78f53a6f67edcdc2c24cb23abe5e6ae670e1a",
+    "28.bin": "5a692255a17e9ede0d287fd8e7ada96b81f2ed955ee60b66f37e1b9911209a98",
+    "29.bin": "1ee365d7c665432bde090f0cc0209d93c2c2c1024e542038212e07d868a37ef2",
+    "30.bin": "3875d11c8c261b5737d780e4ffe1d5b3d79d52984ef489786327456dab28d1b3",
+    "31.bin": "f85ee9e9159a8c33e95ba9ff0ef36a06feda9f5359ae545b5afc33581f04d17f",
+    "32.bin": "39e162161dcb099510370d19e6f91d05c608b5e09cce255cca751d1bcd558cda",
+    "33.bin": "7a29fc953cf5ebadbc479e1b6a9d83bd8d558ca2916b5c88ad153d4c7f56e940",
+    "34.bin": "897e502059a76daefa8e931c50a8b3197ee9819ab2cafc1ba37e9be5eebf69ad",
+    "35.bin": "c3ced5eb49b4149f9fec1ba56e4ed7d4fa6207269b7236f1ada157df18400c67"
+  },
+  "timing": {
+    "scope": "in-memory engine, not GUI/CLI; first compile includes rule IO",
+    "small": "32 x 1024 bytes repeated 32 times",
+    "large": "4 x 4 MiB",
+    "columns": [
+      "elapsed_ns",
+      "matches",
+      "locations",
+      "location_checksum"
+    ],
+    "sha256": {
+      "classic_4_5_2": "db0148cddbac07a5c7089cbe8d7a5829786d70cc653aa28d872fcf327eebea71",
+      "binaryfacet": "c11ffe0558638bf80e17a3a68e00dac5a02f33bee0e17268206dc6fbe87f086c"
+    },
+    "order": "alternating, classic first",
+    "medians": {
+      "classic_4_5_2": {
+        "first_compile_ms": 0.5944,
+        "small_us_per_file": 60.3818359375,
+        "large_ms_per_16MiB": 24.30155
+      },
+      "binaryfacet": {
+        "first_compile_ms": 6.68755,
+        "small_us_per_file": 20.091259765625,
+        "large_ms_per_16MiB": 0.95665
+      }
+    },
+    "samples": {
+      "classic_4_5_2": [
+        {
+          "compile_ns": 637800,
+          "small": [
+            62297100,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24240600,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 588500,
+          "small": [
+            63025400,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24689800,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 588900,
+          "small": [
+            61842700,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24164600,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 597700,
+          "small": [
+            61430700,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24721000,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 606300,
+          "small": [
+            61754200,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24362500,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 583600,
+          "small": [
+            62295600,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24229000,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 597100,
+          "small": [
+            61819300,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24399400,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 591700,
+          "small": [
+            61779500,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            24239500,
+            3,
+            4,
+            2403202672613913
+          ]
+        }
+      ],
+      "binaryfacet": [
+        {
+          "compile_ns": 8346000,
+          "small": [
+            20095400,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            943300,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6655400,
+          "small": [
+            20697400,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            1018300,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6719700,
+          "small": [
+            22972400,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            956700,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6521500,
+          "small": [
+            20090500,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            897800,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6987900,
+          "small": [
+            20449500,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            956600,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6498500,
+          "small": [
+            21009900,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            1073300,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6631000,
+          "small": [
+            20411200,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            991800,
+            3,
+            4,
+            2403202672613913
+          ]
+        },
+        {
+          "compile_ns": 6734300,
+          "small": [
+            22059600,
+            512,
+            544,
+            15553705310969862144
+          ],
+          "large": [
+            923600,
+            3,
+            4,
+            2403202672613913
+          ]
+        }
+      ]
+    }
+  }
+}

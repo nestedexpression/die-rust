@@ -1,0 +1,42 @@
+[
+  {
+    "label": "ELF64 signature scan",
+    "die_ms": 378.344,
+    "binaryfacet_ms": 33.508
+  },
+  {
+    "label": "PNG signature scan",
+    "die_ms": 376.789,
+    "binaryfacet_ms": 24.951
+  },
+  {
+    "label": "Six generic binaries",
+    "die_ms": 1206.243,
+    "binaryfacet_ms": 695.246
+  },
+  {
+    "label": "32 MiB file info",
+    "die_ms": 20.171999999999997,
+    "binaryfacet_ms": 12.38925
+  },
+  {
+    "label": "32 MiB entropy",
+    "die_ms": 81.33494999999999,
+    "binaryfacet_ms": 27.4907
+  },
+  {
+    "label": "32 MiB, seven hashes",
+    "die_ms": 887.85575,
+    "binaryfacet_ms": 114.45665
+  },
+  {
+    "label": "Desktop launch → Hex, 1 KiB Binary",
+    "die_ms": 546.91,
+    "binaryfacet_ms": 489.826
+  },
+  {
+    "label": "Desktop launch → Hex, 16 MiB Binary",
+    "die_ms": 550.399,
+    "binaryfacet_ms": 634.591
+  }
+]

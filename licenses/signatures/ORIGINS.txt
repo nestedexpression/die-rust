@@ -1,0 +1,26 @@
+Detection database: upstream notices
+
+The JavaScript files under db/ are based on the Detect It Easy database:
+https://github.com/horsicq/Detect-It-Easy/tree/fee4b3d2be53fae7703ec64831b9102362f840fe/db
+See LICENSE-Die-upstream.txt and the notices in each retained source file,
+including the DosX notice in PE/__GenericHeuristicAnalysis_By_DosX.7.sg.
+The database distributed here may be a subset. Its contents and third-party
+notices do not automatically apply to separately downloaded rule packs.
+
+Several files explicitly credit Nauz File Detector (NFD) and Formats.
+The following pinned engine dependencies carry identical notices, reproduced
+once as horsicq-nfd-formats.txt:
+https://github.com/horsicq/SpecAbstract/blob/c83572ade1b656ee6b7f22d1906028ef2f7cc303/LICENSE
+https://github.com/horsicq/Formats/blob/1dd7191d2d982315c966bef47941a2cf9c196ea3/LICENSE
+https://github.com/horsicq/StaticScan/blob/fcdcb25b16d0e0c6b2f82c2b270b2a3d58c1e11d/LICENSE
+
+The upstream parser helpers in db/vgmcodingutils credit vgmstream.
+See vgmstream-COPYING.txt for its ISC-style notice, taken verbatim from:
+https://github.com/vgmstream/vgmstream/blob/428af107c47f2ec6e36a4b3de46b782472f77d4f/COPYING
+This pins the notice, not the exact version used by the original port.
+
+These pinned upstream modules are references for the Rust script bindings.
+The respective notices are included here:
+XDEX-LICENSE.txt: https://github.com/horsicq/XDEX/blob/faa30c5bc7f53bc0f7f88dd2193e1f180843f275/LICENSE
+XScanEngine-LICENSE.txt: https://github.com/horsicq/XScanEngine/blob/3555050c8943abcea606958218b269add9042d49/LICENSE
+die_script-LICENSE.txt: https://github.com/horsicq/die_script/blob/f50d3daba134212cf6f1f99bd3aca1094d238062/LICENSE

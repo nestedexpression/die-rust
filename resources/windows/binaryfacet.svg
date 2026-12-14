@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="BinaryFacet">
+  <polygon fill="#111b30" points="11,3 53,3 61,11 61,53 53,61 11,61 3,53 3,11"/>
+  <polygon fill="#4dcbe5" points="32,11 51,22 32,34 13,22"/>
+  <polygon fill="#80e5c4" points="13,25 30,36 30,53 13,42"/>
+  <polygon fill="#3570b7" points="33,36 51,25 51,42 33,53"/>
+</svg>

@@ -1,0 +1,1978 @@
+{
+  "cases": {
+    "edge/bad-layout": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "bad",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: --format requires text (default), json, xml, csv, or tsv\r\n"
+    },
+    "edge/bad-member": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "Hash#Blah",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Hash\": \"\"\r\n    }\r\n}\r\n\r\n"
+    },
+    "edge/bad-struct": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "bogus",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": \"\"\r\n}\r\n\r\n"
+    },
+    "edge/createtest-incomplete": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--createtest",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: --addtest requires <filename> <detect_string> <directory>\r\n"
+    },
+    "edge/empty-layout": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format=",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: --format requires text (default), json, xml, csv, or tsv\r\n"
+    },
+    "edge/end-of-options": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--",
+        "-leading.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "edge/layout-case": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "JSON",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: --format requires text (default), json, xml, csv, or tsv\r\n"
+    },
+    "edge/missing": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "nothing.here"
+      ],
+      "code": 1,
+      "stderr": "",
+      "stdout": "Cannot find: nothing.here\r\n"
+    },
+    "edge/missing-custom": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-C",
+        "MISSING",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "edge/missing-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "nothing.here"
+      ],
+      "code": 1,
+      "stderr": "",
+      "stdout": "Cannot find: nothing.here\r\n"
+    },
+    "edge/missing-unicode": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "no-such-éñü.txt"
+      ],
+      "code": 1,
+      "stderr": "",
+      "stdout": "Cannot find: no-such-éñü.txt\r\n"
+    },
+    "edge/mixed": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "-x",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: select only one result format\r\n"
+    },
+    "edge/mixed-cluster": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ct",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: select only one result format\r\n"
+    },
+    "edge/mixed-format": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "json",
+        "-j",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "",
+      "stdout": "Error: select only one result format\r\n"
+    },
+    "edge/no-files": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "empty-folder"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "edge/quoted-path": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "quoted text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "edge/unknown-force": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-F",
+        "not-a-format",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "entropy/entropy-over-info": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-i",
+        "-e",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Total 4.11234: not packed\r\n  0|Text content|0|212|4.11234: not packed\r\n"
+    },
+    "entropy/entropy-over-struct": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-e",
+        "-S",
+        "Hash",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Total 4.11234: not packed\r\n  0|Text content|0|212|4.11234: not packed\r\n"
+    },
+    "entropy/pe": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ej",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"records\": [\r\n        {\r\n            \"entropy\": 0.6040354655889694,\r\n            \"name\": \"Header\",\r\n            \"offset\": 0,\r\n            \"size\": 512,\r\n            \"status\": \"not packed\"\r\n        },\r\n        {\r\n            \"entropy\": 0.25686502604825584,\r\n            \"name\": \"Section (1) [\\\".rdata\\\"]\",\r\n            \"offset\": 512,\r\n            \"size\": 512,\r\n            \"status\": \"not packed\"\r\n        }\r\n    ],\r\n    \"status\": \"not packed\",\r\n    \"total\": 0.4624671161538781\r\n}\r\n"
+    },
+    "entropy/png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--entropy",
+        "--json",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"records\": [\r\n        {\r\n            \"entropy\": 3.121706277574313,\r\n            \"name\": \"IHDR\",\r\n            \"offset\": 8,\r\n            \"size\": 25,\r\n            \"status\": \"not packed\"\r\n        },\r\n        {\r\n            \"entropy\": 3.2660562582833674,\r\n            \"name\": \"pHYs\",\r\n            \"offset\": 33,\r\n            \"size\": 21,\r\n            \"status\": \"not packed\"\r\n        },\r\n        {\r\n            \"entropy\": 7.984309615450513,\r\n            \"name\": \"IDAT\",\r\n            \"offset\": 54,\r\n            \"size\": 26063,\r\n            \"status\": \"packed\"\r\n        },\r\n        {\r\n            \"entropy\": 2.9182958340544896,\r\n            \"name\": \"IEND\",\r\n            \"offset\": 26117,\r\n            \"size\": 12,\r\n            \"status\": \"not packed\"\r\n        }\r\n    ],\r\n    \"status\": \"packed\",\r\n    \"total\": 7.9842104402231\r\n}\r\n"
+    },
+    "entropy/text": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-e",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Total 4.11234: not packed\r\n  0|Text content|0|212|4.11234: not packed\r\n"
+    },
+    "entropy/text-csv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ec",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "0;Text content;0;212;4.11234;not packed\r\n"
+    },
+    "entropy/text-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ej",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"records\": [\r\n        {\r\n            \"entropy\": 4.112342097856778,\r\n            \"name\": \"Text content\",\r\n            \"offset\": 0,\r\n            \"size\": 212,\r\n            \"status\": \"not packed\"\r\n        }\r\n    ],\r\n    \"status\": \"not packed\",\r\n    \"total\": 4.112342097856778\r\n}\r\n"
+    },
+    "entropy/text-tsv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-et",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "0\tText content\t0\t212\t4.11234\tnot packed\r\n"
+    },
+    "entropy/text-xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ex",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "\r\n<fileentropy total=\"4.112342097856778\" status=\"not packed\">\r\n    <record name=\"Text content\" offset=\"0\" size=\"212\" entropy=\"4.112342097856778\" status=\"not packed\"/>\r\n</fileentropy>"
+    },
+    "info/check-format": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "Check format",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": \"\"\r\n}\r\n\r\n"
+    },
+    "info/elf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ij",
+        "elf64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Info\": {\r\n            \"Architecture\": \"AMD64\",\r\n            \"Endianness\": \"LE\",\r\n            \"Extension\": \"elf\",\r\n            \"File name\": \"{FIXTURES_POSIX}/elf64.bin\",\r\n            \"File type\": \"ELF64\",\r\n            \"MIME\": \"application/x-elf\",\r\n            \"Mode\": \"64-bit\",\r\n            \"Operation system\": \"Unix(0)\",\r\n            \"Size\": \"64\",\r\n            \"String\": \"ELF64\",\r\n            \"Type\": \"REL\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/entropy": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "Entropy",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Entropy\": \"4.11234\"\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/hash": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "Hash",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Hash\": {\r\n            \"MD4\": \"2bd338c38bedc8c1213d734d8782307a\",\r\n            \"MD5\": \"2f65265d6ca3ee6d2c02f4642efe955f\",\r\n            \"SHA1\": \"9e8ad1f54f8f80749743627a210faae3886dd94a\",\r\n            \"SHA224\": \"7684a54df313437c86e82bcf0663e25654a98b51ea9b8c3c74fa1ae8\",\r\n            \"SHA256\": \"c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9\",\r\n            \"SHA384\": \"d3684869dff743b82bc1bd827800d4020d3b096afbbc04165fd8eb814dafd01c1f42b724e3e03cacdd8848a0e6bfab42\",\r\n            \"SHA512\": \"e0a30c67115426fdcb718fa1c7735ce7384b8555ab7caaf65edbc33db05d744bcf131d29db6049b6e4251e2ceb4f825b262d83423d71bad0d0f35d96b125aa3d\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/md5": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-S",
+        "Hash#MD5",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Hash: \r\n    MD5: 2f65265d6ca3ee6d2c02f4642efe955f\r\n\r\n"
+    },
+    "info/md5-csv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-cS",
+        "Hash#MD5",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Hash;\r\nMD5;2f65265d6ca3ee6d2c02f4642efe955f\r\n\r\n"
+    },
+    "info/md5-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "Hash#MD5",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Hash\": {\r\n            \"MD5\": \"2f65265d6ca3ee6d2c02f4642efe955f\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/md5-tsv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-tS",
+        "Hash#MD5",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Hash\t\r\nMD5\t2f65265d6ca3ee6d2c02f4642efe955f\r\n\r\n"
+    },
+    "info/md5-xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-xS",
+        "Hash#MD5",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "\r\n<data>\r\n    <record name=\"Hash\">\r\n        <record name=\"MD5\" value=\"2f65265d6ca3ee6d2c02f4642efe955f\"/>\r\n    </record>\r\n</data>\r\n"
+    },
+    "info/mime": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jS",
+        "Info#MIME",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Info\": {\r\n            \"MIME\": \"text/plain\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/pe": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ij",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Info\": {\r\n            \"Architecture\": \"I386\",\r\n            \"Endianness\": \"LE\",\r\n            \"Extension\": \"dll\",\r\n            \"File name\": \"{FIXTURES_POSIX}/pe32.bin\",\r\n            \"File type\": \"PE32\",\r\n            \"MIME\": \"application/x-msdos-program\",\r\n            \"Mode\": \"32-bit\",\r\n            \"Operation system\": \"Windows(XP)\",\r\n            \"Size\": \"1024\",\r\n            \"String\": \"PE32\",\r\n            \"Type\": \"DLL\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-i",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Info: \r\n    File name: {FIXTURES_POSIX}/png.png\r\n    Size: 26129\r\n    File type: PNG\r\n    String: PNG[789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\r\n    Extension: png\r\n    Info: 789x90, 8 bits, RGBA, pHYs: 7200x7200 meter\r\n    MIME: image/png\r\n\r\n"
+    },
+    "info/png-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--info",
+        "-j",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Info\": {\r\n            \"Extension\": \"png\",\r\n            \"File name\": \"{FIXTURES_POSIX}/png.png\",\r\n            \"File type\": \"PNG\",\r\n            \"Info\": \"789x90, 8 bits, RGBA, pHYs: 7200x7200 meter\",\r\n            \"MIME\": \"image/png\",\r\n            \"Size\": \"26129\",\r\n            \"String\": \"PNG[789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/struct-over-info": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ijS",
+        "Hash#MD5",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Hash\": {\r\n            \"MD5\": \"2f65265d6ca3ee6d2c02f4642efe955f\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/text": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-i",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Info: \r\n    File name: {FIXTURES_POSIX}/text.txt\r\n    Size: 212\r\n    File type: Text\r\n    String: Text(ASCII)\r\n    Extension: txt\r\n    Version: ASCII\r\n    MIME: text/plain\r\n\r\n"
+    },
+    "info/text-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ij",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Info\": {\r\n            \"Extension\": \"txt\",\r\n            \"File name\": \"{FIXTURES_POSIX}/text.txt\",\r\n            \"File type\": \"Text\",\r\n            \"MIME\": \"text/plain\",\r\n            \"Size\": \"212\",\r\n            \"String\": \"Text(ASCII)\",\r\n            \"Version\": \"ASCII\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "info/zip": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ij",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"data\": {\r\n        \"Info\": {\r\n            \"Extension\": \"zip\",\r\n            \"File name\": \"{FIXTURES_POSIX}/archive.zip\",\r\n            \"File type\": \"ZIP\",\r\n            \"MIME\": \"application/zip\",\r\n            \"Size\": \"334\",\r\n            \"String\": \"ZIP(2.0)[Store]\",\r\n            \"Version\": \"2.0\"\r\n        }\r\n    }\r\n}\r\n\r\n"
+    },
+    "json/archive.bz2": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "archive.bz2"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"107\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"BZip2 compressed data (.BZ2)\",\r\n                    \"string\": \"Archive: BZip2 compressed data (.BZ2)\",\r\n                    \"type\": \"archive\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/archive.gz": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "archive.gz"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"235\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"GZIP (.gz)\",\r\n                    \"string\": \"Archive: GZIP (.gz) (deflate)\",\r\n                    \"type\": \"archive\",\r\n                    \"version\": \"deflate\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/archive.tar": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "archive.tar"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"10240\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"tar\",\r\n                    \"string\": \"Archive: tar\",\r\n                    \"type\": \"archive\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/archive.xz": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "archive.xz"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"124\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"XZ\",\r\n                    \"string\": \"Archive: XZ\",\r\n                    \"type\": \"archive\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/archive.zip": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"334\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/audio.wav": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "audio.wav"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"108\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"RIFF container/WAVE file (.WAV)\",\r\n                    \"string\": \"Audio: RIFF container/WAVE file (.WAV) (Microsoft PCM8U (uncompressed)/le)\",\r\n                    \"type\": \"audio\",\r\n                    \"version\": \"Microsoft PCM8U (uncompressed)/le\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Audiokinetic Wwise RIFF (.WEM,.BNK)\",\r\n                    \"string\": \"Audio: Audiokinetic Wwise RIFF (.WEM,.BNK) (older Wwise, PCM/le)\",\r\n                    \"type\": \"audio\",\r\n                    \"version\": \"older Wwise, PCM/le\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/bitmap.bmp": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "bitmap.bmp"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"58\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"1x1, 24bpp\",\r\n                    \"name\": \"Windows Bitmap\",\r\n                    \"string\": \"Image: Windows Bitmap (3) [1x1, 24bpp]\",\r\n                    \"type\": \"image\",\r\n                    \"version\": \"3\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/data.json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "data.json"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"48\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/document.pdf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "document.pdf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PDF\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"77\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"PDF\",\r\n                    \"string\": \"Format: PDF (1.4)\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"1.4\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/document.rtf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "document.rtf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"32\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"RTF\",\r\n                    \"string\": \"Format: RTF\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/elf32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "elf32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ELF32\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"52\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"FASM\",\r\n                    \"string\": \"Compiler: FASM (1.X)\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"1.X\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/elf64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "elf64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ELF64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"64\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"FASM\",\r\n                    \"string\": \"Compiler: FASM (1.X)\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"1.X\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/elf_be32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "elf_be32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ELF32\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"52\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"FASM\",\r\n                    \"string\": \"Compiler: FASM (1.X)\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"1.X\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/gif.gif": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "gif.gif"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"35\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Graphics Interchange Format file (.GIF)\",\r\n                    \"string\": \"Image: Graphics Interchange Format file (.GIF) (v1989a)\",\r\n                    \"type\": \"image\",\r\n                    \"version\": \"v1989a\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/mach32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "mach32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"28\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/mach64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "mach64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"32\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/mach_data32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "mach_data32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Mach-O32\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"340\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"clang\",\r\n                    \"string\": \"Compiler: clang\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/mach_data64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "mach_data64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Mach-O64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"360\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"clang\",\r\n                    \"string\": \"Compiler: clang\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/module.wasm": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "module.wasm"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"8\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"WebAssembly (.WASM)\",\r\n                    \"string\": \"Format: WebAssembly (.WASM)\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/pe32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PE32\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"1024\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/pe64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "pe64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PE64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"1024\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/photo.jpg": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "photo.jpg"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"JPEG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"177775\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"JPEG\",\r\n                    \"string\": \"Format: JPEG\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Photoshop\",\r\n                    \"string\": \"Tool: Photoshop\",\r\n                    \"type\": \"tool\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Adobe\",\r\n                    \"string\": \"Tool: Adobe\",\r\n                    \"type\": \"tool\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"44f583ed6b65cb8ba915ec5df051616c\",\r\n                    \"name\": \"DQT\",\r\n                    \"string\": \"Image: DQT [44f583ed6b65cb8ba915ec5df051616c]\",\r\n                    \"type\": \"image\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/plain_compressed.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "plain_compressed.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"223\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"ZLIB compression\",\r\n                    \"name\": \"ZLIB data\",\r\n                    \"string\": \"Data: ZLIB data [ZLIB compression]\",\r\n                    \"type\": \"data\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/png.png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PNG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"26129\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"789x90, 8 bits, RGBA, pHYs: 7200x7200 meter\",\r\n                    \"name\": \"PNG\",\r\n                    \"string\": \"Format: PNG [789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/sample.xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "sample.xml"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"75\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"XML\",\r\n                    \"string\": \"Source: XML (1.0)\",\r\n                    \"type\": \"source\",\r\n                    \"version\": \"1.0\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/text.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/universal.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "universal.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Mach-O FAT\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"8552\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"lipo\",\r\n                    \"string\": \"Converter: lipo\",\r\n                    \"type\": \"converter\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/utf16.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "utf16.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"426\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "layout/csv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-c",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "format;Plain text;;LF;Format: Plain text [LF]\r\n\r\n\r\n"
+    },
+    "layout/json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "layout/json-cluster": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jj",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "layout/json-repeat": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "-j",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "layout/long-csv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "csv",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "format;Plain text;;LF;Format: Plain text [LF]\r\n\r\n\r\n"
+    },
+    "layout/long-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "json",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "layout/long-text": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "text",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "layout/long-tsv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format",
+        "tsv",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "format\tPlain text\t\tLF\tFormat: Plain text [LF]\r\n\r\n\r\n"
+    },
+    "layout/long-xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--format=xml",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "\r\n<Result>\r\n    <Binary parentfilepart=\"Header\" filetype=\"Binary\" info=\"\" offset=\"0\" size=\"212\">\r\n        <detect type=\"format\" name=\"Plain text\" version=\"\" info=\"LF\">Format: Plain text [LF]</detect>\r\n    </Binary>\r\n</Result>\r\n\r\n"
+    },
+    "layout/nocolor": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--nocolor",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "layout/plaintext": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-p",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n\r\n"
+    },
+    "layout/tsv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-t",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "format\tPlain text\t\tLF\tFormat: Plain text [LF]\r\n\r\n\r\n"
+    },
+    "layout/xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-x",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "\r\n<Result>\r\n    <Binary parentfilepart=\"Header\" filetype=\"Binary\" info=\"\" offset=\"0\" size=\"212\">\r\n        <detect type=\"format\" name=\"Plain text\" version=\"\" info=\"LF\">Format: Plain text [LF]</detect>\r\n    </Binary>\r\n</Result>\r\n\r\n"
+    },
+    "options/aggressive": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jg",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/alltypes": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-ja",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"334\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/createtest": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--createtest",
+        "text.txt",
+        "Plain text",
+        "empty-folder"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Adding test for file 'text.txt' with detect string 'Plain text' in directory 'empty-folder'\r\n"
+    },
+    "options/database": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--showdatabase"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Main database: ../../../Detect-It-Easy-master/db\r\nCustom database: $data/db_custom\r\n\tBinary: 463\r\n\tCOM: 304\r\n\tMSDOS: 386\r\n\tNE: 32\r\n\tLE: 6\r\n\tLX: 9\r\n\tPE: 1191\r\n\tELF: 117\r\n\tMach-O: 13\r\n\tPDF: 8\r\n\tCFBF: 4\r\n\tImage: 1\r\n\tJPEG: 5\r\n\tPNG: 1\r\n\tRAR: 1\r\n\tISO 9660: 23\r\n\tArchive: 1\r\n\tZIP: 4\r\n\tJAR: 9\r\n\tAPK: 147\r\n\tDEX: 125\r\n\tNPM: 4\r\n\tMach-O FAT: 2\r\n\tAmiga Hunk: 100\r\n\tGEMDOS: 9\r\n\tFAT: 1\r\n\tMSA: 1\r\n\tDOS/16M: 2\r\n\tDOS/4G: 2\r\n"
+    },
+    "options/deep": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--deepscan",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ZIP\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "options/exclude": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--exclude-tags",
+        "not-a-tag",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "options/exclude-alt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--excludetags",
+        "not-a-tag;second",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "options/first": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jW",
+        "document.pdf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PDF\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"77\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/force": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-F",
+        "Binary",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "options/force-other": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--filetype",
+        "ELF",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "options/heuristic": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-uj",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PE32\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"1024\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Generic\",\r\n                    \"string\": \"(Heur) Protection: Generic\",\r\n                    \"type\": \"~protection\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"Extension (\\\".BIN\\\")\",\r\n                    \"name\": \"Generic\",\r\n                    \"string\": \"(Heur) Other: Generic (FS) [Extension (\\\".BIN\\\")]\",\r\n                    \"type\": \"~other\",\r\n                    \"version\": \"FS\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/hide": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-U",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ZIP\r\n\r\n"
+    },
+    "options/hide-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jU",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"info\": \"\",\r\n            \"name\": \"\",\r\n            \"string\": \"ZIP\",\r\n            \"type\": \"\",\r\n            \"version\": \"\"\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/include": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--include-tags",
+        "not-a-tag",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "options/include-alt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--includetags",
+        "not-a-tag;second",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "options/messages": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jM",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/overlay": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Oj",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PE32\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"1024\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/resources": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Rj",
+        "pe64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PE64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"1024\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/structs": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-w"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Structures:\r\n\tInfo\r\n\tHash\r\n\tEntropy\r\n\tCheck format\r\n"
+    },
+    "options/test": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--test",
+        "folder"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "options/verbose": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-b",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ZIP\r\n    Format: ZIP (2.0) [Store]\r\n\r\n"
+    },
+    "options/verbose-fat": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-djb",
+        "universal.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Mach-O FAT\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"8552\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"I386, X86_64, Data\",\r\n                    \"name\": \"macOS\",\r\n                    \"string\": \"Operation system: macOS [I386, X86_64, Data]\",\r\n                    \"type\": \"operation system\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"lipo\",\r\n                    \"string\": \"Converter: lipo\",\r\n                    \"type\": \"converter\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/verbose-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-jb",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"334\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"Store\",\r\n                    \"name\": \"ZIP\",\r\n                    \"string\": \"Format: ZIP (2.0) [Store]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"2.0\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "options/verbose-pe": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-b",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "PE32\r\n    Operation system: Windows (XP) [I386, 32-bit]\r\n\r\n"
+    },
+    "parser/bad-database": {
+      "args": [
+        "-D",
+        "MISSING",
+        "text.txt"
+      ],
+      "code": 3,
+      "stderr": "",
+      "stdout": "Cannot load database: MISSING\r\n"
+    },
+    "parser/format-no-target": {
+      "args": [
+        "--format",
+        "text"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/help": {
+      "args": [
+        "--help"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/help-all": {
+      "args": [
+        "--help-all"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n  --qmljsdebugger <value>                    Activates the QML/JS debugger with\r\n                                             a specified port. The value must be\r\n                                             of format port:1234[,block].\r\n                                             \"block\" makes the application wait\r\n                                             for a connection.\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/help-question": {
+      "args": [
+        "-?"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/help-short": {
+      "args": [
+        "-h"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/help-value": {
+      "args": [
+        "--help=false"
+      ],
+      "code": 1,
+      "stderr": "die: Unexpected value after '--help'.\r\n",
+      "stdout": ""
+    },
+    "parser/json-no-target": {
+      "args": [
+        "--json"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/missing-db": {
+      "args": [
+        "--database"
+      ],
+      "code": 1,
+      "stderr": "die: Missing value after '--database'.\r\n",
+      "stdout": ""
+    },
+    "parser/missing-format": {
+      "args": [
+        "--format"
+      ],
+      "code": 1,
+      "stderr": "die: Missing value after '--format'.\r\n",
+      "stdout": ""
+    },
+    "parser/missing-short-db": {
+      "args": [
+        "-D"
+      ],
+      "code": 1,
+      "stderr": "die: Missing value after '-D'.\r\n",
+      "stdout": ""
+    },
+    "parser/missing-struct": {
+      "args": [
+        "-S"
+      ],
+      "code": 1,
+      "stderr": "die: Missing value after '-S'.\r\n",
+      "stdout": ""
+    },
+    "parser/missing-tags": {
+      "args": [
+        "--include-tags"
+      ],
+      "code": 1,
+      "stderr": "die: Missing value after '--include-tags'.\r\n",
+      "stdout": ""
+    },
+    "parser/missing-type": {
+      "args": [
+        "--filetype"
+      ],
+      "code": 1,
+      "stderr": "die: Missing value after '--filetype'.\r\n",
+      "stdout": ""
+    },
+    "parser/no-args": {
+      "args": [],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Usage: diec.exe [options] target\r\nDetect It Easy v4.1.0\r\nCopyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz\r\n\r\n\r\nOptions:\r\n  -?, -h, --help                             Displays help on commandline\r\n                                             options.\r\n  --help-all                                 Displays help including Qt\r\n                                             specific options.\r\n  -v, --version                              Displays version information.\r\n  -r, --recursivescan                        Scan directories recursively\r\n  -d, --deepscan                             Enable deep scanning for thorough\r\n                                             analysis\r\n  -u, --heuristicscan                        Enable heuristic scanning methods\r\n  -b, --verbose                              Show verbose output with detailed\r\n                                             information\r\n  -g, --aggressivecscan                      Enable aggressive scanning mode\r\n  -a, --alltypes                             Scan all file types\r\n  --profiling                                Profile signatures during scan\r\n  -M, --messages                             Display scan messages and warnings\r\n  -U, --hideunknown                          Hide unknown file types from\r\n                                             results\r\n  -e, --entropy                              Display file entropy information\r\n  -i, --info                                 Display file information\r\n  -S, --struct <struct>                      Show special file information\r\n                                             using specified structure (e.g.,\r\n                                             'Hash' or 'Hash#MD5')\r\n  -x, --xml                                  Output results in XML format\r\n  -j, --json                                 Output results in JSON format\r\n  -c, --csv                                  Output results in CSV format\r\n  -t, --tsv                                  Output results in TSV format\r\n  -p, --plaintext                            Output results as plain text\r\n  --format <layout>                          Output format: text (default),\r\n                                             json, xml, csv, or tsv.\r\n  -D, --database <path>                      Set database path\r\n  --showdatabase                             Show database information\r\n  -C, --customdatabase <path>                Set custom database path\r\n  -O, --overlayscan                          Scan file overlay\r\n  -R, --resourcesscan                        Scan file resources\r\n  -A, --archivesscan                         Scan file archives\r\n  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,\r\n                                             DEX)\r\n  -W, --firstwrapperonly                     Stop after the first wrapper\r\n                                             detection\r\n  -w, --showstructs                          Display all available special\r\n                                             structures for the file\r\n  --nocolor                                  Disable color output\r\n  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any\r\n                                             semicolon-separated tag.\r\n  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any\r\n                                             semicolon-separated tag.\r\n  --test <directory>                         Test signatures in specified\r\n                                             directory\r\n  --createtest <filename>                    Create test case with filename,\r\n                                             detect string, and directory\r\n  --createtar <path>                         Create TAR archive from database\r\n  --checkupdate                              Check for a database update (exit\r\n                                             code 1: available)\r\n  --update                                   Download and install a database\r\n                                             update\r\n  -E, --extradatabase <path>                 Removed extra database option\r\n\r\nArguments:\r\n  target                                     The file or directory to open.\r\n"
+    },
+    "parser/removed": {
+      "args": [
+        "-E",
+        "PATH",
+        "text.txt"
+      ],
+      "code": 4,
+      "stderr": "-E was removed: diec uses only the main (-D) and custom (-C) databases\r\n",
+      "stdout": ""
+    },
+    "parser/removed-long": {
+      "args": [
+        "--extradatabase=PATH"
+      ],
+      "code": 4,
+      "stderr": "--extradatabase was removed: diec uses only the main (-D) and custom (-C) databases\r\n",
+      "stdout": ""
+    },
+    "parser/short-cluster-unknown": {
+      "args": [
+        "-jkX",
+        "text.txt"
+      ],
+      "code": 1,
+      "stderr": "die: Unknown options: k, X.\r\n",
+      "stdout": ""
+    },
+    "parser/two-unknown": {
+      "args": [
+        "--bad",
+        "--other"
+      ],
+      "code": 1,
+      "stderr": "die: Unknown options: bad, other.\r\n",
+      "stdout": ""
+    },
+    "parser/unexpected-value": {
+      "args": [
+        "--json=1",
+        "text.txt"
+      ],
+      "code": 1,
+      "stderr": "die: Unexpected value after '--json'.\r\n",
+      "stdout": ""
+    },
+    "parser/unknown-option": {
+      "args": [
+        "--bad"
+      ],
+      "code": 1,
+      "stderr": "die: Unknown option 'bad'.\r\n",
+      "stdout": ""
+    },
+    "parser/unknown-short": {
+      "args": [
+        "-z"
+      ],
+      "code": 1,
+      "stderr": "die: Unknown option 'z'.\r\n",
+      "stdout": ""
+    },
+    "parser/unknown-value": {
+      "args": [
+        "--unknown=value"
+      ],
+      "code": 1,
+      "stderr": "die: Unknown option 'unknown'.\r\n",
+      "stdout": ""
+    },
+    "parser/version": {
+      "args": [
+        "--version"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "die 4.1.0\r\n"
+    },
+    "parser/version-short": {
+      "args": [
+        "-v"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "die 4.1.0\r\n"
+    },
+    "plain/archive.bz2": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "archive.bz2"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Archive: BZip2 compressed data (.BZ2)\r\n\r\n"
+    },
+    "plain/archive.gz": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "archive.gz"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Archive: GZIP (.gz) (deflate)\r\n\r\n"
+    },
+    "plain/archive.tar": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "archive.tar"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Archive: tar\r\n\r\n"
+    },
+    "plain/archive.xz": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "archive.xz"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Archive: XZ\r\n\r\n"
+    },
+    "plain/archive.zip": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ZIP\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "plain/audio.wav": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "audio.wav"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Audio: RIFF container/WAVE file (.WAV) (Microsoft PCM8U (uncompressed)/le)\r\n    Audio: Audiokinetic Wwise RIFF (.WEM,.BNK) (older Wwise, PCM/le)\r\n\r\n"
+    },
+    "plain/bitmap.bmp": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "bitmap.bmp"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Image: Windows Bitmap (3) [1x1, 24bpp]\r\n\r\n"
+    },
+    "plain/data.json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "data.json"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "plain/document.pdf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "document.pdf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "PDF\r\n    Format: PDF (1.4)\r\n\r\n"
+    },
+    "plain/document.rtf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "document.rtf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: RTF\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "plain/elf32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "elf32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ELF32\r\n    Compiler: FASM (1.X)\r\n\r\n"
+    },
+    "plain/elf64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "elf64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ELF64\r\n    Compiler: FASM (1.X)\r\n\r\n"
+    },
+    "plain/elf_be32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "elf_be32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ELF32\r\n    Compiler: FASM (1.X)\r\n\r\n"
+    },
+    "plain/gif.gif": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "gif.gif"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Image: Graphics Interchange Format file (.GIF) (v1989a)\r\n\r\n"
+    },
+    "plain/mach32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "mach32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "plain/mach64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "mach64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "plain/mach_data32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "mach_data32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Mach-O32\r\n    Compiler: clang\r\n\r\n"
+    },
+    "plain/mach_data64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "mach_data64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Mach-O64\r\n    Compiler: clang\r\n\r\n"
+    },
+    "plain/module.wasm": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "module.wasm"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: WebAssembly (.WASM)\r\n\r\n"
+    },
+    "plain/pe32.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "pe32.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "PE32\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "plain/pe64.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "pe64.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "PE64\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "plain/photo.jpg": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "photo.jpg"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "JPEG\r\n    Format: JPEG\r\n    Tool: Photoshop\r\n    Tool: Adobe\r\n    Image: DQT [44f583ed6b65cb8ba915ec5df051616c]\r\n\r\n"
+    },
+    "plain/plain_compressed.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "plain_compressed.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Data: ZLIB data [ZLIB compression]\r\n\r\n"
+    },
+    "plain/png.png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "PNG\r\n    Format: PNG [789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\r\n\r\n"
+    },
+    "plain/sample.xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "sample.xml"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n    Source: XML (1.0)\r\n\r\n"
+    },
+    "plain/text.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "text.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "plain/universal.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "universal.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Mach-O FAT\r\n    Converter: lipo\r\n\r\n"
+    },
+    "plain/utf16.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "utf16.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "small/empty-plain": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "empty.dat"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Binary\r\n    Format: Empty file\r\n\r\n"
+    },
+    "small/empty.dat": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "empty.dat"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"0\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Empty file\",\r\n                    \"string\": \"Format: Empty file\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "small/one byte.dat": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "one byte.dat"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"1\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "small/short.zip": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "short.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"5\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"1 file\",\r\n                    \"name\": \"Zip\",\r\n                    \"string\": \"Archive: Zip (0.0) [1 file]\",\r\n                    \"type\": \"archive\",\r\n                    \"version\": \"0.0\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "small/tiny.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "tiny.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"MSDOS\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"2\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "small/tiny.png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "tiny.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"8\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/archived": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Aj",
+        "archive.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"334\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/folder": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "folder"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{FIXTURES_WIN}\\folder\\alpha.txt:\r\nBinary\r\n    Format: Plain text [LF]\r\n\r\n{FIXTURES_WIN}\\folder\\beta.zip:\r\nZIP\r\n    Unknown: Unknown\r\n\r\n"
+    },
+    "tree/folder-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "folder"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{FIXTURES_WIN}\\folder\\alpha.txt:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n{FIXTURES_WIN}\\folder\\beta.zip:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"334\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/missing-plus-valid": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "nothing.here",
+        "text.txt"
+      ],
+      "code": 1,
+      "stderr": "",
+      "stdout": "Cannot find: nothing.here\r\nBinary\r\n    Format: Plain text [LF]\r\n\r\n"
+    },
+    "tree/multi": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "text.txt",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{FIXTURES_WIN}\\text.txt:\r\nBinary\r\n    Format: Plain text [LF]\r\n\r\n{FIXTURES_WIN}\\png.png:\r\nPNG\r\n    Format: PNG [789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\r\n\r\n"
+    },
+    "tree/multi-json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-j",
+        "text.txt",
+        "png.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{FIXTURES_WIN}\\text.txt:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n{FIXTURES_WIN}\\png.png:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PNG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"26129\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"789x90, 8 bits, RGBA, pHYs: 7200x7200 meter\",\r\n                    \"name\": \"PNG\",\r\n                    \"string\": \"Format: PNG [789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/nested": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Aj",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"205658\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"filetype\": \"ZIP\",\r\n                    \"info\": \"\",\r\n                    \"offset\": \"26207\",\r\n                    \"parentfilepart\": \"Stream\",\r\n                    \"size\": \"334\",\r\n                    \"values\": [\r\n                        {\r\n                            \"info\": \"\",\r\n                            \"name\": \"Unknown\",\r\n                            \"string\": \"Unknown: Unknown\",\r\n                            \"type\": \"Unknown\",\r\n                            \"version\": \"\"\r\n                        }\r\n                    ]\r\n                },\r\n                {\r\n                    \"filetype\": \"PE32\",\r\n                    \"info\": \"\",\r\n                    \"offset\": \"26579\",\r\n                    \"parentfilepart\": \"Stream\",\r\n                    \"size\": \"1024\",\r\n                    \"values\": [\r\n                        {\r\n                            \"info\": \"\",\r\n                            \"name\": \"Unknown\",\r\n                            \"string\": \"Unknown: Unknown\",\r\n                            \"type\": \"Unknown\",\r\n                            \"version\": \"\"\r\n                        }\r\n                    ]\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/nested-base": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"205658\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/nested-csv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Ac",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Unknown;Unknown;;;Unknown: Unknown\r\nUnknown;Unknown;;;Unknown: Unknown\r\nUnknown;Unknown;;;Unknown: Unknown\r\n\r\n\r\n"
+    },
+    "tree/nested-plain": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Adb",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "ZIP\r\n    Format: ZIP (2.0) [Store]\r\n    Stream [Store]: ZIP (\"archive.zip\") [Offset = 0x665f, Size = 0x014e]\r\n        Format: ZIP (2.0) [Store]\r\n    Stream [Store]: PE32 (\"pe32.bin\") [Offset = 0x67d3, Size = 0x0400]\r\n        Operation system: Windows (XP) [I386, 32-bit]\r\n\r\n"
+    },
+    "tree/nested-tsv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-At",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "Unknown\tUnknown\t\t\tUnknown: Unknown\r\nUnknown\tUnknown\t\t\tUnknown: Unknown\r\nUnknown\tUnknown\t\t\tUnknown: Unknown\r\n\r\n\r\n"
+    },
+    "tree/nested-verbose": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Adbj",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"205658\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"Store\",\r\n                    \"name\": \"ZIP\",\r\n                    \"string\": \"Format: ZIP (2.0) [Store]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"2.0\"\r\n                },\r\n                {\r\n                    \"filetype\": \"ZIP\",\r\n                    \"info\": \"\",\r\n                    \"offset\": \"26207\",\r\n                    \"parentfilepart\": \"Stream\",\r\n                    \"size\": \"334\",\r\n                    \"values\": [\r\n                        {\r\n                            \"info\": \"Store\",\r\n                            \"name\": \"ZIP\",\r\n                            \"string\": \"Format: ZIP (2.0) [Store]\",\r\n                            \"type\": \"format\",\r\n                            \"version\": \"2.0\"\r\n                        }\r\n                    ]\r\n                },\r\n                {\r\n                    \"filetype\": \"PE32\",\r\n                    \"info\": \"\",\r\n                    \"offset\": \"26579\",\r\n                    \"parentfilepart\": \"Stream\",\r\n                    \"size\": \"1024\",\r\n                    \"values\": [\r\n                        {\r\n                            \"info\": \"I386, 32-bit\",\r\n                            \"name\": \"Windows\",\r\n                            \"string\": \"Operation system: Windows (XP) [I386, 32-bit]\",\r\n                            \"type\": \"operation system\",\r\n                            \"version\": \"XP\"\r\n                        }\r\n                    ]\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "tree/nested-xml": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-Ax",
+        "nested.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "\r\n<Result>\r\n    <ZIP parentfilepart=\"Header\" filetype=\"ZIP\" info=\"\" offset=\"0\" size=\"205658\">\r\n        <detect type=\"Unknown\" name=\"Unknown\" version=\"\" info=\"\">Unknown: Unknown</detect>\r\n        <Stream [Store]: ZIP (\"archive.zip\") [Offset = 0x665f, Size = 0x014e] parentfilepart=\"Stream\" filetype=\"ZIP\" info=\"\" offset=\"26207\" size=\"334\">\r\n            <detect type=\"Unknown\" name=\"Unknown\" version=\"\" info=\"\">Unknown: Unknown</detect>\r\n        </Stream [Store]: ZIP (\"archive.zip\") [Offset = 0x665f, Size = 0x014e]>\r\n        <Stream [Store]: PE32 (\"pe32.bin\") [Offset = 0x67d3, Size = 0x0400] parentfilepart=\"Stream\" filetype=\"PE32\" info=\"\" offset=\"26579\" size=\"1024\">\r\n            <detect type=\"Unknown\" name=\"Unknown\" version=\"\" info=\"\">Unknown: Unknown</detect>\r\n        </Stream [Store]: PE32 (\"pe32.bin\") [Offset = 0x67d3, Size = 0x0400]>\r\n    </ZIP>\r\n</Result>\r\n\r\n"
+    },
+    "tree/recursive": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "-rj",
+        "folder"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{FIXTURES_WIN}\\folder\\alpha.txt:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"212\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n{FIXTURES_WIN}\\folder\\beta.zip:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"334\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n{FIXTURES_WIN}\\folder\\sub\\a.png:\r\n{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PNG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"26129\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"789x90, 8 bits, RGBA, pHYs: 7200x7200 meter\",\r\n                    \"name\": \"PNG\",\r\n                    \"string\": \"Format: PNG [789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    }
+  },
+  "database_digest": "34c1f3161252529271b6fd49f573eb67edc0dd5c135cb1e7807c36b6b43529b3",
+  "database_revision": "fee4b3d2be53fae7703ec64831b9102362f840fe",
+  "fixture_sha256": {
+    "-leading.txt": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+    "archive.bz2": "cc857b996c2decb06582a45ffe0dc8469f6fce1d78b36dd57fc8c5df2581373f",
+    "archive.gz": "d6461088ff7a0f655172d0d8db63a290fd6dfe06aaa0e5f582f46491e2f64bf6",
+    "archive.tar": "fdb61063adca98eee8bf17bde37488a3ef29e3add7e087c929572be50cf17463",
+    "archive.xz": "80df6a7661bd8ac6b45fcac2fcc2c9c6c4074e97b481a0c64c21369ad87db07f",
+    "archive.zip": "630b9753ab5a8f64349924486128683baa302d3ad6b9ba579b1bc9d9a8c6f178",
+    "audio.wav": "453fb369a4b3cdbc5d44af862e4a69288f03aa39b9e51aa748a22ebebb086fc0",
+    "bitmap.bmp": "9cb9e6b276d18f2cef7607d7f81ba7074b658cd64a93493d78aa7a5a501e1860",
+    "data.json": "ae60ccebc8df3ab8c05a21dfa5e76976a14010aebc675164b6532e9184596633",
+    "document.pdf": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+    "document.rtf": "7d421dd48b6f5258b91a3b64d94c6ed1c701c9d22e52f3ad698ee292c726b3f1",
+    "elf32.bin": "68966f83df177b9b66a4c492dbc05949cdfbb39d2ce2334a5bff2665ffc65c58",
+    "elf64.bin": "646031f045991ad3330751d1fcfdadaa825317d92846d6e300a528c0efb26606",
+    "elf_be32.bin": "34bbd8869b77e64c48c66dde5491b7e65a4380521a498d4433bc61f774e47ecd",
+    "empty.dat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "folder/alpha.txt": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+    "folder/beta.zip": "630b9753ab5a8f64349924486128683baa302d3ad6b9ba579b1bc9d9a8c6f178",
+    "folder/sub/a.png": "cef3e14b095c5b860210d8453207f0513fb16cc89a01b86a69b685fa7ff7461e",
+    "gif.gif": "6c63cc5063ac82d8bbc925f9a31adf3a87f1510c021e0fde51854d60484b5019",
+    "mach32.bin": "f7a34ea5717d90f469b1ac1b7eccd9abf2b328019b8bfabbcdcd73f1d9f56c57",
+    "mach64.bin": "a38960166f29361ddb4769f006154c2279361a807a04ee9604b9a81f9b3235c0",
+    "mach_data32.bin": "005200222f308b3e2ac3a18266145b422f220eab58b7daf67c37462e4b4e8b4c",
+    "mach_data64.bin": "6eb4589f28680ef6a0a636e75283ddce9986ca8924662ec0656901c438d8aa80",
+    "module.wasm": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+    "nested.zip": "c80f40f34a5f67d51dfd8524ae49a00153464704d1159469123df16294158601",
+    "one byte.dat": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "pe32.bin": "3875d11c8c261b5737d780e4ffe1d5b3d79d52984ef489786327456dab28d1b3",
+    "pe64.bin": "33e6880b9fdbf70c602ba9f7e09f8198b152700034a8d7160bf267636b7a3636",
+    "photo.jpg": "9a0073a049805d17f3ed05de47f3bf2e7089bf531cda94aaec9580c2a4c9cb51",
+    "plain_compressed.bin": "c1ce5e8ebe49e0f11169e74d98901a4ba9608b201b4d53713119aba5792dfd6a",
+    "png.png": "cef3e14b095c5b860210d8453207f0513fb16cc89a01b86a69b685fa7ff7461e",
+    "quoted text.txt": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+    "sample.xml": "2a5ace6d506f4938a19cdf59df5bcf7d5be9d7a4b9b01e887ca1e100609a8a68",
+    "short.zip": "ab26c88d690490a5b3d849cb2940bc0d41c0581931fcc7642193e2389a85bcf5",
+    "text.txt": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+    "tiny.bin": "9b8db510ef42b8ed54a3712636fda55a4f8cfcd5493e20b74ab00cd4f3979f2d",
+    "tiny.png": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6",
+    "universal.bin": "1d539323bfb3820f71b6b42313e28a7dbc957516547fe2d963212b80dd9a2233",
+    "utf16.txt": "022eda5e15c37a07040acf847facea878dd0042fdb9ada826d28b350c92d818b"
+  },
+  "reference_exe": "b4b4ae5a1ad3d896f31a637858fcde12f7f2c717fc0501a8b27c02564106b2e2",
+  "reference_version": "4.1.0 beta",
+  "reference_zip": "e47d07146ead19d5101e3e9427b4763b96ef9297902bbc11b7e3439dfa97a186",
+  "schema": 1,
+  "system": "Windows x64, redirected byte streams"
+}

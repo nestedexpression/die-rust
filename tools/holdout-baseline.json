@@ -1,0 +1,493 @@
+{
+  "cases": {
+    "json/aarch64.o": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "aarch64.o"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ELF64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"64\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"FASM\",\r\n                    \"string\": \"Compiler: FASM (1.X)\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"1.X\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/all-ones.dat": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "all-ones.dat"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"2048\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/arm64-mac.o": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "arm64-mac.o"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Mach-O64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"360\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"clang\",\r\n                    \"string\": \"Compiler: clang\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/article.md": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "article.md"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"51\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/article.zip": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "article.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"488\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/bigendian.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "bigendian.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"362\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/bom.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "bom.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"183\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/book.epub": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "book.epub"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"266\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/config.ini": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "config.ini"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"43\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"CRLF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [CRLF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/cr-only.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "cr-only.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"180\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"CR\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [CR]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/crlf.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "crlf.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"192\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"CRLF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [CRLF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/document.odt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "document.odt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"284\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/grayscale.pgm": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "grayscale.pgm"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"15\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Portable BitMap Package (.PPM)\",\r\n                    \"string\": \"Image: Portable BitMap Package (.PPM)\",\r\n                    \"type\": \"image\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/icon.ico": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "icon.ico"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"98\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"3x2, 32bpp, sz: 98\",\r\n                    \"name\": \"Windows Icon\",\r\n                    \"string\": \"Image: Windows Icon [3x2, 32bpp, sz: 98]\",\r\n                    \"type\": \"image\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/landing.html": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "landing.html"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"83\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"HTML\",\r\n                    \"string\": \"Source: HTML\",\r\n                    \"type\": \"source\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/logo.png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "logo.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PNG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"692046\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"1304x1324, 8 bits, RGBA, pHYs: 2835x2835 meter, bKGD: rgb=(255,255,255)\",\r\n                    \"name\": \"PNG\",\r\n                    \"string\": \"Format: PNG [1304x1324, 8 bits, RGBA, pHYs: 2835x2835 meter, bKGD: rgb=(255,255,255)]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/logo2.png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "logo2.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PNG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"2484492\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"3000x2000, 8 bits, RGBA, pHYs: 2835x2835 meter\",\r\n                    \"name\": \"PNG\",\r\n                    \"string\": \"Format: PNG [3000x2000, 8 bits, RGBA, pHYs: 2835x2835 meter]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/made-up.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "made-up.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"120\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/manual.docx": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "manual.docx"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"379\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/misc.log": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "misc.log"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"38\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/note.pdf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "note.pdf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PDF\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"150\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"PDF\",\r\n                    \"string\": \"Format: PDF (1.7)\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"1.7\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/palette.bin": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "palette.bin"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"512\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/palette.ppm": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "palette.ppm"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"17\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Portable BitMap Package (.PPM)\",\r\n                    \"string\": \"Image: Portable BitMap Package (.PPM)\",\r\n                    \"type\": \"image\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/pixels.png": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "pixels.png"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"PNG\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"76\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"3x2, 8 bits, Grayscale\",\r\n                    \"name\": \"PNG\",\r\n                    \"string\": \"Format: PNG [3x2, 8 bits, Grayscale]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/plain.ar": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "plain.ar"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"248\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"The archiver (.AR)\",\r\n                    \"string\": \"Archive: The archiver (.AR)\",\r\n                    \"type\": \"archive\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/records.json": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "records.json"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"54\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/resource.jar": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "resource.jar"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"JAR\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"437\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/riscv64.o": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "riscv64.o"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ELF64\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"64\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"FASM\",\r\n                    \"string\": \"Compiler: FASM (1.X)\",\r\n                    \"type\": \"compiler\",\r\n                    \"version\": \"1.X\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/sample.rtf": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "sample.rtf"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"61\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"RTF\",\r\n                    \"string\": \"Format: RTF\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"CRLF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [CRLF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/sheet.xlsx": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "sheet.xlsx"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"375\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/single-line.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "single-line.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"39\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/slides.pptx": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "slides.pptx"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"389\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/stereo.wav": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "stereo.wav"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"300\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"RIFF container/WAVE file (.WAV)\",\r\n                    \"string\": \"Audio: RIFF container/WAVE file (.WAV) (Microsoft PCM16 (uncompressed)/le)\",\r\n                    \"type\": \"audio\",\r\n                    \"version\": \"Microsoft PCM16 (uncompressed)/le\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Audiokinetic Wwise RIFF (.WEM,.BNK)\",\r\n                    \"string\": \"Audio: Audiokinetic Wwise RIFF (.WEM,.BNK) (older Wwise, PCM/le)\",\r\n                    \"type\": \"audio\",\r\n                    \"version\": \"older Wwise, PCM/le\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/tabular.csv": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "tabular.csv"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"42\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"CRLF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [CRLF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/u32.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "u32.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"724\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/unix.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "unix.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"180\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/utf8.txt": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "utf8.txt"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"96\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/vector.svg": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "vector.svg"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"147\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"LF\",\r\n                    \"name\": \"Plain text\",\r\n                    \"string\": \"Format: Plain text [LF]\",\r\n                    \"type\": \"format\",\r\n                    \"version\": \"\"\r\n                },\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"XML\",\r\n                    \"string\": \"Source: XML (1.0)\",\r\n                    \"type\": \"source\",\r\n                    \"version\": \"1.0\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/zero.zip": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "zero.zip"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"ZIP\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"22\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    },
+    "json/zeros.dat": {
+      "args": [
+        "-D",
+        "../../../Detect-It-Easy-master/db",
+        "--json",
+        "zeros.dat"
+      ],
+      "code": 0,
+      "stderr": "",
+      "stdout": "{\r\n    \"detects\": [\r\n        {\r\n            \"filetype\": \"Binary\",\r\n            \"info\": \"\",\r\n            \"offset\": \"0\",\r\n            \"parentfilepart\": \"Header\",\r\n            \"size\": \"2048\",\r\n            \"values\": [\r\n                {\r\n                    \"info\": \"\",\r\n                    \"name\": \"Unknown\",\r\n                    \"string\": \"Unknown: Unknown\",\r\n                    \"type\": \"Unknown\",\r\n                    \"version\": \"\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n\r\n\r\n"
+    }
+  },
+  "database_digest": "34c1f3161252529271b6fd49f573eb67edc0dd5c135cb1e7807c36b6b43529b3",
+  "database_revision": "fee4b3d2be53fae7703ec64831b9102362f840fe",
+  "fixture_sha256": {
+    "aarch64.o": "4091286b743f58bae02a5f14376de9252da638099fe181b34bd1c10c1a05e6b1",
+    "all-ones.dat": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8",
+    "arm64-mac.o": "f75875032bd5715af1a0b83afb4f28ecf9dfc700d72657683d233b2e62cb0b27",
+    "article.md": "f5b2e5206172a210edc1db74e029935257bc7acc0eb6d0349cd5cc54eca0d6d3",
+    "article.zip": "20dc97daeb61436746e6a667fa8acb928fb17df09f58a185f8beef6b54517f3f",
+    "bigendian.txt": "968138cd6ffd88f8bc5b7cf23514ba336e91786719d0cf8e15a0b30c946dd977",
+    "bom.txt": "ea90bf2f06004f6af24ccbeea6fdf716ddc76d7a61e5aa2408a60c589129ac90",
+    "book.epub": "ac0bb516638171ad03b79b214e35e6e141884a24eb65e97939dfdaf6d1a2f96b",
+    "config.ini": "38830df5fac10d0bb6abecca69aed5ec302c9e067898e225b67798f06f4e985c",
+    "cr-only.txt": "e6c4ae268940069457dcea3bf629549de52ae2f1ff245fb55e060aa85b765c62",
+    "crlf.txt": "8f56816ae125e05f3d47995e3d64d56bda1c1c1f028ea766cf09b3a3a76566e2",
+    "document.odt": "17db57f6c1352b61da2b299370b962b9e27f3f41bf44b78aadbe0377f52e85be",
+    "grayscale.pgm": "65e9331d0c1ea3205d85dd7fca33d96a489276b9b756e9bfd461ee0aa8d2f223",
+    "icon.ico": "374400ef0b3f19437ce5ecaecc52434eb528e688bac64bdd3e51bf65eb9dd7c5",
+    "landing.html": "36b61eba77c486c824997a1db91c4c9d48b54acc9651afc0fcfac6624c9a1250",
+    "logo.png": "302e25ab43225aef239d3feb6bdc7c1bc59b006444ef16a0767c1a3197460bc6",
+    "logo2.png": "b7919ee868b3a9c7a63ce392df7689b5f00aedfc5b0232ca8074c10556385ea4",
+    "made-up.bin": "04b6f719af4612195a375bbfa838bcd7ff41d8c88814cef206caa38a3839ee12",
+    "manual.docx": "5a1a4136eae4bf57b0165641312373b4dd8270f84ab6fc62e83afd63df6a3485",
+    "misc.log": "710e8ae41774ad121dbbb9a303d7bb5818fd5ea1e5cdf2d956fa45f90f013dd5",
+    "note.pdf": "f0a504685313da42b278a4a93eb281bec7b7a03bfee6eca68f9bf621ebf83c6c",
+    "palette.bin": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b",
+    "palette.ppm": "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8",
+    "pixels.png": "548d4aa2e16608494b10f3c38a07187019a6313da70ec5b45f7216ee1bc70a56",
+    "plain.ar": "ee6f38ee76ecfbcecfcab50cfed88613f0c56f0518d6b2415711c33263c7dd69",
+    "records.json": "f0c95799c39b659b9cd69229d94b1e3ea8e22327e9c9e53554f73a509db9a39c",
+    "resource.jar": "1bc0b932ed06140026ab532a91190981b08022096784c1de8c294c97fb677e2f",
+    "riscv64.o": "c6a407b0537dd725d6acd248839d5abc1b177b359f6f0b6fae5fa7ca29fabbcf",
+    "sample.rtf": "8fae602af9b1327519795e43ebe6c23c9dd9c98a271f0f3a7c30012bb1d08ad5",
+    "sheet.xlsx": "45a9b179ae1126a784ffad212e37a310518d52563fc6f3eecec3ed077267cbc0",
+    "single-line.txt": "5330343486e2eb24937aa5eeee18880590a7e368c1ee535fe4f9236d2bc3f843",
+    "slides.pptx": "4f3e02a32371917df549eee5881016a69abd5fe9aa8f1d8ed64bf80516abde41",
+    "stereo.wav": "fe19a65d5f27cfd10e2cae7a8cc20e1a2bfaa187afd1f4298e3bbfa49e77f14f",
+    "tabular.csv": "021ef0896d6cb2a32e07c31012ada6cc870e741d0762a31c3c3f6af131ec683b",
+    "u32.txt": "983409bef016c764cb18873a740d5c5fb2982b590d418627b55be6b3a314565f",
+    "unix.txt": "e9172b9dbabf9b3ae30941ec66c623bd3911ae0261e775e7912eb1b4d1780e7e",
+    "utf8.txt": "2b595259fd77855c60575575700ccfd295f19128b7487d95b367b9065bb2d092",
+    "vector.svg": "69bbcddb145e0f9ccc9abedcede484b4d3be8f6938c01b245eb0414efc54c5af",
+    "zero.zip": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+    "zeros.dat": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+  },
+  "reference_exe": "b4b4ae5a1ad3d896f31a637858fcde12f7f2c717fc0501a8b27c02564106b2e2",
+  "reference_version": "4.1.0 beta",
+  "reference_zip": "e47d07146ead19d5101e3e9427b4763b96ef9297902bbc11b7e3439dfa97a186",
+  "schema": 1,
+  "system": "Windows x64, redirected byte streams"
+}

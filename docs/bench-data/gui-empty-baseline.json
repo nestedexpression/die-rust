@@ -1,0 +1,222 @@
+{
+  "archive": "e47d07146ead19d5101e3e9427b4763b96ef9297902bbc11b7e3439dfa97a186",
+  "binaries": {
+    "binaryfacet": "f0e9cb2fa8637dd62a22073dc6d516a9f673e8705a13fa44afae3ac4e3715806",
+    "qt": "dfccbdce29d3af3fe73fe80ae1209f96b433926d1eee77eb6387c3bf2966dcef"
+  },
+  "cases": {
+    "empty": {
+      "bytes": 0,
+      "measured": [
+        {
+          "binaryfacet": {
+            "build": "binaryfacet",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 343.75,
+            "main_ping_ms": 272.487,
+            "profile_verified": true,
+            "visible_ms": 243.545
+          },
+          "order": [
+            "qt",
+            "binaryfacet"
+          ],
+          "qt": {
+            "build": "qt",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 359.375,
+            "main_ping_ms": 421.25,
+            "profile_verified": true,
+            "visible_ms": 415.961
+          }
+        },
+        {
+          "binaryfacet": {
+            "build": "binaryfacet",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 328.125,
+            "main_ping_ms": 268.545,
+            "profile_verified": true,
+            "visible_ms": 241.511
+          },
+          "order": [
+            "binaryfacet",
+            "qt"
+          ],
+          "qt": {
+            "build": "qt",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 359.375,
+            "main_ping_ms": 382.289,
+            "profile_verified": true,
+            "visible_ms": 379.64
+          }
+        },
+        {
+          "binaryfacet": {
+            "build": "binaryfacet",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 328.125,
+            "main_ping_ms": 254.835,
+            "profile_verified": true,
+            "visible_ms": 228.031
+          },
+          "order": [
+            "qt",
+            "binaryfacet"
+          ],
+          "qt": {
+            "build": "qt",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 375.0,
+            "main_ping_ms": 517.869,
+            "profile_verified": true,
+            "visible_ms": 512.761
+          }
+        },
+        {
+          "binaryfacet": {
+            "build": "binaryfacet",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 390.625,
+            "main_ping_ms": 302.063,
+            "profile_verified": true,
+            "visible_ms": 275.411
+          },
+          "order": [
+            "binaryfacet",
+            "qt"
+          ],
+          "qt": {
+            "build": "qt",
+            "case": "empty",
+            "exit": 0,
+            "main_cpu_ms": 437.5,
+            "main_ping_ms": 402.022,
+            "profile_verified": true,
+            "visible_ms": 397.631
+          }
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warmup": {
+        "binaryfacet": {
+          "build": "binaryfacet",
+          "case": "empty",
+          "exit": 0,
+          "main_cpu_ms": 375.0,
+          "main_ping_ms": 285.728,
+          "profile_verified": true,
+          "visible_ms": 259.393
+        },
+        "order": [
+          "binaryfacet",
+          "qt"
+        ],
+        "qt": {
+          "build": "qt",
+          "case": "empty",
+          "exit": 0,
+          "main_cpu_ms": 359.375,
+          "main_ping_ms": 424.653,
+          "profile_verified": true,
+          "visible_ms": 420.425
+        }
+      }
+    }
+  },
+  "completed": true,
+  "database": {
+    "db": {
+      "files": 2844,
+      "sha256": "111e3f5b45fdd0cd27b7ed19a0214fd7029ca844449194bca4f736de93e4db3d"
+    },
+    "db_custom": {
+      "files": 1,
+      "sha256": "edca93921189b2a32ab3dbaa81ae2b88678ab66808e4f70ed9958c54e0e44c97"
+    }
+  },
+  "diagnose_no_analysis": false,
+  "ended_utc": "2026-12-14T14:53:20.402607+00:00",
+  "pairs": 4,
+  "pilot": false,
+  "schema": 1,
+  "setup": {
+    "advanced": true,
+    "auto_scan": true,
+    "cache_flushed": false,
+    "cpu_ms": "Cumulative child kernel + user time at endpoint; may exceed elapsed time.",
+    "discarded_warmups_per_case": 1,
+    "dpi": 96,
+    "fresh_process_and_profile": true,
+    "launch_hex_ms": "Process creation to responding modal Hex via real Advanced control.",
+    "launch_inspector_ms": "Process creation to responding nested 640x540 Inspector.",
+    "limitations": "HWND endpoints, not GPU pixels, visual smoothness or result equivalence. Control probes retry until accepted; include polling, native message handling and application scheduling. Advanced always enabled. No cold-cache claim.",
+    "main_ping_ms": "First enabled main replying to WM_NULL, not scan completion.",
+    "poll_ms": 2,
+    "private_desktop": true,
+    "reopen_hex_ms": "One settled click to reopening the same responding Hex inspector.",
+    "reopen_settle_ms_excluded": 250,
+    "retry_ms": 20,
+    "same_input_and_db": true,
+    "visible_ms": "First 942x500 main HWND, not necessarily enabled."
+  },
+  "started_utc": "2026-12-14T14:52:39.070384+00:00",
+  "summary": {
+    "empty": {
+      "main_cpu_ms": {
+        "binaryfacet_faster": 4,
+        "binaryfacet_median": 335.938,
+        "binaryfacet_range": [
+          328.125,
+          390.625
+        ],
+        "median_delta_ms": -39.062,
+        "pairs": 4,
+        "qt_median": 367.188,
+        "qt_range": [
+          359.375,
+          437.5
+        ]
+      },
+      "main_ping_ms": {
+        "binaryfacet_faster": 4,
+        "binaryfacet_median": 270.516,
+        "binaryfacet_range": [
+          254.835,
+          302.063
+        ],
+        "median_delta_ms": -131.253,
+        "pairs": 4,
+        "qt_median": 411.636,
+        "qt_range": [
+          382.289,
+          517.869
+        ]
+      },
+      "visible_ms": {
+        "binaryfacet_faster": 4,
+        "binaryfacet_median": 242.528,
+        "binaryfacet_range": [
+          228.031,
+          275.411
+        ],
+        "median_delta_ms": -155.273,
+        "pairs": 4,
+        "qt_median": 406.796,
+        "qt_range": [
+          379.64,
+          512.761
+        ]
+      }
+    }
+  },
+  "selection_note": "Only the complete empty-window case is retained; the later loaded-file warm-up is excluded."
+}
