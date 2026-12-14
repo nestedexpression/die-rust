@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="356" viewBox="0 0 1040 356" role="img" aria-labelledby="t d">
+<title id="t">BinaryFacet benchmark: median latency against Detect It Easy</title>
+<desc id="d">A log-scale comparison. Rates above one mean BinaryFacet took less time. Rates below one mean it took longer.</desc>
+<rect x="1" y="1" width="1038" height="354" rx="16" fill="#121c2d" stroke="#30455b"/>
+<text x="34" y="46" fill="#edf6ff" font-family="system-ui,Segoe UI,sans-serif" font-size="24" font-weight="700">Same workload. Measured latency.</text>
+<text x="34" y="76" fill="#aec5db" font-family="system-ui,Segoe UI,sans-serif" font-size="14">DiE median / BinaryFacet median · logarithmic scale · larger is faster</text>
+<path d="M396 93V328" stroke="#33475c" stroke-width="1"/>
+<text x="396" y="345" text-anchor="middle" fill="#b5c9db" font-family="Consolas,monospace" font-size="12">0.0625×</text>
+<path d="M456 93V328" stroke="#33475c" stroke-width="1"/>
+<path d="M516 93V328" stroke="#33475c" stroke-width="1"/>
+<text x="516" y="345" text-anchor="middle" fill="#b5c9db" font-family="Consolas,monospace" font-size="12">0.25×</text>
+<path d="M576 93V328" stroke="#33475c" stroke-width="1"/>
+<path d="M636 93V328" stroke="#7e9ab3" stroke-width="1"/>
+<text x="636" y="345" text-anchor="middle" fill="#b5c9db" font-family="Consolas,monospace" font-size="12">1×</text>
+<path d="M696 93V328" stroke="#33475c" stroke-width="1"/>
+<path d="M756 93V328" stroke="#33475c" stroke-width="1"/>
+<text x="756" y="345" text-anchor="middle" fill="#b5c9db" font-family="Consolas,monospace" font-size="12">4×</text>
+<path d="M816 93V328" stroke="#33475c" stroke-width="1"/>
+<path d="M876 93V328" stroke="#33475c" stroke-width="1"/>
+<text x="876" y="345" text-anchor="middle" fill="#b5c9db" font-family="Consolas,monospace" font-size="12">16×</text>
+<text x="34" y="114" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">ELF64 signature scan</text>
+<line x1="636" x2="845.83" y1="110" y2="110" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="845.83" cy="110" r="5" fill="#85e0d1"/>
+<text x="990" y="114" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">11.29×</text>
+<text x="34" y="142" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">PNG signature scan</text>
+<line x1="636" x2="871.00" y1="138" y2="138" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="871.00" cy="138" r="5" fill="#85e0d1"/>
+<text x="990" y="142" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">15.10×</text>
+<text x="34" y="170" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">Six generic binaries</text>
+<line x1="636" x2="683.70" y1="166" y2="166" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="683.70" cy="166" r="5" fill="#85e0d1"/>
+<text x="990" y="170" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">1.73×</text>
+<text x="34" y="198" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">32 MiB file info</text>
+<line x1="636" x2="678.20" y1="194" y2="194" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="678.20" cy="194" r="5" fill="#85e0d1"/>
+<text x="990" y="198" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">1.63×</text>
+<text x="34" y="226" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">32 MiB entropy</text>
+<line x1="636" x2="729.90" y1="222" y2="222" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="729.90" cy="222" r="5" fill="#85e0d1"/>
+<text x="990" y="226" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">2.96×</text>
+<text x="34" y="254" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">32 MiB, seven hashes</text>
+<line x1="636" x2="813.33" y1="250" y2="250" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="813.33" cy="250" r="5" fill="#85e0d1"/>
+<text x="990" y="254" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">7.76×</text>
+<text x="34" y="282" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">Desktop launch → Hex, 1 KiB Binary</text>
+<line x1="636" x2="645.54" y1="278" y2="278" stroke="#85e0d1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="645.54" cy="278" r="5" fill="#85e0d1"/>
+<text x="990" y="282" fill="#85e0d1" text-anchor="end" font-family="Consolas,monospace" font-size="16">1.12×</text>
+<text x="34" y="310" fill="#f3f8ff" font-family="system-ui,Segoe UI,sans-serif" font-size="15">Desktop launch → Hex, 16 MiB Binary</text>
+<line x1="636" x2="623.68" y1="306" y2="306" stroke="#ffa891" stroke-width="6" stroke-linecap="round"/>
+<circle cx="623.68" cy="306" r="5" fill="#ffa891"/>
+<text x="990" y="310" fill="#ffa891" text-anchor="end" font-family="Consolas,monospace" font-size="16">0.87×</text>
+</svg>
