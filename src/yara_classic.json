@@ -1,0 +1,846 @@
+{
+  "092ba6a9ab91b8f5c4e0e2dbefd8e7a3d5b283f7f00b94dc529f21647ae28718": [
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 1075,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 1326,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 1665,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 1681,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 2095,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 2184,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 2185,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 2241,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 3390,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 3431,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 3667,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 3749,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 4206,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 4207,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 4365,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 4639,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 5597,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 5793,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 5946,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 6170,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 6428,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 7158,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 7374,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 7400,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 7869,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 7945,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 8529,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 8585,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 9211,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 10091,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 10092,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 10117,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 10247,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 10252,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 10656,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 11248,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 11249,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 11553,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 11678,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 11689,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 13148,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 13326,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 14136,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 14245,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 14246,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 14619,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 14854,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 15752,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 15820,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 16560,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 16823,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 16931,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 18015,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 18116,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 18656,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 18792,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 19228,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 20273,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 20346,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 20452,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 20996,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 21999,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 22316,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 22669,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 23005,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 23006,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 23156,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 23278,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 23634,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 23913,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 24702,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 25336,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 26682,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 28242,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 28293,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 28294,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 28359,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 28945,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 29138,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 29325,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 30201,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 31295,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 31662,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 31952,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 31958,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 32239,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 32679,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 32680,
+      "message": "string \"$b\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 32766,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 32806,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 33099,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 33437,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 33784,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 34006,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 34457,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 34511,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 34623,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 34658,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 35376,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 35821,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 36715,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 36931,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 37728,
+      "message": "string \"$a\" may slow down scanning"
+    },
+    {
+      "file": "peid.yar",
+      "is_error": false,
+      "line": 38716,
+      "message": "string \"$a\" may slow down scanning"
+    }
+  ],
+  "13569babb0011cc8e4a1d178ecc37ee55c750e03cd13824961dab136ad8bb1ca": [
+    {
+      "file": "DiE_BasicHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 75,
+      "message": "string \"$pushal\" may slow down scanning"
+    },
+    {
+      "file": "DiE_BasicHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 77,
+      "message": "using deprecated \"entrypoint\" keyword. Use the \"entry_point\" function from PE module instead."
+    }
+  ],
+  "137585b849e8ebfdc108e7cebd505c8a2ddb257bd8ea3c28f50c1bc89e6f8247": [
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 10,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 20,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 30,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 40,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 50,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 60,
+      "message": "string \"$c0\" may slow down scanning"
+    }
+  ],
+  "33937658bc7f6fbdaa661c2f639ca5f9752beba7034dc6896d1826668d065727": [
+    {
+      "file": "DiE_InterestingThings_by_DosX.yar",
+      "is_error": false,
+      "line": 87,
+      "message": "string \"$pushad\" may slow down scanning"
+    },
+    {
+      "file": "DiE_InterestingThings_by_DosX.yar",
+      "is_error": false,
+      "line": 88,
+      "message": "string \"$pushedi\" may slow down scanning"
+    }
+  ],
+  "42dc3d4f36bb96c3954d8555448ee2a544c6063637502a83d3a3e464504e0e8b": [
+    {
+      "file": "DiE_EnhancedHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 308,
+      "message": "string \"$int3\" may slow down scanning"
+    }
+  ],
+  "4ec402292537c6a582adad4966e95b60434b9165e0e309a8df16f9a94c16ade6": [],
+  "5630dcac6074a55b8a743f04db9407237092159768f6da099d977df3741ece1c": [
+    {
+      "file": "DiE_EnhancedHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 176,
+      "message": "string \"$np\" may slow down scanning"
+    },
+    {
+      "file": "DiE_EnhancedHeuristics_by_DosX.yar",
+      "is_error": true,
+      "line": 182,
+      "message": "unreferenced string \"$np\""
+    },
+    {
+      "file": "DiE_EnhancedHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 310,
+      "message": "string \"$int3\" may slow down scanning"
+    },
+    {
+      "file": "DiE_EnhancedHeuristics_by_DosX.yar",
+      "is_error": true,
+      "line": 367,
+      "message": "unterminated regular expression"
+    },
+    {
+      "file": "DiE_EnhancedHeuristics_by_DosX.yar",
+      "is_error": true,
+      "line": 367,
+      "message": "syntax error, unexpected end of file, expecting '}'"
+    }
+  ],
+  "588911fc536c730de69a97b2e066aeda8a3c79206f34db368a2507019c60738b": [
+    {
+      "file": "packer.yar",
+      "is_error": false,
+      "line": 7430,
+      "message": "string \"$a0\" may slow down scanning"
+    },
+    {
+      "file": "packer.yar",
+      "is_error": false,
+      "line": 12032,
+      "message": "string \"$a0\" may slow down scanning"
+    }
+  ],
+  "5bfb0e30c60802c471e7025705aa4901247fdcb3f08722c9ea94e2b51e9bef82": [],
+  "a461f85779534a7490d3b70fb9d9dbfb9f64268b9eb0ddb59cd88b9da5c42a7d": [
+    {
+      "file": "packer.yar",
+      "is_error": false,
+      "line": 8242,
+      "message": "string \"$a0\" may slow down scanning"
+    },
+    {
+      "file": "packer.yar",
+      "is_error": false,
+      "line": 13349,
+      "message": "string \"$a0\" may slow down scanning"
+    }
+  ],
+  "acc343f2727df74cd5cde4dc4f5f5e9dfe0efa8bc38a22040e077b386f3dcb61": [
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 10,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 21,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 32,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 43,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 54,
+      "message": "string \"$c0\" may slow down scanning"
+    },
+    {
+      "file": "crypto_signature.yar",
+      "is_error": false,
+      "line": 65,
+      "message": "string \"$c0\" may slow down scanning"
+    }
+  ],
+  "c0290039b30f50ca428fe0bf78f1147b51e7081c1595c85dbf8252fa62228322": [
+    {
+      "file": "DosX_Heuristic.yar",
+      "is_error": false,
+      "line": 87,
+      "message": "string \"$pushal\" may slow down scanning"
+    },
+    {
+      "file": "DosX_Heuristic.yar",
+      "is_error": false,
+      "line": 89,
+      "message": "using deprecated \"entrypoint\" keyword. Use the \"entry_point\" function from PE module instead."
+    }
+  ],
+  "c5a166c1de527105308e4f6d44cb0413deef6f6ea880947eeee87df8634a5ea2": [],
+  "c5d3328834caf26fbc5dc4f2012ddbe2f79d009a980ef3a9dbdef2b0c6321329": [
+    {
+      "file": "DiE_BasicHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 75,
+      "message": "string \"$pushal\" may slow down scanning"
+    },
+    {
+      "file": "DiE_BasicHeuristics_by_DosX.yar",
+      "is_error": false,
+      "line": 77,
+      "message": "using deprecated \"entrypoint\" keyword. Use the \"entry_point\" function from PE module instead."
+    }
+  ],
+  "d2feabb3bb531a78613f666f3f0f30b806e6da8b1397749de3225bc18984936e": [],
+  "f09ad82c090bf8b675cf06785a16a35c2db9750d95695450a6dee3950cf33002": [
+    {
+      "file": "DiE_InterestingThings_by_DosX.yar",
+      "is_error": false,
+      "line": 87,
+      "message": "string \"$pushad\" may slow down scanning"
+    },
+    {
+      "file": "DiE_InterestingThings_by_DosX.yar",
+      "is_error": false,
+      "line": 88,
+      "message": "string \"$pushedi\" may slow down scanning"
+    }
+  ]
+}

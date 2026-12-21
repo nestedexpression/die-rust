@@ -1,0 +1,1101 @@
+{
+  "fixture_sha256": {
+    "archive.bz2": "cc857b996c2decb06582a45ffe0dc8469f6fce1d78b36dd57fc8c5df2581373f",
+    "archive.gz": "d6461088ff7a0f655172d0d8db63a290fd6dfe06aaa0e5f582f46491e2f64bf6",
+    "archive.tar": "fdb61063adca98eee8bf17bde37488a3ef29e3add7e087c929572be50cf17463",
+    "archive.xz": "80df6a7661bd8ac6b45fcac2fcc2c9c6c4074e97b481a0c64c21369ad87db07f",
+    "archive.zip": "630b9753ab5a8f64349924486128683baa302d3ad6b9ba579b1bc9d9a8c6f178",
+    "at5_0.bin": "8a585f05f7f576c5599187f648f8074d1620158217d4f5596c75763c39416902",
+    "at5_1.bin": "fcf090e7e73f98795024df98400934d4e789456aa26f462f0a0b222c70f9ae8a",
+    "audio.wav": "453fb369a4b3cdbc5d44af862e4a69288f03aa39b9e51aa748a22ebebb086fc0",
+    "bitmap.bmp": "9cb9e6b276d18f2cef7607d7f81ba7074b658cd64a93493d78aa7a5a501e1860",
+    "data.json": "ae60ccebc8df3ab8c05a21dfa5e76976a14010aebc675164b6532e9184596633",
+    "data_0.bin": "6832620857f1b39bd8569612544682451d8d696d32e93f07f00e12e9f494c928",
+    "data_1.bin": "84d96b22fceee373171f622f9cc4fd44b15d4ce7c645c64866abfe0270621323",
+    "data_elf64.bin": "655691e37c8e1981ec035d12c896c9836fe864b1e8eb1dab0a4d71595d600552",
+    "digits.txt": "1bd8fd47297046f993e608e398d5905b00a33e163c6b1172dd38887fed05ed6a",
+    "document.pdf": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+    "document.rtf": "7d421dd48b6f5258b91a3b64d94c6ed1c701c9d22e52f3ad698ee292c726b3f1",
+    "elf32.bin": "68966f83df177b9b66a4c492dbc05949cdfbb39d2ce2334a5bff2665ffc65c58",
+    "elf64.bin": "646031f045991ad3330751d1fcfdadaa825317d92846d6e300a528c0efb26606",
+    "elf_be32.bin": "34bbd8869b77e64c48c66dde5491b7e65a4380521a498d4433bc61f774e47ecd",
+    "gif.gif": "6c63cc5063ac82d8bbc925f9a31adf3a87f1510c021e0fde51854d60484b5019",
+    "header_0.bin": "984ed85b9052f05d92f31615a60239fd592f3eb6b5b539b1ad824cb97a5a142f",
+    "header_1.bin": "26332bde4d756b43bcf5cd887100816898137d43bce1fb1523b7aa9b5e2230ca",
+    "mach32.bin": "f7a34ea5717d90f469b1ac1b7eccd9abf2b328019b8bfabbcdcd73f1d9f56c57",
+    "mach64.bin": "a38960166f29361ddb4769f006154c2279361a807a04ee9604b9a81f9b3235c0",
+    "mach_data32.bin": "005200222f308b3e2ac3a18266145b422f220eab58b7daf67c37462e4b4e8b4c",
+    "mach_data64.bin": "6eb4589f28680ef6a0a636e75283ddce9986ca8924662ec0656901c438d8aa80",
+    "many.txt": "8f78329c59c3b88a73358e357d150823e61684e30f53d9588f3a060f6a139425",
+    "marker_elf32.bin": "a52a4f792870a94836487046ee7810752d47ae0a9fa36dd30d8b55f56f5652b4",
+    "marker_pe32.bin": "4983f615f245468731416d8c855532d3a28f266db3546b33c977cb58df91c99e",
+    "marker_pe64.bin": "15716985716ee7a8d631cb9914c325f98bf89396ddd561d3d9005360d811b0f4",
+    "mixed.txt": "2c30d418922ea0d9e94311b795088585f223456edefa883448da23971e7c1e6c",
+    "module.wasm": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+    "one.bin": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "pe32.bin": "3875d11c8c261b5737d780e4ffe1d5b3d79d52984ef489786327456dab28d1b3",
+    "pe64.bin": "33e6880b9fdbf70c602ba9f7e09f8198b152700034a8d7160bf267636b7a3636",
+    "photo.jpg": "9a0073a049805d17f3ed05de47f3bf2e7089bf531cda94aaec9580c2a4c9cb51",
+    "plain_compressed.bin": "c1ce5e8ebe49e0f11169e74d98901a4ba9608b201b4d53713119aba5792dfd6a",
+    "png.png": "cef3e14b095c5b860210d8453207f0513fb16cc89a01b86a69b685fa7ff7461e",
+    "sample.xml": "2a5ace6d506f4938a19cdf59df5bcf7d5be9d7a4b9b01e887ca1e100609a8a68",
+    "spectrum.bin": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+    "text.txt": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+    "text_patterns.txt": "23998573a8874585def24b516582f44c09cd1bf2176fc24e0fa8060a71dee6b3",
+    "two.bin": "4b3a43f592f577fcfcb5b0e1f42bec5182c9edc414e1f667528f56e7cf0be11d",
+    "universal.bin": "1d539323bfb3820f71b6b42313e28a7dbc957516547fe2d963212b80dd9a2233",
+    "utf16.txt": "022eda5e15c37a07040acf847facea878dd0042fdb9ada826d28b350c92d818b",
+    "wide_digits.bin": "790ed50f22c21e149b7686dc85913f97255c989533d879e8192fd7d25ea9dcd3",
+    "wide_hex_128.bin": "557cebd9345657633ba244008c0d9ba5e3cc4da4db3c0e13a1045f9495b4d9e4",
+    "wide_hex_256.bin": "0fe06eea77441e40c4bc065463a363889ca6dee878b6aee9bf758663c3db77a1",
+    "wide_hex_257.bin": "431a6bfa53c254480b5ffc41392bfe4432dab3f3466d1989d6612cfe36cffd3c",
+    "wide_hex_31.bin": "1637e677e8c8e13b23834628fc41754515393dce671e30c930f8381bd223147d",
+    "wide_hex_32.bin": "8a1c2fa5328458b7ac7da1f10af7bf3ca6815f2e8cf62452401871327a23054d",
+    "wide_hex_33.bin": "7e0251ac7dd85af0554330abd8ed3f851ad4f0b433104114fdf2cba273ca4416",
+    "wide_hex_63.bin": "0ae63d11f32a72faeee3fb138ff8b52f45fa1c6021265c8631c52e870ef34b2d",
+    "wide_hex_64.bin": "493b9562446170b9520368753bc94fb145934f9f61afcaf639c5ddd744b014c3",
+    "wide_hex_65.bin": "abe7e9fed67c309aa2cc5d09a7062d208f29943dba8b184dfa32d07e9b5c7145",
+    "wide_patterns.bin": "bd224c8630bfcae69a567d81ed3acaaffb4f4b5c291e8c65b971de6c0b0601e6",
+    "wide_word_0.bin": "ec278a38901287b2771a13739520384d43e4b078f78affe702def108774cce24",
+    "wide_word_1.bin": "cbe683f8d9ff0accdbe86f517457f089c62c7de47b2b7ad9ce794e5b48c8169c",
+    "wide_word_2.bin": "df33a2ad158c63a395a33593a0c3f3b20a5b4490e88805878c8a17db3d3365cb",
+    "wide_word_3.bin": "5a2d8cd24a18fbe7036c910a4f05c5553868f2abaa48b1c0a635272bfc0f412b",
+    "wide_word_4.bin": "88c6347542578912c77d5390bd2e54abde8858d51e18492da0bd474886ab27bb",
+    "wide_word_5.bin": "7e8e93611c2702c56bda4823cace2173de8edee9be7be849afbc638725b6ea82",
+    "zero.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "suite": {
+    "classic_callbacks": 945,
+    "classic_matches": 254,
+    "classic_patterns": 1467,
+    "classic_warnings": 14,
+    "details": {
+      "archive.bz2": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "archive.gz": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "archive.tar": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "08478b7303e0c4de642836b9c2c3c5acf98106e0acbb83bf803ab71b5de04f0a",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "08478b7303e0c4de642836b9c2c3c5acf98106e0acbb83bf803ab71b5de04f0a"
+      },
+      "archive.xz": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "9e30d2587ad6ab8e5cd6f4e57f6d5ce5ae4da3640c96fa15ed3af81a85a30d99",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "9e30d2587ad6ab8e5cd6f4e57f6d5ce5ae4da3640c96fa15ed3af81a85a30d99"
+      },
+      "archive.zip": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "at5_0.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_math",
+          "entrypoint:ep_read",
+          "entrypoint:ep_range",
+          "entrypoint:ep_index",
+          "groups:gate"
+        ],
+        "classic_sha256": "dad0fac305d17b94cc75f2893f3ca5364321db7e81e7fb5400635a185bac5b1d",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_math",
+          "entrypoint:ep_read",
+          "entrypoint:ep_range",
+          "entrypoint:ep_index",
+          "groups:gate"
+        ],
+        "rust_sha256": "dad0fac305d17b94cc75f2893f3ca5364321db7e81e7fb5400635a185bac5b1d"
+      },
+      "at5_1.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_math",
+          "entrypoint:ep_read",
+          "entrypoint:ep_range",
+          "entrypoint:ep_index",
+          "groups:gate"
+        ],
+        "classic_sha256": "dad0fac305d17b94cc75f2893f3ca5364321db7e81e7fb5400635a185bac5b1d",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_math",
+          "entrypoint:ep_read",
+          "entrypoint:ep_range",
+          "entrypoint:ep_index",
+          "groups:gate"
+        ],
+        "rust_sha256": "dad0fac305d17b94cc75f2893f3ca5364321db7e81e7fb5400635a185bac5b1d"
+      },
+      "audio.wav": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "bitmap.bmp": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "data.json": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "data_0.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "groups:gate"
+        ],
+        "classic_sha256": "df88438330e0fb1dc52e1c5b019a5caaef89312b2f2b798d989913e63a97da63",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "groups:gate"
+        ],
+        "rust_sha256": "df88438330e0fb1dc52e1c5b019a5caaef89312b2f2b798d989913e63a97da63"
+      },
+      "data_1.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "groups:gate"
+        ],
+        "classic_sha256": "df88438330e0fb1dc52e1c5b019a5caaef89312b2f2b798d989913e63a97da63",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "groups:gate"
+        ],
+        "rust_sha256": "df88438330e0fb1dc52e1c5b019a5caaef89312b2f2b798d989913e63a97da63"
+      },
+      "data_elf64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_math",
+          "entrypoint:ep_read",
+          "entrypoint:ep_range",
+          "entrypoint:ep_index",
+          "groups:gate",
+          "groups:fixed",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "classic_sha256": "87381a90a0132a2bc469041f73b3bd640bdc0dbc36566334cdef7c42d077e9d7",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_math",
+          "entrypoint:ep_read",
+          "entrypoint:ep_range",
+          "entrypoint:ep_index",
+          "groups:gate",
+          "groups:fixed",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "rust_sha256": "87381a90a0132a2bc469041f73b3bd640bdc0dbc36566334cdef7c42d077e9d7"
+      },
+      "digits.txt": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "classic_sha256": "ba99200f7c62b07e51412344b3aa910f00746166eea8cb8f191dadd1a725ab50",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "rust_sha256": "ba99200f7c62b07e51412344b3aa910f00746166eea8cb8f191dadd1a725ab50"
+      },
+      "document.pdf": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "e58ac5b925e2d625eef2395c6efc75cec2c47c4a3e023f9e345186987a5052f3",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "e58ac5b925e2d625eef2395c6efc75cec2c47c4a3e023f9e345186987a5052f3"
+      },
+      "document.rtf": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "2568c9971321d1f83c6be60a06414dac832a9cd0c321cd32685c241bd7ce2667",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "2568c9971321d1f83c6be60a06414dac832a9cd0c321cd32685c241bd7ce2667"
+      },
+      "elf32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "cd9bfa38ee54acdb582617d7b691a7d55f87be00b9e18d731177b5aa02f32504",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "cd9bfa38ee54acdb582617d7b691a7d55f87be00b9e18d731177b5aa02f32504"
+      },
+      "elf64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "cd9bfa38ee54acdb582617d7b691a7d55f87be00b9e18d731177b5aa02f32504",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "cd9bfa38ee54acdb582617d7b691a7d55f87be00b9e18d731177b5aa02f32504"
+      },
+      "elf_be32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "cd9bfa38ee54acdb582617d7b691a7d55f87be00b9e18d731177b5aa02f32504",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "cd9bfa38ee54acdb582617d7b691a7d55f87be00b9e18d731177b5aa02f32504"
+      },
+      "gif.gif": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "header_0.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "groups:gate"
+        ],
+        "classic_sha256": "76f40de65a3b8c8dde44fac29c6a944979d4b0260a873440a1d05df6dac36210",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "groups:gate"
+        ],
+        "rust_sha256": "76f40de65a3b8c8dde44fac29c6a944979d4b0260a873440a1d05df6dac36210"
+      },
+      "header_1.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "groups:gate"
+        ],
+        "classic_sha256": "76f40de65a3b8c8dde44fac29c6a944979d4b0260a873440a1d05df6dac36210",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "groups:gate"
+        ],
+        "rust_sha256": "76f40de65a3b8c8dde44fac29c6a944979d4b0260a873440a1d05df6dac36210"
+      },
+      "mach32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "mach64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "mach_data32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "mach_data64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "many.txt": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "classic_sha256": "1c88fcbfd06c6209a67ae1a7363879e34f7802c53bc38027997c0b73b86511a5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "rust_sha256": "1c88fcbfd06c6209a67ae1a7363879e34f7802c53bc38027997c0b73b86511a5"
+      },
+      "marker_elf32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "entrypoint:ep_anchor",
+          "groups:gate",
+          "groups:fixed",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "classic_sha256": "f604b8b2bb768930f837d24a74462b756a8c90f7cbf86e8ce6368236e6c39392",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "entrypoint:ep_anchor",
+          "groups:gate",
+          "groups:fixed",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "rust_sha256": "f604b8b2bb768930f837d24a74462b756a8c90f7cbf86e8ce6368236e6c39392"
+      },
+      "marker_pe32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "entrypoint:ep_anchor",
+          "groups:gate"
+        ],
+        "classic_sha256": "092ad76a6ec3a81c07f9115a56ebc40729d3872f9ce4e2e07ff2936fd6353c9b",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "entrypoint:ep_anchor",
+          "groups:gate"
+        ],
+        "rust_sha256": "092ad76a6ec3a81c07f9115a56ebc40729d3872f9ce4e2e07ff2936fd6353c9b"
+      },
+      "marker_pe64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "entrypoint:ep_anchor",
+          "groups:gate"
+        ],
+        "classic_sha256": "092ad76a6ec3a81c07f9115a56ebc40729d3872f9ce4e2e07ff2936fd6353c9b",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_positive",
+          "entrypoint:ep_range",
+          "entrypoint:ep_anchor",
+          "groups:gate"
+        ],
+        "rust_sha256": "092ad76a6ec3a81c07f9115a56ebc40729d3872f9ce4e2e07ff2936fd6353c9b"
+      },
+      "mixed.txt": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "classic_sha256": "54ed7a90c48e30bca3d7489402c03dba6c91a4b7bcb2894820bd78b5886637ea",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "rust_sha256": "54ed7a90c48e30bca3d7489402c03dba6c91a4b7bcb2894820bd78b5886637ea"
+      },
+      "module.wasm": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "02c1c9ce30d1867ae2fbe085b80d051951c6a07d229c781814a9daa0bbe518bf",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "02c1c9ce30d1867ae2fbe085b80d051951c6a07d229c781814a9daa0bbe518bf"
+      },
+      "one.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "pe32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate"
+        ],
+        "classic_sha256": "c3ccdc1151aa8c14b1c5a9e9a200f383f7e2b9b46c58d7b98aacb0c2558766c5",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate"
+        ],
+        "rust_sha256": "c3ccdc1151aa8c14b1c5a9e9a200f383f7e2b9b46c58d7b98aacb0c2558766c5"
+      },
+      "pe64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate"
+        ],
+        "classic_sha256": "c3ccdc1151aa8c14b1c5a9e9a200f383f7e2b9b46c58d7b98aacb0c2558766c5",
+        "rust_ids": [
+          "entrypoint:ep_defined",
+          "entrypoint:ep_zero",
+          "groups:gate"
+        ],
+        "rust_sha256": "c3ccdc1151aa8c14b1c5a9e9a200f383f7e2b9b46c58d7b98aacb0c2558766c5"
+      },
+      "photo.jpg": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "classic_sha256": "4f64424a7cb7c1f7e9bfc19f01b9878657548c75c45f6998edcfc6e5da492171",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "rust_sha256": "4f64424a7cb7c1f7e9bfc19f01b9878657548c75c45f6998edcfc6e5da492171"
+      },
+      "plain_compressed.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "png.png": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "1d72678c140bb5036bc0569dfd54d2e20228652777707505bacd3779efb19c49",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "1d72678c140bb5036bc0569dfd54d2e20228652777707505bacd3779efb19c49"
+      },
+      "sample.xml": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "6faf643bd3800465ceb3ec369cc3c1537a24dbcf8dba6a083d5027973f2a8657",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "6faf643bd3800465ceb3ec369cc3c1537a24dbcf8dba6a083d5027973f2a8657"
+      },
+      "spectrum.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "classic_sha256": "c3c99e839e886e1edea00425532f49a3b153ad4f79e958d2800cb35d32a41bbc",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:group"
+        ],
+        "rust_sha256": "c3c99e839e886e1edea00425532f49a3b153ad4f79e958d2800cb35d32a41bbc"
+      },
+      "text.txt": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "text_patterns.txt": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "classic_sha256": "fc8d6351d54b2c51467c6360f2883c638a4eb13687b0a48d770e5a1f942db44d",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:word_count",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "rust_sha256": "fc8d6351d54b2c51467c6360f2883c638a4eb13687b0a48d770e5a1f942db44d"
+      },
+      "two.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "universal.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "utf16.txt": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "c06d56e835865bdbd464e89ddb36f0ccf5e733996ea5d71dcc6b6afe10ce0d83",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "c06d56e835865bdbd464e89ddb36f0ccf5e733996ea5d71dcc6b6afe10ce0d83"
+      },
+      "wide_digits.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "bb6c5d4a17b74214377835db48b5f94c84cf96221e4b3589c4a2b573b9296106",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "bb6c5d4a17b74214377835db48b5f94c84cf96221e4b3589c4a2b573b9296106"
+      },
+      "wide_hex_128.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "b8b90fcf751a2cca77dcc243d0d9b88e74d6f657b121bafbb3fe30a6b078492e",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "b8b90fcf751a2cca77dcc243d0d9b88e74d6f657b121bafbb3fe30a6b078492e"
+      },
+      "wide_hex_256.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:fixed",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "classic_sha256": "42c52855b75ef6fc6c3a2f6fe481b0b978566900738f0cf47d763c4821adce6a",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:fixed",
+          "groups:tag_meta",
+          "groups:group"
+        ],
+        "rust_sha256": "42c52855b75ef6fc6c3a2f6fe481b0b978566900738f0cf47d763c4821adce6a"
+      },
+      "wide_hex_257.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "d9b9f2246420ed6893b012b34aff2860aebd80cc5285d4e9f398482822264bab",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "d9b9f2246420ed6893b012b34aff2860aebd80cc5285d4e9f398482822264bab"
+      },
+      "wide_hex_31.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "c7edbc046b5cb0f6e6e4dc878fb792079690511624421ac2803503475a08bdd9",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "c7edbc046b5cb0f6e6e4dc878fb792079690511624421ac2803503475a08bdd9"
+      },
+      "wide_hex_32.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "15a09996cfab783782f4c35b579f61da336119d454b236457bd36847b4598749",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "15a09996cfab783782f4c35b579f61da336119d454b236457bd36847b4598749"
+      },
+      "wide_hex_33.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "2a3a2c2e991d77298006b56cba20c46b7f41bc0ee5aa0b3289654203437b74b3",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "2a3a2c2e991d77298006b56cba20c46b7f41bc0ee5aa0b3289654203437b74b3"
+      },
+      "wide_hex_63.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "8c906ac1f5c6c88bdd9105ad25b3927b7f3f860b22bfcd6a5693aa2bd14b5d57",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "8c906ac1f5c6c88bdd9105ad25b3927b7f3f860b22bfcd6a5693aa2bd14b5d57"
+      },
+      "wide_hex_64.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "9bbb9cc5ea5b81fc5d746406efafcfddc32dda94de848a89f3f122a9d934231f",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "9bbb9cc5ea5b81fc5d746406efafcfddc32dda94de848a89f3f122a9d934231f"
+      },
+      "wide_hex_65.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "ebcc554b805053d45421f72bb20bf7441c4103549b3b850e010546c2895d2ff6",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "ebcc554b805053d45421f72bb20bf7441c4103549b3b850e010546c2895d2ff6"
+      },
+      "wide_patterns.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "a2d51d6187be86ca29bcdcf330451775690f854ad9ab86c2d05d67adb27f7b11",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "a2d51d6187be86ca29bcdcf330451775690f854ad9ab86c2d05d67adb27f7b11"
+      },
+      "wide_word_0.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "wide_word_1.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "wide_word_2.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "wide_word_3.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "classic_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate"
+        ],
+        "rust_sha256": "b0039cd3ea0bac3782790d71c6a51610a0d988448c821d0714e7c861a8d046b5"
+      },
+      "wide_word_4.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "aab06ff1f6cec680431962b59fc5c03ca2e4d1adb0a5b07856d41945574052a2",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "aab06ff1f6cec680431962b59fc5c03ca2e4d1adb0a5b07856d41945574052a2"
+      },
+      "wide_word_5.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "classic_sha256": "3f855c7d907f44f984400e75e79e5618302e0d1371f8d8423193d8aa84b04e72",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math",
+          "groups:gate",
+          "groups:tag_meta"
+        ],
+        "rust_sha256": "3f855c7d907f44f984400e75e79e5618302e0d1371f8d8423193d8aa84b04e72"
+      },
+      "zero.bin": {
+        "classic_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math"
+        ],
+        "classic_sha256": "c29a75e4d7728bb91958be6d5431e9377c291e9a4e144c341afb4e2f7890db47",
+        "rust_ids": [
+          "entrypoint:ep_none",
+          "entrypoint:ep_undef_math"
+        ],
+        "rust_sha256": "c29a75e4d7728bb91958be6d5431e9377c291e9a4e144c341afb4e2f7890db47"
+      }
+    },
+    "differences": [],
+    "files": {
+      "entrypoint.yar": "a3802b4c7b0281a222d9da6e6869141f504121d10ec91802bc2a61dfd0148ec9",
+      "groups.v1.yar": "9c9d08394e1be4224572a545f0ef3d7d215f661f94ea76f1b09be9ef2834191e",
+      "groups.v2.yar": "76edcd014d1fec185b9fb06f1f19932a2f5ac61348a9810cc8e576fb2f4e4f93"
+    },
+    "outcome": "identical-on-fixtures",
+    "root_count": 3,
+    "rules": 16,
+    "rust_matches": 254,
+    "rust_patterns": 1467,
+    "rust_warnings": 0,
+    "scans": 63,
+    "suite": "custom"
+  }
+}

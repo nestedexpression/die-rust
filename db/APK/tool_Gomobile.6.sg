@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/golang/mobile/blob/master/cmd/gomobile/bind_androidapp.go
+
+meta("tool", "gomobile");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libgojni\\.so$");
+
+    return result();
+}

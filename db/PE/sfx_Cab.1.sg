@@ -1,0 +1,44 @@
+// Detect It Easy: detection rule file
+// Author: Jason Hood <jadoxa@yahoo.com.au>
+
+// https://en.wikipedia.org/wiki/Cabinet_(file_format)
+meta("sfx", "Microsoft Cabinet");
+
+function detect() {
+    var sStub = PE.getWindowsCabinetStub();
+    var sManifest = sStub ? "" : PE.getManifest();
+    if (sStub) {
+        // SFXCAB can publish the package revision in the fixed file version.
+        sVersion = PE.getFixedVersionInfo().ProductVersion;
+        bDetected = true;
+    } else if (/sfxcab/i.test(sManifest)) {
+        if (/<assemblyIdentity\b[^>]*\bname\s*=\s*["']sfxcab\.exe["']/i.test(sManifest)) {
+            sVersion = PE.getFixedVersionInfo().ProductVersion;
+        }
+        bDetected = true;
+    } else if (PE.compareEP("558bec81ec........535657ff15........a3........ff15........a1........6625....3d") && PE.compare("'MSCF'00000000", 0x5000)) {
+        bDetected = true;
+    } else if (PE.compareEP("6a..68........e8........66813d............75..a1........81b8................75..") && PE.compareOverlay("'MSCF'00000000")) {
+        bDetected = true;
+    } else if (PE.compareEP("e9$$$$$$$$558bec81ec........830d..........5356576a..33dbbf........68........895d..881d")) {
+        bDetected = true;
+    }
+
+    if (PE.getNumberOfResources() > 0) {
+        if (PE.compare("'MSCF'00000000", PE.getResourceNameOffset("CABINET"))) {
+            bDetected = true;
+        }
+
+        if (PE.compare("'MSCF'00000000", PE.getResourceNameOffset("IDR_CABFILE"))) {
+            bDetected = true;
+        }
+
+    }
+
+    // Ported from Nauz File Detector (SpecAbstract modules/nfd_pe.cpp:4355-4360)
+    if (!bDetected && !PE.isNet() && PE.getVersionStringInfo("FileDescription").indexOf("Self-Extracting Cabinet") != -1) {
+        bDetected = true;
+    }
+
+    return result();
+}

@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/dotnet/android
+
+meta("library", "Xamarin.Android / .NET for Android");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libmonodroid\\.so$");
+
+    return result();
+}

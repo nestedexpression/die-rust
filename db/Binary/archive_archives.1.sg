@@ -1,0 +1,690 @@
+// Detect It Easy: detection rule file
+// Authors: hypn0 <hypn0@mail.ru>, Kaens (TG@kaens), LinXP
+// Author: hors <horsicq@gmail.com>
+
+meta("archive", "");
+
+function detect() {
+    function isCRX() {
+        var size = Binary.getSize();
+        if (size < 16 || !Binary.compare("'Cr24'")) return false;
+        var version = Binary.readDword(4), offset;
+        if (version == 2) offset = 16 + Binary.readDword(8) + Binary.readDword(12);
+        else if (version == 3) offset = 12 + Binary.readDword(8);
+        else return false;
+        if (offset <= (version == 2 ? 16 : 12) || offset + 30 > size || !Binary.compare("504b0304", offset)) return false;
+        sVersion = String(version);
+        return true;
+    }
+
+    function isLZFSE() {
+        var size = Binary.getSize(), offset = 0, blocks = 0;
+        if (size < 12 || !Binary.compare("'bvx'")) return false;
+        while (blocks <= 65536 && offset + 4 <= size) {
+            var magic = Binary.readDword(offset), header, packed, raw;
+            if (magic == 0x24787662) return blocks > 0 && offset + 4 == size; // bvx$
+            if (offset + 8 > size) return false;
+            raw = Binary.readDword(offset + 4);
+            if (magic == 0x2d787662) { header = 8; packed = raw; } // bvx-
+            else if (magic == 0x6e787662) { // bvxn (LZVN)
+                if (offset + 12 > size) return false;
+                header = 12; packed = Binary.readDword(offset + 8);
+                if (packed < 8 || raw > packed * 136 || !Binary.compare("0600000000000000", offset + header + packed - 8)) return false;
+            } else if (magic == 0x31787662 || magic == 0x32787662) { // bvx1 / bvx2
+                if (offset + 32 > size) return false;
+                var literals, matches, literalPacked, matchPacked;
+                if (magic == 0x31787662) {
+                    header = 772;
+                    literals = Binary.readDword(offset + 12); matches = Binary.readDword(offset + 16);
+                    literalPacked = Binary.readDword(offset + 20); matchPacked = Binary.readDword(offset + 24);
+                } else {
+                    header = Binary.readDword(offset + 24);
+                    literals = Binary.readDword(offset + 8) & 0xfffff;
+                    literalPacked = ((Binary.readDword(offset + 8) >>> 20) | ((Binary.readDword(offset + 12) & 255) << 12));
+                    matches = (Binary.readDword(offset + 12) >>> 8) & 0xfffff;
+                    matchPacked = (Binary.readDword(offset + 20) >>> 8) & 0xfffff;
+                    if (header < 32 || header > 752) return false;
+                }
+                if (literals > 40000 || matches > 10000) return false;
+                var runLimit = Math.min(matches * 315, 40064);
+                var matchLimit = Math.min(matches * 2359, matches * 15 + matchPacked * 1720);
+                if (raw > runLimit + matchLimit) return false;
+                packed = literalPacked + matchPacked;
+            } else return false;
+            if (header > size - offset || packed > size - offset - header) return false;
+            offset += header + packed;
+            blocks++;
+        }
+        return false;
+    }
+
+    function isDCL() {
+        var size = Binary.getSize();
+        // DCL has only a two-byte prelude. Require its complete token grammar,
+        // valid backreferences, end marker and no unaccounted trailing bytes.
+        if (size < 4 || size > 0x800000 || Binary.readByte(0) > 1 || Binary.readByte(1) < 4 || Binary.readByte(1) > 6) return false;
+        var data = Binary.readBytes(0, size), offset = 0, bits = 0, available = 0, work = 0;
+        function getBits(count) {
+            while (available < count) {
+                if (offset >= size) return -1;
+                bits |= data[offset++] << available; available += 8;
+            }
+            var value = bits & ((1 << count) - 1);
+            bits >>>= count; available -= count;
+            return value;
+        }
+        function tree(runs, width) {
+            var counts = [], lengths = [], symbols = [], offsets = [], i, j;
+            for (i = 0; i <= 13; i++) counts[i] = 0;
+            for (i = 0; i < runs.length; i++) {
+                for (j = 0; j <= (runs[i] >> 4); j++) { lengths.push(runs[i] & 15); counts[runs[i] & 15]++; }
+            }
+            offsets[1] = 0;
+            for (i = 1; i < 13; i++) offsets[i + 1] = offsets[i] + counts[i];
+            for (i = 0; i < lengths.length; i++) symbols[offsets[lengths[i]]++] = i;
+            var table = [], first = 0, position = 0;
+            for (var length = 1; length <= width; length++) {
+                for (i = 0; i < counts[length]; i++) {
+                    var code = first + i, streamBits = 0;
+                    for (j = 0; j < length; j++) streamBits |= (((code >> (length - 1 - j)) & 1) ^ 1) << j;
+                    for (var fill = streamBits; fill < (1 << width); fill += 1 << length) table[fill] = (length << 8) | symbols[position + i];
+                }
+                position += counts[length];
+                first = (first + counts[length]) << 1;
+            }
+            return [table, width, (1 << width) - 1];
+        }
+        function symbol(t) {
+            while (available < t[1] && offset < size) {
+                bits |= data[offset++] << available; available += 8;
+            }
+            var entry = t[0][bits & t[2]], length = entry >>> 8;
+            if (!length || length > available) return -1;
+            bits >>>= length; available -= length;
+            return entry & 255;
+        }
+        var lengths = tree([2,35,36,53,38,23], 7), distances = tree([2,20,53,230,247,151,248], 8), literals = null;
+        var bases = [3,2,4,5,6,7,8,9,10,12,16,24,40,72,136,264], extras = [0,0,0,0,0,0,0,0,1,2,3,4,5,6,7,8];
+        var streams = 0;
+        while (offset < size && streams < 65536) {
+            var mode = getBits(8), dictionary = getBits(8), produced = 0, ended = false;
+            if (mode < 0 || mode > 1 || dictionary < 4 || dictionary > 6) return false;
+            if (mode && !literals) literals = tree([11,124,8,7,28,7,188,13,76,4,10,8,12,10,12,10,8,23,8,9,7,6,7,8,7,6,55,8,23,24,12,11,7,9,11,12,6,7,22,5,7,24,6,11,9,6,7,22,7,11,38,7,9,8,25,11,8,11,9,12,8,12,5,38,5,38,5,11,7,5,6,21,6,10,53,8,7,24,10,27,44,253,253,253,252,252,252,13,12,45,12,45,12,61,12,45,44,173], 13);
+            while (++work <= 0x400000) {
+                var match = getBits(1); if (match < 0) return false;
+                if (!match) {
+                    if ((mode ? symbol(literals) : getBits(8)) < 0) return false;
+                    produced++;
+                } else {
+                    var code = symbol(lengths); if (code < 0) return false;
+                    var extra = getBits(extras[code]); if (extra < 0) return false;
+                    var length = bases[code] + extra;
+                    if (length == 519) { ended = true; break; }
+                    var distanceBits = length == 2 ? 2 : dictionary, distanceCode = symbol(distances);
+                    extra = getBits(distanceBits);
+                    if (distanceCode < 0 || extra < 0 || (distanceCode << distanceBits) + extra + 1 > produced) return false;
+                    produced += length;
+                }
+                if (produced > 0x40000000) return false;
+            }
+            if (!ended) return false;
+            // Each concatenated stream begins at the next byte boundary.
+            offset -= available >> 3;
+            bits = 0; available = 0; streams++;
+        }
+        return streams > 0 && offset == size;
+    }
+
+    function isBIGF() {
+        var size = Binary.getSize();
+        if (size < 25 || !(Binary.compare("'BIGF'") || Binary.compare("'BIG4'")) || Binary.compare("'BIGF'00'ZBL'")) return false;
+        var count = Binary.read_uint32(8, _BE), offset = 16;
+        if (!count || count > 65536 || count > (size - 16) / 9) return false;
+        for (var i = 0; i < count; i++) {
+            if (offset + 9 > size) return false;
+            var dataOffset = Binary.read_uint32(offset, _BE), dataSize = Binary.read_uint32(offset + 4, _BE);
+            if (dataOffset == 0xcdcdcdcd && dataSize == 0xcdcdcdcd) return i > 0;
+            if (dataOffset > size || dataSize > size - dataOffset) return false;
+            offset += 8;
+            var length = 0;
+            while (offset < size && length <= 1024 && Binary.readByte(offset) != 0) { offset++; length++; }
+            if (!length || length > 1024 || offset >= size) return false;
+            offset++;
+        }
+        return true;
+    }
+
+    function isCompressedSaveDskF() {
+        var size = Binary.getSize();
+        if (size < 256 || !Binary.compare("AA5A") || Binary.read_uint16(4, _LE) !== 512) return false;
+        var cylinders = Binary.read_uint16(24, _LE), heads = Binary.read_uint16(26, _LE);
+        var trackSectors = Binary.read_uint16(28, _LE), sectors = Binary.read_uint16(34, _LE);
+        var total = cylinders * heads * trackSectors;
+        var comment = Binary.read_uint16(36, _LE), offset = Binary.read_uint16(38, _LE);
+        if (!cylinders || cylinders > 255 || !heads || heads > 4 || !trackSectors || trackSectors > 63 ||
+            !sectors || sectors > total || comment < 40 || offset <= comment || offset + 3 > size ||
+            Binary.readByte(offset - 1) !== 0 || size - offset >= sectors * 512) return false;
+
+        // A 512-byte prefix fits before SaveDskF's fixed 12-bit dictionary
+        // can fill and start recycling entries.
+        var table = [''], data = '', previous = '', bit = 0;
+        for (var i = 0; i < 256; ++i) table.push(String.fromCharCode(i));
+        while (data.length < 512 && offset + 1 < size) {
+            var word = (Binary.readByte(offset) << 8) | Binary.readByte(offset + 1);
+            var code = bit ? word & 0x0fff : word >>> 4;
+            offset += bit ? 2 : 1;
+            bit = !bit;
+            if (code === 0 || code > table.length || (code === table.length && !previous)) return false;
+            var value = code === table.length ? previous + previous.charAt(0) : table[code];
+            data += value;
+            if (previous) table.push(previous + value.charAt(0));
+            previous = value;
+        }
+        if (data.length < 512 || data.charCodeAt(510) !== 0x55 || data.charCodeAt(511) !== 0xaa) return false;
+        var jump = data.charCodeAt(0);
+        if (jump !== 0xe9 && (jump !== 0xeb || data.charCodeAt(2) !== 0x90)) return false;
+
+        function boot16(at) {
+            return data.charCodeAt(at) | (data.charCodeAt(at + 1) << 8);
+        }
+        return boot16(11) === 512 && boot16(14) === Binary.read_uint16(8, _LE) &&
+            data.charCodeAt(16) === Binary.readByte(10) && boot16(17) === Binary.read_uint16(11, _LE) &&
+            boot16(19) === total && data.charCodeAt(21) === Binary.readByte(2) &&
+            boot16(22) === Binary.readByte(17) && boot16(24) === trackSectors && boot16(26) === heads;
+    }
+
+    function isTruncatedBIGF() {
+        var size = Binary.getSize();
+        if (size < 40 || !Binary.compare("'BIGF'") || Binary.compare("'BIGF'00'ZBL'")) return false;
+        var declared = Binary.read_uint32(4, _BE), count = Binary.read_uint32(8, _BE);
+        var dataStart = Binary.read_uint32(12, _BE);
+        if (declared <= size || count < 3 || count > 65536 ||
+            dataStart >= size || dataStart < 16 + count * 10) return false;
+
+        // A complete directory can identify a cut container if its members
+        // account for every byte of the declared data range.
+        var position = 16, expected = dataStart;
+        for (var i = 0; i < count; ++i) {
+            if (position + 10 > dataStart) return false;
+            var offset = Binary.read_uint32(position, _BE);
+            var length = Binary.read_uint32(position + 4, _BE);
+            if (offset !== expected || length === 0 || length > declared - offset) return false;
+            expected = offset + length;
+            position += 8;
+            var begin = position;
+            while (position < dataStart && position - begin <= 260 && Binary.readByte(position) !== 0) {
+                var byte = Binary.readByte(position);
+                if (byte < 0x20 || byte >= 0x7f) return false;
+                ++position;
+            }
+            if (position === begin || position === dataStart || position - begin > 260) return false;
+            ++position;
+        }
+        return position === dataStart && expected === declared;
+    }
+
+    function isMSKN2() {
+        if (Binary.getSize() < 14 || !Binary.compare("'_MCT'00'KSLZ'")) return false;
+        var cmf = Binary.readByte(9), flg = Binary.readByte(10);
+        return (cmf & 15) == 8 && (cmf >> 4) <= 7 && ((cmf * 256 + flg) % 31) == 0;
+    }
+
+    function isSKF2() {
+        var size = Binary.getSize(), length = Binary.readByte(0);
+        if (size < 25 || (length != 6 && length != 7) || !Binary.compare("'SKF2.'", 1)) return false;
+        if (!/^[0-9]{1,2}$/.test(Binary.getString(6, length - 5))) return false;
+        var version = Number(Binary.getString(6, length - 5)), offset = length + 1;
+        var count = version > 18 ? 10 : 4;
+        for (var i = 0; i < count; i++) {
+            if (offset + 4 > size) return false;
+            var field = Binary.readDword(offset); offset += 4;
+            if (field > 1024 || field > size - offset) return false;
+            offset += field;
+        }
+        if (offset + 4 > size || Binary.readDword(offset) > 1000000) return false;
+        sVersion = Binary.getString(4, length - 3);
+        return true;
+    }
+
+    function isStuffIt5() {
+        var nSize = Binary.getSize();
+        var sSuffix = " Aladdin Systems, Inc., http://www.aladdinsys.com/StuffIt/\r\n";
+        if (nSize < 100 || !Binary.compare("'StuffIt (c)1997-'")) return false;
+        if (Binary.read_ansiString(20, sSuffix.length) !== sSuffix) return false;
+        if (Binary.read_uint8(82) !== 5 || Binary.read_uint32(84, _BE) !== nSize || Binary.read_uint16(92, _BE) === 0) return false;
+        var nPos = Binary.read_uint32(94, _BE);
+        if (nPos < 100 || nPos + 34 > nSize || Binary.read_uint32(nPos, _BE) !== 0xA5A5A5A5) return false;
+        var nLen = Binary.read_uint16(nPos + 6, _BE);
+        if (nLen < 48 || nPos + nLen > nSize) return false;
+        var nStored = Binary.read_uint16(nPos + 32, _BE);
+        var nCrc = 0;
+        for (var i = 0; i < nLen; i++) {
+            var b = (i === 32 || i === 33) ? 0 : Binary.read_uint8(nPos + i);
+            nCrc ^= b;
+            for (var j = 0; j < 8; j++) {
+                nCrc = (nCrc & 1) ? ((nCrc >>> 1) ^ 0xA001) : (nCrc >>> 1);
+            }
+        }
+        return (nCrc & 0xFFFF) === nStored;
+    }
+
+    if (Binary.compare("a596fdff")) {
+        bDetected = true;
+        sName = "FTCOMP";
+    } else if (Binary.compare("a596..0a")) {
+        bDetected = true;
+        sName = "IBMPACK1";
+    } else if (Binary.compare("a596feff")) {
+        bDetected = true;
+        sName = "IBMPACK2";
+    } else if (Binary.compare("aced00057704")) {
+        bDetected = true;
+        sName = "IzPack";
+    } else if (isLZFSE()) {
+        bDetected = true;
+        sName = "LZFSE";
+    } else if (Binary.compare("'SIT!'")) {
+        bDetected = true;
+        sName = "SIT";
+    } else if (isStuffIt5()) {
+        bDetected = true;
+        sName = "SIT";
+        sVersion = "5";
+        sOptions = "Archive format; header CRC verified";
+    } else if (Binary.compare("06'SKF3.0'") || isSKF2()) {
+        bDetected = true;
+        sName = "SKF";
+    } else if (Binary.compare("'Archive'00................2800000064")) {
+        bDetected = true;
+        sName = "ArcFS";
+    } else if (Binary.compare("'ARCV'0002")) {
+        bDetected = true;
+        sName = "ARCV 2";
+    } else if (Binary.compare("09006bea")) {
+        bDetected = true;
+        sName = "BFF";
+    } else if (isDCL()) {
+        bDetected = true;
+        sName = "DCL";
+    } else if (Binary.compare("....'-lh'..2d") || Binary.compare("....'-lz'..2d") || Binary.compare("....'-pm'..2d")) {
+        sVersion = Binary.getString(2, 5)
+        bDetected = true;
+        switch (Binary.getString(3, 3)) {
+            case "lh0":
+            case "lh1":
+            case "lh2":
+            case "lh3":
+            case "lh4":
+            case "lh5":
+            case "lh6":
+            case "lh7":
+            case "lhd":
+                sName = "LHA (.LHA)";
+                break;
+            case "lh8":
+            case "lh9":
+            case "lha":
+            case "lhb":
+            case "lhc":
+            case "lhe":
+                sName = "LHA";
+                sOptions = "Joe Jared ext (.LHA)";
+                break;
+            case "lhx":
+                sName = "LHA";
+                sOptions = "UNLHA32 ext (.LHA)"
+                break;
+            case "lzs":
+            case "lz2":
+            case "lz3":
+            case "lz4":
+            case "lz5":
+            case "lz6":
+            case "lz7":
+            case "lz8":
+                sName = "LHA ";
+                sOptions = "LArc ext (.LZS)";
+                break;
+            case "pm0":
+            case "pm1":
+            case "pm2":
+                sName = "LHA archive, PMarc ext (.PMA)";
+                break;
+            default:
+                bDetected = false;
+        }
+    } else if (Binary.compare("'mflh'0100")) {
+        bDetected = true;
+        sName = "MVA";
+    } else if (Binary.compare("'ViG'....1a")) {
+        bDetected = true;
+        sName = "PaperPort";
+    } else if (Binary.compare("'im001V'......50....0000")) {
+        sName = "SW";
+        bDetected = true;
+        var arch_offset = Binary.readByte(0x0e) + 15;
+        if (Binary.compare("1f9d", arch_offset)) {
+            sName = "Z";
+        } else if (Binary.compare("1f1e", arch_offset)) {
+            sName = "PACK 2";
+        }
+    } else if (Binary.compare("0001000401000100010000000000000000000000000000000000000000000000010101")) {
+        bDetected = true;
+        sName = "VMS SaveSet";
+    } else if (Binary.compare("'ZOO'............'Archive'")) {
+        bDetected = true;
+        sName = "ZOO";
+    } else if (Binary.compare("602213636c00")) {
+        bDetected = true;
+        sName = "Asymetrix";
+    } else if (Binary.compare("453dcd28........................'Compressed ROMFS'")) {
+        bDetected = true;
+        sName = "CRAMFS";
+    } else if (Binary.compare("'IsZ!@'01")) {
+        bDetected = true;
+        sName = "Zipped ISO Disk Image (.ISZ)";
+        switch (Binary.read_uint32(0x10)) {
+            case 0:
+                sOptions = "no password";
+                break;
+            case 1:
+                sOptions = "password";
+                break;
+            case 2:
+                sOptions = "password, aes128";
+                break;
+            case 3:
+                sOptions = "password, aes182";
+                break;
+            case 4:
+                sOptions = "password, aes256";
+                break;
+        }
+    } else if (Binary.compare("aa59f0000002")) {
+        bDetected = true;
+        sName = "SaveDskF";
+    } else if (isCompressedSaveDskF()) {
+        bDetected = true;
+        sName = "SaveDskF";
+        sOptions = "LZW-compressed FAT image";
+    } else if (Binary.getSize() >= 26 && Binary.compare("'AlB'1aff0a0d00'PhIn'000004'FVer'000101")) {
+        bDetected = true;
+        sName = "BeOS package";
+        sVersion = String(Binary.read_uint32(22, _BE));
+    } else if (isBIGF()) {
+        bDetected = true;
+        sName = "BIGF";
+    } else if (isTruncatedBIGF()) {
+        bDetected = true;
+        sName = "BIGF";
+        sOptions = "Truncated archive";
+    } else if (Binary.compare("01ca'Copyright (c) Genus Microprogramming, Inc.'")) {
+        bDetected = true;
+        sName = "GXL";
+    } else if (Binary.compare("0100......00ecf9")) {
+        bDetected = true;
+        sName = "INSA";
+    } else if (Binary.compare("..0fd28ccc1f..3c0d8e830dd88f25ac")) {
+        bDetected = true;
+        sName = "InstallShield ISN";
+    } else if (Binary.compare("135d658c3a010200")) {
+        bDetected = true;
+        sName = "InstallShield";
+        sVersion = "3.x"
+    } else if (Binary.compare("2aab79d800010000")) {
+        bDetected = true;
+        sName = "InstallShield INST";
+        sVersion = "3.x"
+    } else if (Binary.compare("'SZDD'88")) {
+        bDetected = true;
+        sName = "SZDD";
+        sOptions = "by Microsoft";
+    } else if (Binary.compare("'KWAJ'88")) {
+        bDetected = true;
+        sName = "KWAJ";
+        sOptions = "by Microsoft";
+    } else if (Binary.compare("'MDmd'")) {
+        bDetected = true;
+        sName = "MDCD";
+    } else if (Binary.compare("'MPQ'1a")) {
+        bDetected = true;
+        sName = "MPQ";
+        sOptions = "by Blizzard";
+    } else if (isMSKN2()) {
+        bDetected = true;
+        sName = "MSKN 2";
+        sOptions = "zlib";
+    } else if (Binary.compare("'PACK'............0000")) {
+        bDetected = true;
+        sName = "PACK";
+    } else if (Binary.compare("'PACK'") && File.read_uint32(4, _BE) > 0 && File.read_uint32(4, _BE) <= 3) {
+        bDetected = true;
+        sName = "Packed git objects (.pack)";
+        sVersion = "v" + File.read_uint32(4, _BE);
+        sOptions = File.read_uint32(8, _BE) + " object(s)"
+    } else if (Binary.compare("FF'tOc'00000002")) {
+        sName = "Index of packed git objects (.idx)";
+        sVersion = "v" + File.read_uint32(4, _BE);
+        bDetected = 1
+    } else if (Binary.compare("'RIDX'00000001") && File.read_uint32(8, _BE) > 0 && File.read_uint32(8, _BE) <= 2) {
+        sName = "Reverse index of packed git objects (.rev)";
+        sVersion = "v1";
+        bDetected = true;
+        switch (File.read_uint32(8, _BE)) {
+            case 1:
+                sOptions = "SHA-1 hashes";
+                break;
+            case 2:
+                sOptions = "SHA-256 hashes";
+                break;
+            default:
+                sOptions = "unknown hashes";
+        }
+    } else if (Binary.compare("00000000000000000000000000007400010074000500")) {
+        bDetected = true;
+        sName = "PCInstall";
+    } else if (Binary.compare("'PP20'09")) {
+        bDetected = true;
+        sName = "PowerPack";
+        sOptions = "by Nico Francois";
+    } else if (Binary.compare("edabeedb0300")) {
+        bDetected = true;
+        sName = "RPM package";
+    } else if (Binary.compare("bd01..00..00..000000")) {
+        bDetected = true;
+        sName = "HUFF";
+    } else if (Binary.compare("'SZ '88")) {
+        bDetected = true;
+        sName = "SZ";
+        sOptions = "by Microsoft";
+    } else if (Binary.compare("'BAGF'02")) {
+        bDetected = true;
+        sName = "BAGF";
+    } else if (Binary.compare("'PAC - 'a9' BVRP Software 1990-2000'")) {
+        bDetected = true;
+        sName = "PAC";
+        sOptions = "1990-2000 by BVRP Software";
+    } else if (isCRX()) {
+        bDetected = true;
+        sName = "CRX";
+    } else if (Binary.compare("74c42c84e1e5d428")) {
+        bDetected = true;
+        sName = "InstallShield INX";
+        sVersion = "7.x"
+    } else if (Binary.compare("5d0000....ffffffffffffffff00180ddd04")) {
+        bDetected = true;
+        sName = "LZMA";
+    } else if (Binary.compare("5d00008000........000000000000")) {
+        bDetected = true;
+        sName = "LZMA";
+    } else if (isLzmaAlone()) {
+        bDetected = true;
+        sName = "LZMA";
+    } else if (Binary.compare("1fa0")) {
+        bDetected = true;
+        sName = "SCO";
+    } else if (Binary.compare("'# PaCkAgE DaTaStReAm'")) {
+        bDetected = true;
+        sName = "Solaris Package";
+    } else if (Binary.compare("'SQZE'010000")) {
+        bDetected = true;
+        sName = "SQZE";
+    } else if (Binary.compare("'xar!'001c00010000")) {
+        bDetected = true;
+        sName = "XAR";
+    } else if (Binary.compare("fd'7zXZ'00")) {
+        bDetected = true;
+        sName = "XZ";
+    }
+
+    // .lzma (LZMA-alone): properties byte 5D (lc 3, lp 0, pb 2), a dictionary
+    // of 2^n or 3*2^(n-1) bytes (4 KiB..1.5 GiB), the u64 unpacked size (all FF
+    // = unknown, otherwise below 2^40) and the range coder's first byte 0.
+    // The declared size may be wrong (lzip testsuite bad-*-size files).
+    function isLzmaAlone() {
+        var nSize = Binary.getSize();
+        if (nSize < 18 || Binary.readByte(0) != 0x5D || Binary.readByte(13) != 0) return false;
+        var nDict = Binary.readDword(1);
+        var bPow = false;
+        for (var n = 12; n <= 30 && !bPow; n++) {
+            if (nDict == Math.pow(2, n) || nDict == 3 * Math.pow(2, n - 1)) bPow = true;
+        }
+        if (!bPow) return false;
+        var nLow = Binary.readDword(5), nHigh = Binary.readDword(9);
+        if (nLow == 0xFFFFFFFF && nHigh == 0xFFFFFFFF) return true;
+        return nHigh < 0x100 && (nLow != 0 || nHigh != 0);
+    }
+
+    // MacBinary II/III: CRC-16/XMODEM over bytes 0..123 stored BE at 124,
+    // version written 129/130; byte 74 is not required to be 0 once the CRC
+    // verifies (Photoshop-written headers carry 08/0E there).
+    function isMacBinaryII() {
+        var nSize = Binary.getSize();
+        if (nSize < 128 || Binary.readByte(0) != 0 || Binary.readByte(82) != 0) return false;
+        var nName = Binary.readByte(1);
+        var nWritten = Binary.readByte(122), nNeeded = Binary.readByte(123);
+        if (nName < 1 || nName > 63 || Binary.readByte(2) < 0x20 || (nWritten != 129 && nWritten != 130) ||
+            nNeeded < 129 || nNeeded > nWritten) return false;
+        var nCrc = 0;
+        for (var i = 0; i < 124; i++) {
+            nCrc ^= Binary.readByte(i) << 8;
+            for (var j = 0; j < 8; j++) {
+                nCrc = (nCrc & 0x8000) ? ((nCrc << 1) ^ 0x1021) & 0xFFFF : (nCrc << 1) & 0xFFFF;
+            }
+        }
+        if (nCrc != Binary.read_uint16(124, _BE)) return false;
+        var nData = Binary.read_uint32(83, _BE), nRsrc = Binary.read_uint32(87, _BE);
+        if (nData > 0x7FFFFFFF || nRsrc > 0x7FFFFFFF || nData + nRsrc == 0) return false;
+        var nSecondary = Math.ceil(Binary.read_uint16(120, _BE) / 128) * 128;
+        var nEnd = 128 + nSecondary + Math.ceil(nData / 128) * 128 + nRsrc;
+        return nEnd <= nSize;
+    }
+
+    function isMacBinaryI() {
+        var nSize = Binary.getSize();
+        if (nSize < 128 || Binary.read_uint8(0) !== 0 || Binary.read_uint8(74) !== 0 || Binary.read_uint8(82) !== 0) return false;
+        var nName = Binary.read_uint8(1);
+        if (nName < 1 || nName > 63 || Binary.read_uint8(122) !== 0 || Binary.read_uint8(123) !== 0 || Binary.read_uint16(124, _BE) !== 0) return false;
+        var i;
+        for (i = 2 + nName; i < 65; i++) {
+            if (Binary.read_uint8(i) !== 0) return false;
+        }
+        for (i = 101; i < 128; i++) {
+            if (Binary.read_uint8(i) !== 0) return false;
+        }
+        var nData = Binary.read_uint32(83, _BE);
+        var nRsrc = Binary.read_uint32(87, _BE);
+        var nComment = Binary.read_uint16(99, _BE);
+        var nSecondary = Binary.read_uint16(120, _BE);
+        if (nData === 0 && nRsrc === 0 && nComment === 0) return false;
+        function pad128(v) { return Math.ceil(v / 128) * 128; }
+        var nEnd = 128 + pad128(nSecondary) + pad128(nData) + pad128(nRsrc) + pad128(nComment);
+        return nEnd === nSize;
+    }
+
+    function isTar() {
+        if (Binary.getSize() < 512 || Binary.read_uint8(0) === 0) return false;
+        var sCsum = "";
+        for (var i = 148; i < 156; i++) {
+            var ch = Binary.read_uint8(i);
+            sCsum += (ch === 0) ? " " : String.fromCharCode(ch);
+        }
+        sCsum = sCsum.replace(/^\s+|\s+$/g, "");
+        if (!/^[0-7]+$/.test(sCsum)) return false;
+        var nExpected = parseInt(sCsum, 8);
+        var nSum = 0, nSigned = 0;
+        for (var j = 0; j < 512; j++) {
+            var b = (j >= 148 && j < 156) ? 32 : Binary.read_uint8(j);
+            nSum += b;
+            nSigned += (b < 128) ? b : (b - 256);
+        }
+        if (nExpected !== nSum && (nSigned < 0 || nExpected !== nSigned)) return false;
+        if (Binary.compare("'ustar'00", 257) || Binary.compare("'ustar '", 257)) return true;
+        return Binary.compare("000000000000", 257);
+    }
+
+    function isCompress() {
+        if (File.getSize() < 3 || !File.compare("1F9D")) return false;
+        t = File.read_uint8(2);
+        sversion = t & 0x80 ? "new" : "old";
+        t &= 0x7F;
+        if (t < 9 || t > 16) return false;
+        return true;
+    }
+    if (!bDetected)
+        if (isCompress()) {
+            sName = "Compress (.Z)";
+            sVersion = sversion;
+            bDetected = true;
+        } else if (Binary.compare("'LZK00'000000")) {
+        bDetected = true;
+        sName = "LZK00";
+    } else if (Binary.compare("032401010100")) {
+        bDetected = true;
+        sName = "WPK";
+    } else if (Binary.compare("'TPWM'")) {
+        bDetected = true;
+        sName = "TPWM (BlueByte)";
+    } else if (isTar()) {
+        bDetected = true;
+        sName = "tar";
+    } else if (Binary.compare("'LB'0100")) {
+        bDetected = true;
+        sName = "XFL game resource file (.XFL)";
+        sVersion = "v1.0";
+        sOptions = sOptions.append(Binary.getString(12, 32));
+        sOptions = sOptions.append("& other " + (Binary.readDword(8) - 1) + " files");
+    } else if (Binary.compare("FF060000'sNaPpY'")) {
+        bDetected = true;
+        sName = "Snappy compressed data (.SZ)";
+    } else if (Binary.compare("'blkzip'00")) {
+        bDetected = true;
+        sName = "BulkZip (.BULK)";
+    } else if (Binary.compare("AE01'NanoZip 0.09 alpha'")) {
+        bDetected = true;
+        sName = "NanoZip (.NZ)";
+        sVersion = "0.09 alpha";
+    } else if (Binary.compare("'CM'2805060000")) {
+        bDetected = true;
+        sName = "RAZOR (.RZ)";
+        sOptions = "by Christian Martelock"
+    } else if (Binary.compare("28B52FFD")) {
+        bDetected = true;
+        sName = "Facebook Zstandard/ZSTD compressed data (.ZST)";
+    } else if (Binary.compare("00'APPL'", 0x40) && Binary.compare("00008181", 0x78)) {
+        bDetected = true;
+        sName = "MacBinary";
+    } else if (isMacBinaryII()) {
+        bDetected = true;
+        sName = "MacBinary";
+        sVersion = Binary.readByte(122) == 130 ? "III" : "II";
+        sOptions = Binary.getString(65, 4) + "/" + Binary.getString(69, 4);
+    } else if (isMacBinaryI()) {
+        bDetected = true;
+        sName = "MacBinary";
+        sVersion = "I";
+        sOptions = Binary.getString(65, 4) + "/" + Binary.getString(69, 4);
+    }
+
+    return result();
+}

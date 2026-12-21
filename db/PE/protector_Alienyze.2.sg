@@ -1,0 +1,34 @@
+// Detect It Easy: detection rule file
+
+// Author: DosX
+// GitHub: https://github.com/DosX-dev
+// Website: https://dosx.su
+// Telegram: @DosX_dev
+// ---
+// First version of detect made by KDSS-Research
+
+// https://alienyze.com/
+meta("protector", "Alienyze");
+
+function detect() {
+    bDetected = PE.compareEP("55 8b ec") && !PE.getNumberOfImports() && PE.getNumberOfSections() > 4 && PE.getSectionFileOffset(0) == 0x00;
+
+    if (bDetected && PE.isSignaturePresent(0, PE.getSize(), "540068006900730020006D00650073007300610067006500200077006F006E002700740020006100")) {
+        sVersion = "demo";
+    }
+
+    if (bDetected && !PE.isSectionNamePresent(".alien")) {
+        sOptions = "modified";
+    }
+
+    // Ported from Nauz File Detector "Alienyze" (SpecAbstract modules/nfd_pe.cpp:913, 1771):
+    // not .NET; section name ".alien".
+    if (!bDetected && !PE.isNet()) {
+        if (PE.isSectionNamePresent(".alien")) {
+            sVersion = sOptions = "";
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

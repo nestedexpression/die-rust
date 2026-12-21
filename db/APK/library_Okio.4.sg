@@ -1,0 +1,12 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/square/okio
+
+meta("library", "Okio");
+
+function detect() {
+    bDetected = APK.isArchiveRecordPresent("META-INF/okio.kotlin_module") ||
+                APK.isArchiveRecordPresent("META-INF/maven/com.squareup.okio/okio/pom.properties");
+
+    return result();
+}

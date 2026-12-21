@@ -1,0 +1,15 @@
+// Detect It Easy: detection rule file
+// Author: hypn0 <hypn0@mail.ru>
+
+// https://www.all-for-rus.narod.ru/files/pack/excalibur_1.03.rar (pass: "all-for-rus.narod.ru")
+meta("protector", "Excalibur");
+
+function detect() {
+    if (PE.compareEP("e9$$$$$$$$60e8$$$$$$$$5861eb$$609c9c6a..73..eb")) {
+        sVersion = "1.03";
+        sOptions = "by forgot/uS/DFCG";
+        bDetected = true;
+    }
+
+    return result();
+}

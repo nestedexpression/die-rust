@@ -1,0 +1,17 @@
+// Detect It Easy: detection rule file
+// Author: BJNFNE <bjnfne@web.de>
+
+meta("protector", "Byfron Technologies");
+
+function detect() {
+    if (PE.is32()) return; // Doesn't support x86
+
+    var byfronSection = PE.section[".byfron"];
+    var byfronSection1 = PE.section[".byfron1"]; // Newer Byfron versions removed this section
+
+    if (PE.isExportFunctionPresent("run") && (byfronSection1 && PE.isSignaturePresent(byfronSection1.FileOffset, byfronSection1.FileSize, "57905FC3") || (byfronSection && (byfronSection.Flags & 0x60000020) === 0x60000020))) {
+        bDetected = true;
+    }
+
+    return result();
+}

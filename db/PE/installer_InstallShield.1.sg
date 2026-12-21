@@ -1,0 +1,105 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://en.wikipedia.org/wiki/InstallShield
+meta("installer", "InstallShield");
+
+function detect() {
+    // InstallShield's deletion helpers are not installer executables.
+    if (/\b(?:deleter|deinstaller)\b/i.test(PE.getVersionStringInfo("FileDescription"))) return result();
+    if (PE.compareEP("64a1........558bec6a..68........68........50648925........83ec..5356578965..ff15")) {
+        if (PE.isOverlayPresent()) {
+            nOffset = PE.readByte(PE.getOverlayOffset()) + PE.getOverlayOffset() + 12;
+            if (PE.compare("135d658c", nOffset)) {
+                sVersion = "3.X";
+                bDetected = true;
+            } else if (PE.compare("'PK'0304", nOffset)) {
+                sVersion = "3.X";
+                sOptions = "zip";
+                bDetected = true;
+            }
+        } else {
+            for (var i = 0; i < PE.resource.length; i++) {
+                if (PE.resource[i].Type == 3000) //IS2
+                {
+                    if (PE.compare("'SZDD'", PE.resource[i].Offset)) {
+                        sVersion = "2.X"
+                        bDetected = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (PE.isSectionNamePresent("_cabinet")) {
+            bDetected = true;
+        }
+
+    } else if (PE.compareEP("558bec6a..68........68........64a1........50648925........83ec..5356578965..ff15")) {
+        if (PE.findSignature(PE.getOverlayOffset(), Math.min(0x100, PE.getOverlaySize()), "'InstallShield Native Installer'") !== -1) {
+            sName += " Java Edition";
+            bDetected = true;
+        } else if (PE.findSignature(PE.getOverlayOffset(), Math.min(0x100, PE.getOverlaySize()), "'setup.class'") !== -1) {
+            sName += " Java Edition";
+            sVersion = "3.X";
+            bDetected = true;
+        }
+    } else if (PE.compareEP("558BEC83EC4456FF15........8BF085F675086AFFFF15........8A06578B3D")) {
+        bDetected = true;
+    } else if (PE.compareEP("558bec6a..68........68........64a1........50648925........83ec..5356578965..ff15........33d2")) {
+        if (PE.findSignature(PE.getOverlayOffset(), Math.min(0x2000, PE.getOverlaySize()), "'ISc('") !== -1) {
+            sVersion = "19.X";
+            bDetected = true;
+        }
+    } else if (PE.compareEP("e8$$$$$$$$8bff558bec83ec..a1........8365....8365....5357bf........bb........3bc774..85c374..f7")) {
+        if (PE.findSignature(PE.getOverlayOffset(), Math.min(0x2000, PE.getOverlaySize()), "'ISSetupStream'") !== -1) {
+            sVersion = "18.X";
+            bDetected = true;
+        }
+    } else if (PE.compareEP("e8$$$$$$$$558bec83ec..a1........8365....8365....5657bf........be........3bc7")) {
+        if (PE.findSignature(PE.getOverlayOffset(), Math.min(0x10000, PE.getOverlaySize()), "'ISc('") !== -1) {
+            sVersion = "25.X";
+            bDetected = true;
+        }
+    } else if (PE.compareEP("e8$$$$$$$$8b0d........5657bf........be........3bcf74..85ce75..e8........8bc8")) {
+        if (PE.compareOverlay("'ISSetupStream'")) {
+            sVersion = "29.X";
+            bDetected = true;
+        }
+    } else if (PE.compareEP("e8$$$$$$$$558bec83ec..a1........8365....8365....5657bf........be........3bc774..85c674..f7")) {
+        if (PE.compareOverlay("'ISSetupStream'")) {
+            sVersion = "19.X";
+            bDetected = true;
+        }
+    }
+
+    if (PE.getVersionStringInfo("ProductName").substr(0, 13) == "InstallShield" || PE.getVersionStringInfo("CompanyName") == "InstallShield Software Corporation") {
+        if (/^ikernel\.dll$/i.test(PE.getVersionStringInfo("OriginalFilename").trim())) {
+            sVersion = PE.getFixedVersionInfo().FileVersion;
+        } else {
+            sVersion = PE.getVersionStringInfo("FileVersion").replace(/, /g, ".").trim();
+        }
+        bDetected = true;
+    }
+
+    if (!bDetected && !PE.is64() && !PE.isNet()) {
+        var overlay = PE.getOverlayOffset();
+        var data = PE.section[".rdata"];
+        if (overlay > 0 && PE.getOverlaySize() > 0x1000 && data &&
+            PE.compare("........30007800", overlay) &&
+            PE.isSignaturePresent(overlay + 4, 0x100, "4400690073006B0031005C00") &&
+            PE.isSignaturePresent(data.FileOffset, data.FileSize, "65007800740072006100630074005F0061006C006C003A0000") &&
+            PE.isSignaturePresent(data.FileOffset, data.FileSize, "740065006D0070006400690073006B00310066006F006C006400650072003A0000")) {
+            sOptions = "Disk1 SFX";
+            bDetected = true;
+        }
+    }
+
+    if (!bDetected) {
+        if (/InstallShield/.test(PE.getManifest())) {
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

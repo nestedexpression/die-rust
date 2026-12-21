@@ -1,0 +1,105 @@
+{
+  "System.Runtime.dll": {
+    "sha256": "fab058931fb44828eb40cf55d9c582492dd4e89254304aafb9b84451a5e9f20f",
+    "normal": [
+      ["linker","Microsoft Linker","",""],
+      ["compiler","Visual C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView, REPRO"]
+    ],
+    "gui": [
+      ["operation system","Windows","95","I386, 32-bit"],
+      ["linker","Microsoft Linker","",""],
+      ["compiler","Visual C#","",""],
+      ["language","MSIL/C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["~protection","Obfuscation","","Anti-ILDASM"],
+      ["debug data","Records","","CodeView, REPRO"],
+      ["~debug data","Contains","","Absolute PDB path"]
+    ]
+  },
+  "System.Console.dll": {
+    "sha256": "56456be641dd91003719e4e5e1fdcf0107258dcd1768afa7d5649750535cbb4d",
+    "normal": [
+      ["linker","Microsoft Linker","11.0",""],
+      ["compiler","Visual C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView, CodeView"]
+    ],
+    "gui": [
+      ["operation system","Windows","Server 2003","AMD64, 64-bit"],
+      ["linker","Microsoft Linker","11.0",""],
+      ["compiler","Visual C#","",""],
+      ["language","MSIL/C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["~protection","Obfuscation","","Short names"],
+      ["debug data","Records","","CodeView, CodeView"],
+      ["~debug data","Contains","","Absolute PDB path"]
+    ]
+  },
+  "System.Linq.dll": {
+    "sha256": "4bd64ed212fec6636ca91cf3f86caa955c3af26e3d0454dbde8b844737c98bd2",
+    "normal": [
+      ["linker","Microsoft Linker","11.0",""],
+      ["compiler","Visual C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView, CodeView"]
+    ],
+    "gui": [
+      ["operation system","Windows","Server 2003","AMD64, 64-bit"],
+      ["linker","Microsoft Linker","11.0",""],
+      ["compiler","Visual C#","",""],
+      ["language","MSIL/C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView, CodeView"],
+      ["~debug data","Contains","","Absolute PDB path"]
+    ]
+  },
+  "System.Collections.dll": {
+    "sha256": "5ac6e09327228595e3598de046a34ec482ec0446525c4c9f1dd24af28c04ec18",
+    "normal": [
+      ["linker","Microsoft Linker","11.0",""],
+      ["compiler","Visual C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView, CodeView"]
+    ],
+    "gui": [
+      ["operation system","Windows","Server 2003","AMD64, 64-bit"],
+      ["linker","Microsoft Linker","11.0",""],
+      ["compiler","Visual C#","",""],
+      ["language","MSIL/C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["~protection","Obfuscation","","Short names"],
+      ["debug data","Records","","CodeView, CodeView"],
+      ["~debug data","Contains","","Absolute PDB path"]
+    ]
+  },
+  "System.Xml.dll": {
+    "sha256": "bf102c2232ee93fbe6f7d13001b53dff3fd8b633bc68765d69ac2ca0ba82cdd4",
+    "normal": [
+      ["linker","Microsoft Linker","",""],
+      ["compiler","Visual C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView"]
+    ],
+    "gui": [
+      ["operation system","Windows","95","I386, 32-bit"],
+      ["linker","Microsoft Linker","",""],
+      ["compiler","Visual C#","",""],
+      ["language","MSIL/C#","",""],
+      ["library",".NET Core","CLR 4.0.30319",""],
+      ["sign tool","Windows Authenticode","2.0","PKCS #7"],
+      ["debug data","Records","","CodeView"],
+      ["~debug data","Contains","","Absolute PDB path"]
+    ]
+  }
+}

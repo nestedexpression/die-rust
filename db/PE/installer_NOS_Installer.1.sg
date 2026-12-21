@@ -1,0 +1,23 @@
+// Detect It Easy: detection rule file
+// Author: hypn0 <hypn0@mail.ru>
+
+meta("installer", "NOS Installer");
+
+function detect() {
+    if (PE.compareEP("50e8000000005b81eb........b9........2bd98bf381eb........8bfb81eb........575156e8........83c4..8bab........8d2c2b4d8a4d..80f9..74..83ed..8bd32b53")) {
+        if (PE.compareOverlay("'PK??NOS_PO'") || PE.compareOverlay("'NOS_PO'")) {
+            bDetected = true;
+        }
+    }
+
+    if (PE.compareEP("e8$$$$$$$$58bb........8bb3........8d0433488a0880f9..74..83e8..8b108bb3........03f38dbb........578bca2bce5156")) {
+        bDetected = true;
+    }
+
+    // Ported from Nauz File Detector (SpecAbstract modules/nfd_pe.cpp:3845; records :992 section name, nfd_binary.cpp:2356 overlay)
+    if (!bDetected && !PE.isNet() && PE.isSectionNamePresent(".nos") && PE.compareOverlay("'NOS_PO'")) {
+        bDetected = true;
+    }
+
+    return result();
+}

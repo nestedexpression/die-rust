@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/java-native-access/jna/blob/master/www/GettingStarted.md
+
+meta("library", "JNA");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libjnidispatch\\.so$");
+
+    return result();
+}

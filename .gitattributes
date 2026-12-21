@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.rs text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+db/** -text
+db_*/** -text
+dbs_*/** -text
+*.sg linguist-language=JavaScript
+*.png binary
+*.ico binary
+*.res binary
+licenses/** -text
+LICENSE-Die-upstream.txt -text
+resources/signatures/** -text
+*.gif binary

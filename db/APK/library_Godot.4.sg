@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/godotengine/godot/blob/master/platform/android/detect.py
+
+meta("library", "Godot");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libgodot_android\\.so$");
+
+    return result();
+}

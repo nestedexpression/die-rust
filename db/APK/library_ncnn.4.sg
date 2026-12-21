@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/Tencent/ncnn/blob/master/src/CMakeLists.txt
+
+meta("library", "ncnn");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libncnn\\.so$");
+
+    return result();
+}

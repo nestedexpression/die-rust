@@ -1,0 +1,99 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://upx.github.io/
+meta("packer", "UPX");
+
+// PackHeader: 'UPX!', version, format, method, level. It follows the
+// compressed data, so take the last one matching the l_info version/format.
+function getUPXCompression(nOffset, nSize, nVersion, nFormat) {
+    var nMethod = -1;
+    var nEnd = nOffset + nSize;
+    while (nOffset < nEnd - 8) {
+        var nHeader = MACH.findSignature(nOffset, nEnd - nOffset, "'UPX!'");
+        if (nHeader === -1 || nHeader > nEnd - 8) break;
+        if (MACH.readByte(nHeader + 4) === nVersion && MACH.readByte(nHeader + 5) === nFormat) {
+            nMethod = MACH.readByte(nHeader + 6);
+        }
+        nOffset = nHeader + 4;
+    }
+    // From https://github.com/upx/upx/blob/devel/src/conf.h
+    if (nMethod >= 2 && nMethod <= 10) return "NRV";
+    if (nMethod === 14) return "LZMA";
+    if (nMethod === 15) return "zlib";
+    return "";
+}
+
+function detect() {
+    var nSection = MACH.getSectionNumber("upxTEXT");
+    var nSize = MACH.getSize();
+    var nSearchOffset = 0;
+    var nSearchSize = 0;
+
+    if (nSection !== -1) {
+        var nSectionOffset = MACH.getSectionFileOffset(nSection);
+        var nSectionSize = MACH.getSectionFileSize(nSection);
+
+        // l_info and p_info precede the compressed data. ARM64/ARM64e
+        // executables have one section; older layouts can have more.
+        if (nSectionOffset > 0 && nSectionSize >= 24 &&
+            nSectionOffset <= nSize && nSectionSize <= nSize - nSectionOffset &&
+            MACH.compare("'UPX!'", nSectionOffset + 4)) {
+            var nFormat = MACH.readByte(nSectionOffset + 11);
+
+            // UPX_F_MACH: i386, ARM, AMD64, ARM64, PPC32, PPC64.
+            if (nFormat === 29 || nFormat === 32 || nFormat === 34 ||
+                nFormat === 37 || nFormat === 131 || nFormat === 139) {
+                bDetected = true;
+                var sCompression = getUPXCompression(nSectionOffset + 12,
+                    nSectionSize - 12, MACH.readByte(nSectionOffset + 10), nFormat);
+                if (sCompression) sOptions = sOptions.append(sCompression);
+
+                var nEntryPoint = MACH.getEntryPointOffset();
+                var nLoaderSize = MACH.readByte(nSectionOffset + 8) +
+                    256 * MACH.readByte(nSectionOffset + 9);
+                if (nFormat === 131 || nFormat === 139) {
+                    nLoaderSize = 256 * MACH.readByte(nSectionOffset + 8) +
+                        MACH.readByte(nSectionOffset + 9);
+                }
+
+                // IDENTSTR is part of the loader, not the compressed payload.
+                if (nEntryPoint >= nSectionOffset + 24 &&
+                    nEntryPoint < nSectionOffset + nSectionSize &&
+                    nLoaderSize <= nSectionOffset + nSectionSize - nEntryPoint) {
+                    nSearchOffset = nEntryPoint;
+                    nSearchSize = nLoaderSize;
+                }
+            }
+        }
+    } else if (MACH.getNumberOfSections() === 2) {
+        // Legacy stubs: search only the file-backed section containing the EP.
+        var nLegacyEntryPoint = MACH.getEntryPointOffset();
+        for (var i = 0; i < 2; i++) {
+            var nLegacyOffset = MACH.getSectionFileOffset(i);
+            var nLegacySize = MACH.getSectionFileSize(i);
+            if (nLegacyOffset > 0 && nLegacySize >= 13 &&
+                nLegacyOffset <= nSize && nLegacySize <= nSize - nLegacyOffset &&
+                nLegacyEntryPoint >= nLegacyOffset &&
+                nLegacyEntryPoint < nLegacyOffset + nLegacySize) {
+                nSearchOffset = nLegacyOffset;
+                nSearchSize = nLegacySize;
+                break;
+            }
+        }
+    }
+
+    if (nSearchSize >= 13) {
+        var nOffset = MACH.findString(nSearchOffset, nSearchSize, "$Id: UPX ");
+        if (nOffset !== -1 && nOffset <= nSearchOffset + nSearchSize - 13) {
+            var sUPXVersion = MACH.getString(nOffset + 9, 4);
+            // The header revision is not a product version. --small may omit it.
+            if (/^[0-9]\.[0-9]{2}$/.test(sUPXVersion)) {
+                sVersion = sUPXVersion;
+                bDetected = true;
+            }
+        }
+    }
+
+    return result();
+}

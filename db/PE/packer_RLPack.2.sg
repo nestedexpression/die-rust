@@ -1,0 +1,73 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://www.softpedia.com/get/Programming/Packers-Crypters-Protectors/RLPack-Basic-Edition.shtml
+meta("packer", "RLPack");
+
+function detect() {
+    // DLL
+    var nEP = PE.compareEP("807C2408010F85") ? 11 : 0;
+    if (PE.compareEP("608BDDE8000000005D9532C095899D80000000B8", nEP)) {
+        sVersion = "0.7.3 beta";
+        bDetected = true;
+    } else if (PE.compareEP("60E8000000008D6424048B6C24FC8DB5........8D9D........33FF", nEP)) {
+        sVersion = "1.0 beta";
+        bDetected = true;
+    } else if (PE.compareEP("60E8000000008B2C2483C404", nEP)) {
+        if (PE.compareEP("33FFEB", nEP + 24)) {
+            sVersion = "1.11-1.14";
+            sOptions = "aPlib";
+        } else if (PE.compareEP("33FF6A", nEP + 24)) {
+            sVersion = "1.11-1.14";
+            sOptions = "LZMA";
+        } else if (PE.compareEP("0000EB", nEP + 29)) {
+            sVersion = "1.15-1.18";
+            sOptions = "aPlib";
+        } else if (PE.compareEP("00006A", nEP + 29)) {
+            sVersion = "1.15-1.18";
+            sOptions = "LZMA";
+        } else if (PE.compareEP("33FFE8", nEP + 55)) {
+            sVersion = "1.19-1.20";
+            sOptions = "aPlib";
+        } else if (PE.compareEP("33FF6A", nEP + 55)) {
+            sVersion = "1.19-1.20";
+            sOptions = "LZMA";
+        } else if (PE.compareEP("EB0FFF", nEP + 56)) {
+            sVersion = "1.17 Full Edition";
+            sOptions = "aPLib";
+        } else if (PE.compareEP("6A4068", nEP + 51)) {
+            sVersion = "1.17 Full Edition";
+            sOptions = "LZMA";
+        } else if (PE.compareEP("33ffe8", nEP + 60)) {
+            sVersion = "1.21";
+            sOptions = "aPLib";
+        }
+
+        bDetected = true;
+    } else if (PE.getNumberOfImports() === 1 && PE.compareEP("60") && PE.isSectionNamePresent(".RLPack")) {
+        sVersion = "1.16-1.21";
+        bDetected = true;
+    }
+    /* Some RLPack 1.1x builds reuse the EB 06 68 .. C3 9C 60 E8 .. 33 C0
+     * 8B C4 83 C0 .. 93 8B E3 stub that PECompact 0.97x-1.3x also uses.
+     * Claim it only when the imports are not one of PECompact's known
+     * producer tables (that keeps PECompact samples free of an RLPack hit). */
+    if (!bDetected && PE.compareEP("eb$$9c60e8........33c08bc483c0..938be3")) {
+        var nHash64 = PE.getImportHash64(),
+            nHash32 = PE.getImportHash32(),
+            bPECompact = (nHash64 === 0x186ad3682 && nHash32 === 0xbea416d1) ||
+                         (nHash64 === 0x1917b3afe && nHash32 === 0x93312c2e) ||
+                         (nHash64 === 0x13e443f64 && nHash32 === 0xe6aa8495) ||
+                         (nHash64 === 0x134c8cd1e && nHash32 === 0x29188619) ||
+                         (nHash64 === 0x212cf28ad && nHash32 === 0xe4c11305) ||
+                         PE.isImportPositionHashPresent(0, 0x9b3305ed) ||
+                         PE.isImportPositionHashPresent(0, 0xcc5b2a3c) ||
+                         PE.isImportPositionHashPresent(0, 0x2652ce4f);
+        if (!bPECompact) {
+            sVersion = "1.16-1.21";
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

@@ -1,0 +1,12 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/kivy/python-for-android/blob/develop/doc/source/troubleshooting.rst
+
+meta("tool", "python-for-android");
+
+function detect() {
+    bDetected = APK.isArchiveRecordPresent("assets/private.tar") &&
+                APK_isRecordExp("^lib/[^/]+/libpybundle\\.so$");
+
+    return result();
+}

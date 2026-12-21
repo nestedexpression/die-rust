@@ -1,0 +1,34 @@
+// Detect It Easy: detection rule file
+// Author: hypn0 <hypn0@mail.ru>
+
+meta("protector", "MaskPE");
+
+function detect() {
+    if (PE.isSectionNamePresent(".MaskPE") && PE.compareEP("60")) {
+        var entryPointOffset = PE.getEntryPointOffset(),
+            entryPointSection = PE.getEntryPointSection(),
+            entryPointSectionEndOffset = entryPointSection !== -1 ?
+                PE.getSectionFileOffset(entryPointSection) + PE.getSectionFileSize(entryPointSection) : entryPointOffset,
+            entryPointSearchSize = Math.min(0x100, entryPointSectionEndOffset - entryPointOffset);
+
+        if (entryPointSearchSize > 0 && PE.isSignaturePresent(entryPointOffset, entryPointSearchSize, "6160e8........8bc33e8b..40e8")) {
+            sVersion = "2.0";
+            bDetected = true;
+        }
+    }
+
+    // Ported from Nauz File Detector "MaskPE" (SpecAbstract modules/nfd_pe.cpp:975, 1127, 1869):
+    // PE32, not .NET, deep scan; section name ".MaskPE" and the signature inside the entry point section.
+    if (!bDetected && !PE.is64() && !PE.isNet()) {
+        var nNfdEpSection = PE.getEntryPointSection();
+
+        if (PE.isDeepScan() && nNfdEpSection >= 0 && PE.isSectionNamePresent(".MaskPE") &&
+            PE.isSignatureInSectionPresent(nNfdEpSection, "6160E8........8BC33E8B..40E8")) {
+            sVersion = "2.0";
+            sOptions = "";
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

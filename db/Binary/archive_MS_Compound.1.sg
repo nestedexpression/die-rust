@@ -1,0 +1,65 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("archive", "Microsoft Compound");
+
+function detect() {
+    if (Binary.compare("D0CF11E0A1B11AE1")) {
+        const // magic values
+            nSub1 = Binary.readWord(0x200),
+            nSub2 = Binary.readWord(0x1000);
+        // The root storage's CLSID names Windows Installer files in both the
+        // 512-byte (version 3) and 4 KiB (version 4) sector layouts:
+        // {000C108x-0000-0000-C000-000000000046}, x = 4 database, 6 patch, 2 transform.
+        var nSectorShift = Binary.readWord(0x1E);
+        var nDirectory = Binary.readDword(0x30);
+        var nRoot = -1;
+
+        if (nSectorShift >= 7 && nSectorShift <= 12 && nDirectory < 0xFFFFFFFA) {
+            nRoot = (1 << nSectorShift) * (nDirectory + 1);
+        }
+
+        if (nRoot > 0 && nRoot + 0x60 <= Binary.getSize() && Binary.compare("..100C0000000000C000000000000046", nRoot + 0x50)) {
+            var nKind = Binary.readByte(nRoot + 0x50);
+
+            sType = "installer";
+            sName = "Microsoft Installer (MSI)";
+
+            if (nKind == 0x86) {
+                sOptions = "patch";
+            } else if (nKind == 0x82) {
+                sOptions = "transform";
+            } else if (nKind != 0x84) {
+                sOptions = "variant " + nKind;
+            }
+        } else if (nSub1 == 0 && nSub2 == 0xFFFD) {
+            sType = "installer";
+            sName = "Microsoft Installer (MSI)";
+        } else if (nSub1 == 0xA5EC) {
+            sType = "format";
+            sName = "Microsoft Office Word";
+            sVersion = "97-2003";
+        } else {
+            sVersion = "Office, 1997-2003";
+        }
+
+        bDetected = true;
+
+        if (Binary.isDeepScan()) {
+            var nAIOffset = Binary.findString(0, Binary.getSize(), "AI_PACKAGING_TOOL");
+            if (nAIOffset !== -1) {
+                var sAIVer = "";
+                var sAITail = Binary.read_ansiString(nAIOffset + 17, 64);
+                if (sAITail.indexOf("Advanced Installer") === 0) {
+                    var aAIParts = sAITail.split(" ");
+                    if (aAIParts.length >= 3) {
+                        sAIVer = aAIParts[2];
+                    }
+                }
+                _setResult("installer", "Advanced Installer", sAIVer, "");
+            }
+        }
+    }
+
+    return result();
+}

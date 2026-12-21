@@ -1,0 +1,1003 @@
+{
+  "db_digest": "34c1f3161252529271b6fd49f573eb67edc0dd5c135cb1e7807c36b6b43529b3",
+  "db_revision": "fee4b3d2be53fae7703ec64831b9102362f840fe",
+  "fixtures": {
+    "archive.bz2": {
+      "analysis": {
+        "entropy": 6.189882406881009,
+        "hashes": {
+          "md4": "053b99cd0ab49e8b59cf759e8660490a",
+          "md5": "f862c98cdf0157fe7d2c389fa0448969",
+          "sha1": "03411b70e87cc0535a900cfd1e504deaa5993b32",
+          "sha224": "bcc8753e76dcc9ecb021c2fb7fbdbaf1e90379662f377494d326f32c",
+          "sha256": "cc857b996c2decb06582a45ffe0dc8469f6fce1d78b36dd57fc8c5df2581373f",
+          "sha384": "a2b6b90fa29b6a96fd0ac9b85f6bbb7ffd650cfd9ef28f4ac68f55af7191525dc123f552299d5126cf495be3971dd4ad",
+          "sha512": "3f96a6f6227842378866e4b27767ddadedf42baf0de3002992d22a97d6bc4821c03310be7fdb09c71ac1db8d1b63ee134180cca74e28623e9368fdf7fef2a7c0"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "107",
+          "values": [
+            {
+              "info": "",
+              "name": "BZip2 compressed data (.BZ2)",
+              "string": "Archive: BZip2 compressed data (.BZ2)",
+              "type": "archive",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "cc857b996c2decb06582a45ffe0dc8469f6fce1d78b36dd57fc8c5df2581373f",
+      "size": 107
+    },
+    "archive.gz": {
+      "analysis": {
+        "entropy": 4.441063614458311,
+        "hashes": {
+          "md4": "d252e6378319193796d7e1dda0a60203",
+          "md5": "9836282f5e764ae35702ea4c18961f1e",
+          "sha1": "28d341687eb8ab4d9f5abadd2079a0d0f942ae39",
+          "sha224": "4dc04e897252045466c04e43c80b2443ebbd9f21de5460f62ac05bc8",
+          "sha256": "d6461088ff7a0f655172d0d8db63a290fd6dfe06aaa0e5f582f46491e2f64bf6",
+          "sha384": "d2f761bd585aebdf9ab79216d56783f587b49ae05eded9fdcf74bc0217359745251125dc40d9773c6f65c80ce4e4b1d7",
+          "sha512": "e2b84f2166ac532f995b591d1ef74452e790ff4446e539a1716adf6d7a6802ba7a1d380c7b2987ae4694d29a00b2a54fed4da1a2c9361351245ce8d8747034d0"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "235",
+          "values": [
+            {
+              "info": "",
+              "name": "GZIP (.gz)",
+              "string": "Archive: GZIP (.gz) (deflate)",
+              "type": "archive",
+              "version": "deflate"
+            }
+          ]
+        }
+      ],
+      "sha256": "d6461088ff7a0f655172d0d8db63a290fd6dfe06aaa0e5f582f46491e2f64bf6",
+      "size": 235
+    },
+    "archive.tar": {
+      "analysis": {
+        "entropy": 0.29888077137442387,
+        "hashes": {
+          "md4": "c9160e4a7380448272734e3a465f6895",
+          "md5": "289a459e1af61f8a29efbf17ffd9f3cb",
+          "sha1": "38ebfa5b1d07643da2b92e4abcb68ec826b7069c",
+          "sha224": "49ee9a7510cc14da559cb7ddca251338c8e8924cd0c007d8c1edeb4e",
+          "sha256": "fdb61063adca98eee8bf17bde37488a3ef29e3add7e087c929572be50cf17463",
+          "sha384": "1191a36305299be5900bca505e02d6655db6440ce9c6177aaa785acc44634227d9f23883155eb0f23603abe6c7fecc49",
+          "sha512": "43626d8a7437ec0e78b372e8a84cf632b940c0e618bd407280b8cf672542780d5e6f412a7ebdaca9e278680e818723f7ee8a032fb8590742fb0fb13a4ceb8c5f"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "10240",
+          "values": [
+            {
+              "info": "",
+              "name": "tar",
+              "string": "Archive: tar",
+              "type": "archive",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "fdb61063adca98eee8bf17bde37488a3ef29e3add7e087c929572be50cf17463",
+      "size": 10240
+    },
+    "archive.xz": {
+      "analysis": {
+        "entropy": 5.806562540259436,
+        "hashes": {
+          "md4": "89a9d949e4b44af0d13207af4c4c87f3",
+          "md5": "9e96afb2678418f323d257f42bd72a61",
+          "sha1": "fda72e71ca0339bd9c97186a31e6bbeb35b6ec24",
+          "sha224": "820fb0ab57415ea918532591270cf9854edfdaf3fedf49e6ae3d1572",
+          "sha256": "80df6a7661bd8ac6b45fcac2fcc2c9c6c4074e97b481a0c64c21369ad87db07f",
+          "sha384": "0ab480fcc598b46072b4260c646c0cf700c324df47bf07371cc523ef6e59b78a21ba836a5fbcf6dd6ef526b3d3322f98",
+          "sha512": "3c17694831b386fb659b9cdf968e8f716a4d221c1875b93fe38361e369fd7017ffc8b7fd708ed6231872c345371e8b402508bbc64b743bc2e97d9ddc0269d654"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "124",
+          "values": [
+            {
+              "info": "",
+              "name": "XZ",
+              "string": "Archive: XZ",
+              "type": "archive",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "80df6a7661bd8ac6b45fcac2fcc2c9c6c4074e97b481a0c64c21369ad87db07f",
+      "size": 124
+    },
+    "archive.zip": {
+      "analysis": {
+        "entropy": 4.511219416694813,
+        "hashes": {
+          "md4": "9aa42e311169d6512a1a8980b138ba90",
+          "md5": "b02cb45183bf5cd1a52588c8eee50523",
+          "sha1": "02965e49f2e6b84d7d52ba0f804c08d61a31975a",
+          "sha224": "289b5815f1b74757f5825e6d6a7ae320d75eedc01ca63dd4a8c85178",
+          "sha256": "630b9753ab5a8f64349924486128683baa302d3ad6b9ba579b1bc9d9a8c6f178",
+          "sha384": "878d095570e2091d23ef8b4684dfcbb69fd7eb81bd2a0342c91907ba018e714a04ed05a7427e9399b3a3557d920164ff",
+          "sha512": "5b9d8a4507f7e3e7ad31fb1a3f94c28434c7d7b52dc95974540121fa27ee4bf71ad8f56e437fbfc59baae1d16afabb656af7949681a7f664f68df267d237d973"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "ZIP",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "334",
+          "values": [
+            {
+              "info": "",
+              "name": "Unknown",
+              "string": "Unknown: Unknown",
+              "type": "Unknown",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "630b9753ab5a8f64349924486128683baa302d3ad6b9ba579b1bc9d9a8c6f178",
+      "size": 334
+    },
+    "audio.wav": {
+      "analysis": {
+        "entropy": 2.3752889530377015,
+        "hashes": {
+          "md4": "f1ac0f9b67d87b4fd965a7e02875c9ff",
+          "md5": "fc8421ffeaeb9835d324b0842be2da97",
+          "sha1": "87d5342008913f6486c7999c6a93eb50a87826fd",
+          "sha224": "ca4c448efc639305b8b074df2b905fddb926563d495c866713bca129",
+          "sha256": "453fb369a4b3cdbc5d44af862e4a69288f03aa39b9e51aa748a22ebebb086fc0",
+          "sha384": "acd4d35b7d1471f735df30dbde1c52f73f4ae3db5d4a76c7609304c860739cb8916f472cbf1824d696a56932115a2658",
+          "sha512": "554af8be74cd01b354290d47e1c0afa830344d251fcbc5e32136a43089b19de7cae319e96905c600c638e303c19ec40801e19354a5e306c8f6955236f011b6c4"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "108",
+          "values": [
+            {
+              "info": "",
+              "name": "RIFF container/WAVE file (.WAV)",
+              "string": "Audio: RIFF container/WAVE file (.WAV) (Microsoft PCM8U (uncompressed)/le)",
+              "type": "audio",
+              "version": "Microsoft PCM8U (uncompressed)/le"
+            },
+            {
+              "info": "",
+              "name": "Audiokinetic Wwise RIFF (.WEM,.BNK)",
+              "string": "Audio: Audiokinetic Wwise RIFF (.WEM,.BNK) (older Wwise, PCM/le)",
+              "type": "audio",
+              "version": "older Wwise, PCM/le"
+            }
+          ]
+        }
+      ],
+      "sha256": "453fb369a4b3cdbc5d44af862e4a69288f03aa39b9e51aa748a22ebebb086fc0",
+      "size": 108
+    },
+    "bitmap.bmp": {
+      "analysis": {
+        "entropy": 1.1539622444934519,
+        "hashes": {
+          "md4": "1b8d4f8f7faaf627a459d8db76625b26",
+          "md5": "1c7f61ef64586e56f4c0dd182d3a15f5",
+          "sha1": "ccb45fdc0dbe8984e406783bb65f290e10fc0484",
+          "sha224": "03cee3d72bd3968dcaf33d4afb499b61a048bfe1187a5079f382c501",
+          "sha256": "9cb9e6b276d18f2cef7607d7f81ba7074b658cd64a93493d78aa7a5a501e1860",
+          "sha384": "1664b2bb9e3ba3c0c0a78a71ec9bd7fdca81d444f8781393c330b758353f945a00eb9ddefa02f1dcae0d90d17a1fce88",
+          "sha512": "12eea48420d45316f281158b4f33fbffa7c2a0863e24a8a3188c932c8e0b73eedc26c41a08c21b2218e1c5a430c088e25b876eb4ec54176e3794df7798e875cf"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "58",
+          "values": [
+            {
+              "info": "1x1, 24bpp",
+              "name": "Windows Bitmap",
+              "string": "Image: Windows Bitmap (3) [1x1, 24bpp]",
+              "type": "image",
+              "version": "3"
+            }
+          ]
+        }
+      ],
+      "sha256": "9cb9e6b276d18f2cef7607d7f81ba7074b658cd64a93493d78aa7a5a501e1860",
+      "size": 58
+    },
+    "data.json": {
+      "analysis": {
+        "entropy": 4.069773835029478,
+        "hashes": {
+          "md4": "60e658737b4345fe35189ae81937f63e",
+          "md5": "7333a98490be5fa757348b1f3141354f",
+          "sha1": "664a9dfa791e42f983d3ed7392e58ee89e0bccca",
+          "sha224": "196c6e64089f2e7e0c30b491b37a503dcfded8b55512cd5a089561af",
+          "sha256": "ae60ccebc8df3ab8c05a21dfa5e76976a14010aebc675164b6532e9184596633",
+          "sha384": "6fdaa2796665fcc29f2a0e30e2e4fc7e124b2542bc4d19e1a1bede44f5391456c30c1fdff2f474685487ce2e64860e69",
+          "sha512": "51d64d4bd146797345e2ccfd270b55876d00cc108990762f21402d1a81651953d6957fec0493c7fd726ac4a48a72f3f2982ffad3fa4bc9dbfbbc1a665d2dd32b"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "48",
+          "values": [
+            {
+              "info": "LF",
+              "name": "Plain text",
+              "string": "Format: Plain text [LF]",
+              "type": "format",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "ae60ccebc8df3ab8c05a21dfa5e76976a14010aebc675164b6532e9184596633",
+      "size": 48
+    },
+    "document.pdf": {
+      "analysis": {
+        "entropy": 4.6692575680884785,
+        "hashes": {
+          "md4": "ab72a82b1710df6be760904893deaba0",
+          "md5": "e4faf65291c537ad6b6ff43ffe557798",
+          "sha1": "f6e5e6a6e0f7a7ffa8eb65a21751332b43d38b2c",
+          "sha224": "5bc86500b4509345d169d3d70b762e82432cf2532af7c4c31c77f443",
+          "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+          "sha384": "335162a0530487adcdbb5f48f101f7a4a5b635d6a7c757892399ad7757d9cc938b854dde844ad0c52f547a63e9e799a2",
+          "sha512": "64c6cdda426fbdd36d44f0848d28e6d17ed83103017e5db8eac53fc5fb7745d060b571808e4e9ddb1e32d757a7858762fddf0bd092466af7663fd58e792e42ee"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "PDF",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "77",
+          "values": [
+            {
+              "info": "",
+              "name": "PDF",
+              "string": "Format: PDF (1.4)",
+              "type": "format",
+              "version": "1.4"
+            }
+          ]
+        }
+      ],
+      "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+      "size": 77
+    },
+    "document.rtf": {
+      "analysis": {
+        "entropy": 4.327819531114783,
+        "hashes": {
+          "md4": "a52793afeddcc10f8b16f3906ccb931c",
+          "md5": "1e43e6df3861c370a9afdd467b2a7773",
+          "sha1": "0b30b04c1d7295213cd6c3aa629831b6c79fdf1e",
+          "sha224": "12154d44c97634d61be899349943699f411b9c42f8d60b9f6b54a481",
+          "sha256": "7d421dd48b6f5258b91a3b64d94c6ed1c701c9d22e52f3ad698ee292c726b3f1",
+          "sha384": "36744e1e90b15b0ca4da4f8e2a7f41a92db0c15553d28ac8a177e6dfec2755e02b8f6fc6447f3efb2f497f9b192ffd1a",
+          "sha512": "375f34c8d1ed5ac4b16ea306a25248be5f6d8f91a31d9a9bcdbfbf7536cd77ad14e7194843e51c06ce19c328860f99bf7fc0a93b33072efb9a11b6c81f65769c"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "32",
+          "values": [
+            {
+              "info": "",
+              "name": "RTF",
+              "string": "Format: RTF",
+              "type": "format",
+              "version": ""
+            },
+            {
+              "info": "LF",
+              "name": "Plain text",
+              "string": "Format: Plain text [LF]",
+              "type": "format",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "7d421dd48b6f5258b91a3b64d94c6ed1c701c9d22e52f3ad698ee292c726b3f1",
+      "size": 32
+    },
+    "elf32.bin": {
+      "analysis": {
+        "entropy": 1.5131257371783138,
+        "hashes": {
+          "md4": "d5a64c6b921840067ab851dc08e73a70",
+          "md5": "5958d74be662a4ddabb1e25d56f74823",
+          "sha1": "c841e28690182cd83d008d37c9f9527d85b13a38",
+          "sha224": "75800f6f54c99edd2bd03f34213ee86981dd9c6cefb5d54b248d1e22",
+          "sha256": "68966f83df177b9b66a4c492dbc05949cdfbb39d2ce2334a5bff2665ffc65c58",
+          "sha384": "c655cf11de1203107c085ed3ec9cc5a27aa2b669598db93226e4c3a62829d8962afd43eb0d934afa5bb6928f551cf920",
+          "sha512": "caa24c6f688b30bd1b9ab145856ad25d19eaa953eba291e8e26db820d354f7b228798d7481a9007c94fee8cd5fa4160f8e4a36db69af3465ff92f64abe90a92b"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "ELF32",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "52",
+          "values": [
+            {
+              "info": "",
+              "name": "FASM",
+              "string": "Compiler: FASM (1.X)",
+              "type": "compiler",
+              "version": "1.X"
+            }
+          ]
+        }
+      ],
+      "sha256": "68966f83df177b9b66a4c492dbc05949cdfbb39d2ce2334a5bff2665ffc65c58",
+      "size": 52
+    },
+    "elf64.bin": {
+      "analysis": {
+        "entropy": 1.3235360556164644,
+        "hashes": {
+          "md4": "718a43d515f8ee180bf20566b3fff94e",
+          "md5": "00a5bc229b87a06754c4894626755cfb",
+          "sha1": "5eea63b16efaa01f832608ad8fbd5d9aecc845bf",
+          "sha224": "6bff1006d95c54ae8d406d886dbb7722a0888aa1086c9821a35fbb2f",
+          "sha256": "646031f045991ad3330751d1fcfdadaa825317d92846d6e300a528c0efb26606",
+          "sha384": "1e78d15741322bcb1faf3299547604c9e4d8df5033edb36095dda0e6c080321eaf523283c0b6d803b3ff2d79872af332",
+          "sha512": "2a4ab9d252712f616a5045f96ed8f70adc4a132a34b3220bba74ed5a72db2e2d169486f099988f27afb41255a0fa1090b31628ab9ca4e0282c1ecbe6b2b80792"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "ELF64",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "64",
+          "values": [
+            {
+              "info": "",
+              "name": "FASM",
+              "string": "Compiler: FASM (1.X)",
+              "type": "compiler",
+              "version": "1.X"
+            }
+          ]
+        }
+      ],
+      "sha256": "646031f045991ad3330751d1fcfdadaa825317d92846d6e300a528c0efb26606",
+      "size": 64
+    },
+    "elf_be32.bin": {
+      "analysis": {
+        "entropy": 1.5825419001482526,
+        "hashes": {
+          "md4": "23c3de9d9bc7608aa4535e6cb753ee48",
+          "md5": "70d92b1595b0052465c39104a4595167",
+          "sha1": "cfef8afb436b520a84543ac43b996a41a5852d7d",
+          "sha224": "c156d8b858a40ed8106802062b6f906a698f835c36c8e0ffabc16c11",
+          "sha256": "34bbd8869b77e64c48c66dde5491b7e65a4380521a498d4433bc61f774e47ecd",
+          "sha384": "76076901dbcad6dab92595b9ea070782394ebec6328f6c99bfb1d3422c10a1d0cf36e5c0ca9bf0d524f5212c81ac4ac9",
+          "sha512": "7338989b06bd20150153484cf9d8e6bdf076759fc2ef4f290136d44f771d52b5cb8b6d46441720ef655b6dce4aa3089053ace0b12072056c5887f13fc908a33e"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "ELF32",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "52",
+          "values": [
+            {
+              "info": "",
+              "name": "FASM",
+              "string": "Compiler: FASM (1.X)",
+              "type": "compiler",
+              "version": "1.X"
+            }
+          ]
+        }
+      ],
+      "sha256": "34bbd8869b77e64c48c66dde5491b7e65a4380521a498d4433bc61f774e47ecd",
+      "size": 52
+    },
+    "gif.gif": {
+      "analysis": {
+        "entropy": 2.9302005337813073,
+        "hashes": {
+          "md4": "3993645b6bfbafb3e521805cb2d7aecf",
+          "md5": "ab56defb6519c764045ebf94bc348223",
+          "sha1": "42798c12d18dbeb1dbaf325beab4456169ac6645",
+          "sha224": "2fba7632ddbad16427fca31aca3e0b3cd6e2f76632a33acb369ee462",
+          "sha256": "6c63cc5063ac82d8bbc925f9a31adf3a87f1510c021e0fde51854d60484b5019",
+          "sha384": "11a800a06693bcb6a5fa065f8db82e7d5d6f9e04410aa1fa257d3ac929944f59df2120d9f45bfdaec3a133acfd0d207e",
+          "sha512": "b9ec793e73743ba023021780c055e908c6ec5b02ff22e01473a9b7021fa124355d7cc4d294e5f6135a90ec808a8ad6b15a50d03121deb37105478cfe8379d047"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "35",
+          "values": [
+            {
+              "info": "",
+              "name": "Graphics Interchange Format file (.GIF)",
+              "string": "Image: Graphics Interchange Format file (.GIF) (v1989a)",
+              "type": "image",
+              "version": "v1989a"
+            }
+          ]
+        }
+      ],
+      "sha256": "6c63cc5063ac82d8bbc925f9a31adf3a87f1510c021e0fde51854d60484b5019",
+      "size": 35
+    },
+    "mach32.bin": {
+      "analysis": {
+        "entropy": 1.5131168549735339,
+        "hashes": {
+          "md4": "0785c538296c2065df6e8ee1c1c3ba0d",
+          "md5": "c0d3638e52605a4bb3ca93728419693d",
+          "sha1": "296db740f843653ab1d902c9d054baf8df3b3e00",
+          "sha224": "2b6e8d62c1a4d77cce641b4259a8588436c31cbf27bf9e0866ae96ba",
+          "sha256": "f7a34ea5717d90f469b1ac1b7eccd9abf2b328019b8bfabbcdcd73f1d9f56c57",
+          "sha384": "4a88b6cb890f1c04df490859310ca18be143c2580ceedf1aba42815c9b9a7d91492ab98c6005921850c6e8aaaa8b3cbb",
+          "sha512": "e245f2f09e6eca51775b08898049e4e6005e405c3c3cf876d96ac0205373af98afa8e6e7052213fb6dc19d7a40de91b76958277a1df8dd64ad40e44f3230abf8"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "28",
+          "values": [
+            {
+              "info": "",
+              "name": "Unknown",
+              "string": "Unknown: Unknown",
+              "type": "Unknown",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "f7a34ea5717d90f469b1ac1b7eccd9abf2b328019b8bfabbcdcd73f1d9f56c57",
+      "size": 28
+    },
+    "mach64.bin": {
+      "analysis": {
+        "entropy": 1.498778124459133,
+        "hashes": {
+          "md4": "5bc19aa80451507464c1d7700765a728",
+          "md5": "ef99437e9fd8c16da0851d7df1a1f08b",
+          "sha1": "cf5d96f1763d479ea04852f579c4b45b71e57b54",
+          "sha224": "09310b82889f694a5b7bd5736cff984f4b0983870cb7c8aeafa8c1b1",
+          "sha256": "a38960166f29361ddb4769f006154c2279361a807a04ee9604b9a81f9b3235c0",
+          "sha384": "26f949b922b2d6875d0395edfd407248db43f0731bd3dfa90aac8db0b8bf60d29ddd41ec8dceaf7be393bf1cdd77b1c1",
+          "sha512": "fb975a1e6468009002b82aeb1300b34863bed4bbeae26dc511a14c9b41bbd26bf0e2cba6b7e6015f9ad326bff63f0f0944f4f5eeef51edf73bfc924356a5ca7d"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "32",
+          "values": [
+            {
+              "info": "",
+              "name": "Unknown",
+              "string": "Unknown: Unknown",
+              "type": "Unknown",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "a38960166f29361ddb4769f006154c2279361a807a04ee9604b9a81f9b3235c0",
+      "size": 32
+    },
+    "mach_data32.bin": {
+      "analysis": {
+        "entropy": 0.9131719909855575,
+        "hashes": {
+          "md4": "45a448b444fe4de81ef48bbe92ea84b4",
+          "md5": "69d85996f5678795dadb25a4308189cd",
+          "sha1": "894f69279a2428a263a469e442c0ef8811e028a5",
+          "sha224": "80f311f881a8ab6fb55199a916cd100f25519d3e2508b15254175035",
+          "sha256": "005200222f308b3e2ac3a18266145b422f220eab58b7daf67c37462e4b4e8b4c",
+          "sha384": "6a714542823ec2ded9af196aa1079cb18b4b42017cfb7a2af9df7beae51eb1c0b5bace372228185808526361411cfc0d",
+          "sha512": "8af54e1382ee9dd58372bc0ea734687c8a86284ad030861d7e711f2cc52fe857d1a7cc0f96939f225af8fa4a15a37f5c70bed45268d14f93b8db43f1ebb88af1"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Mach-O32",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "340",
+          "values": [
+            {
+              "info": "",
+              "name": "clang",
+              "string": "Compiler: clang",
+              "type": "compiler",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "005200222f308b3e2ac3a18266145b422f220eab58b7daf67c37462e4b4e8b4c",
+      "size": 340
+    },
+    "mach_data64.bin": {
+      "analysis": {
+        "entropy": 0.9036228591379483,
+        "hashes": {
+          "md4": "0cf4b0ed6711ff9e9f8f6932f1ff5647",
+          "md5": "3518c4c24bba90f4462390dc1cbecb73",
+          "sha1": "2534c41f5a1005102694a5bccf34c1721bfa4d9b",
+          "sha224": "2b5d78eab2352bfc6fa74cd70c77a6026c3616a67d2680bc443f7d5a",
+          "sha256": "6eb4589f28680ef6a0a636e75283ddce9986ca8924662ec0656901c438d8aa80",
+          "sha384": "c5a96f6e8bf8f6df5d08f47ead09500c3ffb290c357757188937438af339b7f81f0436d21948bc8b0df17ceda393d65c",
+          "sha512": "24a0ee816dd285b1dca5f09f74f7e6ad03d07fcf7a3de40ebff4b052269ffb91d4a6702b492577ebab4d034ea50b9c68e394b8cd13b45e3235052585fa65a60f"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Mach-O64",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "360",
+          "values": [
+            {
+              "info": "",
+              "name": "clang",
+              "string": "Compiler: clang",
+              "type": "compiler",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "6eb4589f28680ef6a0a636e75283ddce9986ca8924662ec0656901c438d8aa80",
+      "size": 360
+    },
+    "module.wasm": {
+      "analysis": {
+        "entropy": 2.0,
+        "hashes": {
+          "md4": "a118ca7f2e14107de812640ff05fb215",
+          "md5": "319936f5c0f8203a7759ef58ec667249",
+          "sha1": "c6006650182737e2b09bada7fc0774812b802917",
+          "sha224": "45350156bc7c1e8a7bac567776cc423f2adf6eefc90007c1a256a823",
+          "sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+          "sha384": "a24c87575ec0815919e222fd80c7842d1ed0d484b144f7001e8ac582f3c9afff02a8cf9bb635e781bccd5f71cea6a73f",
+          "sha512": "e20ed12e5a7e3bdee30a3a4f26c2813edb79b8fbead058d15688f104f6039a5a3de349e9cbbdd5d9a68f306d0804914e45124f0dedc0bcbefa7b30dd778aa6c0"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "8",
+          "values": [
+            {
+              "info": "",
+              "name": "WebAssembly (.WASM)",
+              "string": "Format: WebAssembly (.WASM)",
+              "type": "format",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+      "size": 8
+    },
+    "pe32.bin": {
+      "analysis": {
+        "entropy": 0.4624671161538781,
+        "hashes": {
+          "md4": "bb5796d1f8ee0c037591eaa93790b995",
+          "md5": "f330edc42733efeaefd48606f6989a99",
+          "sha1": "e7ee7c3ce5654380de67fb2822a33555ffafadc8",
+          "sha224": "fa2100e44510cdd124f821649eae2ba43d0e8376ea796a867ea02bb6",
+          "sha256": "3875d11c8c261b5737d780e4ffe1d5b3d79d52984ef489786327456dab28d1b3",
+          "sha384": "19f20b94f30cecd087453a5c6e9e194a2628501d03879f90d6e5e8927073092abced267c76e75c1b2554a55eb11e44f8",
+          "sha512": "ad9562423bf6900a984171605fa2578473209688aecac3920fbf56b966ee0a1fb30be14e8d63a010ff5e74c02d97872b8f4b3e46304c79bdc55567fac2f314e7"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "PE32",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "1024",
+          "values": [
+            {
+              "info": "",
+              "name": "Unknown",
+              "string": "Unknown: Unknown",
+              "type": "Unknown",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "3875d11c8c261b5737d780e4ffe1d5b3d79d52984ef489786327456dab28d1b3",
+      "size": 1024
+    },
+    "pe64.bin": {
+      "analysis": {
+        "entropy": 0.4704070921034247,
+        "hashes": {
+          "md4": "5a41ed1f6fa0707c1534765fbebbdbc0",
+          "md5": "0040fcbccda5e35373d35d72da2e5ae1",
+          "sha1": "3f10ad7b869f3e34b5a2680e27e2abe5c4ac4ba0",
+          "sha224": "c7f4dda03b27ddc4b05370220dfc7ebb519d78cafae85e05d94afc83",
+          "sha256": "33e6880b9fdbf70c602ba9f7e09f8198b152700034a8d7160bf267636b7a3636",
+          "sha384": "01dccccc98420d82f66634ef98d6604a2ce0322244cc2a4c2ec0b6b82ef55a7c6d2760d332162ee9c7faeb7b16258fb5",
+          "sha512": "67d7b1d544df7c3d5211060804f0fbab168432afd69219ec3ceb7badb9d7ae9a5cf975175e824ee2e4e29c498df729f67ea34954c0572ac3c2173efb44b12f88"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "PE64",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "1024",
+          "values": [
+            {
+              "info": "",
+              "name": "Unknown",
+              "string": "Unknown: Unknown",
+              "type": "Unknown",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "33e6880b9fdbf70c602ba9f7e09f8198b152700034a8d7160bf267636b7a3636",
+      "size": 1024
+    },
+    "photo.jpg": {
+      "analysis": {
+        "entropy": 7.986958867161056,
+        "hashes": {
+          "md4": "568e0c8b2313126723a2c2599624b475",
+          "md5": "1858182c4af79208e282023f49cf3e7a",
+          "sha1": "4d063d2a2c5e0451bb0309b48495163eb52c380a",
+          "sha224": "d6e51e32e7e8342674601a24327e3fe0e66107242ef2680786025e77",
+          "sha256": "9a0073a049805d17f3ed05de47f3bf2e7089bf531cda94aaec9580c2a4c9cb51",
+          "sha384": "81f2ea819630a6dcaf6c7cb9eb0e9f79497c6c9625b71be145623eec9442f279e2766204e28a080a0a453cfae01cbe1c",
+          "sha512": "47b19e1f05ac664b0b088d767060ec0fcd8b800c5c357ce2521ace1ca5575d3269d7d921b747568fa4b43483260499756d316cdf09c1f38dfd9ecdcae3310803"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "JPEG",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "177775",
+          "values": [
+            {
+              "info": "",
+              "name": "JPEG",
+              "string": "Format: JPEG",
+              "type": "format",
+              "version": ""
+            },
+            {
+              "info": "",
+              "name": "Photoshop",
+              "string": "Tool: Photoshop",
+              "type": "tool",
+              "version": ""
+            },
+            {
+              "info": "",
+              "name": "Adobe",
+              "string": "Tool: Adobe",
+              "type": "tool",
+              "version": ""
+            },
+            {
+              "info": "44f583ed6b65cb8ba915ec5df051616c",
+              "name": "DQT",
+              "string": "Image: DQT [44f583ed6b65cb8ba915ec5df051616c]",
+              "type": "image",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "9a0073a049805d17f3ed05de47f3bf2e7089bf531cda94aaec9580c2a4c9cb51",
+      "size": 177775
+    },
+    "plain_compressed.bin": {
+      "analysis": {
+        "entropy": 4.338513119219866,
+        "hashes": {
+          "md4": "9f45c502afa98f9b4d99a03244dafcbc",
+          "md5": "079b4016571588d0f5b76cc23870f1d6",
+          "sha1": "0a0e95c7efaa81f573f6540a81eb2dc69c77b744",
+          "sha224": "6a88a58aaf6cae7759db0045e8906d886742d88d327ec6429be832d1",
+          "sha256": "c1ce5e8ebe49e0f11169e74d98901a4ba9608b201b4d53713119aba5792dfd6a",
+          "sha384": "3c034e71b2ffdd6c9086417d17edace8b77b5da51bbc7eec8cfeeac323c942717ec34767e2fe9d61a3b1e9010bcfe1ce",
+          "sha512": "02a174057bd054cb151689879592c98307137c24059ef120119a5cc62c62a6a6bf20a9679542eff927e6df7df8bd41a35b6d2975b6df7995978debfa0fb9982e"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "223",
+          "values": [
+            {
+              "info": "ZLIB compression",
+              "name": "ZLIB data",
+              "string": "Data: ZLIB data [ZLIB compression]",
+              "type": "data",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "c1ce5e8ebe49e0f11169e74d98901a4ba9608b201b4d53713119aba5792dfd6a",
+      "size": 223
+    },
+    "png.png": {
+      "analysis": {
+        "entropy": 7.9842104402231,
+        "hashes": {
+          "md4": "a926a8e0e92dd559bbceb07148f6efcf",
+          "md5": "2d3f6394d53a766d854dbc4217d19ce0",
+          "sha1": "3533d552ca0da764272b862e1a4f4c5567043b99",
+          "sha224": "5cc8b4f26340a43ce39ff953f747c8ac8c06cd4779013781f3e81edc",
+          "sha256": "cef3e14b095c5b860210d8453207f0513fb16cc89a01b86a69b685fa7ff7461e",
+          "sha384": "6b3e9dd39c1ab04622ba3b021ba874078fda14c29d1d7a9e5bfcf9b221236b7f5bce5bc199fa262c858ba30e9931d1bf",
+          "sha512": "0448298019ba69a41f137cd34f8f0743005a0039283357795a725bc0f762330a70ef61ff84f0f1d156eddd8bf87982f3971616f1088c6ccb305053836716d1ea"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "PNG",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "26129",
+          "values": [
+            {
+              "info": "789x90, 8 bits, RGBA, pHYs: 7200x7200 meter",
+              "name": "PNG",
+              "string": "Format: PNG [789x90, 8 bits, RGBA, pHYs: 7200x7200 meter]",
+              "type": "format",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "cef3e14b095c5b860210d8453207f0513fb16cc89a01b86a69b685fa7ff7461e",
+      "size": 26129
+    },
+    "sample.xml": {
+      "analysis": {
+        "entropy": 4.7160438650772,
+        "hashes": {
+          "md4": "2e4f7531f4950bb312862a7015fad53e",
+          "md5": "67011f98721c267855cf1e7df27491e8",
+          "sha1": "cdad40c4301a6ec68ed2f7201a6cd34c505cf3b6",
+          "sha224": "1e9eb7f5a6563cae946479e2c25b22321af41fb00edcd103857edd4c",
+          "sha256": "2a5ace6d506f4938a19cdf59df5bcf7d5be9d7a4b9b01e887ca1e100609a8a68",
+          "sha384": "00395c8b2bc3bc8dcfb591b715c2f06360fbc2d1f0d8bdcb8e895a8af81a6c1eb6979ec017c9f730bf2a474bc5ccaf1b",
+          "sha512": "708922f49fbf2317589d14a78def3c2d077c44f7c0c2c8f9045cf5d998171f724ad228f8ba0b214eb4391873f1a44cdf2e80ad9fdc3d0426d66589aa823a7754"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "75",
+          "values": [
+            {
+              "info": "LF",
+              "name": "Plain text",
+              "string": "Format: Plain text [LF]",
+              "type": "format",
+              "version": ""
+            },
+            {
+              "info": "",
+              "name": "XML",
+              "string": "Source: XML (1.0)",
+              "type": "source",
+              "version": "1.0"
+            }
+          ]
+        }
+      ],
+      "sha256": "2a5ace6d506f4938a19cdf59df5bcf7d5be9d7a4b9b01e887ca1e100609a8a68",
+      "size": 75
+    },
+    "text.txt": {
+      "analysis": {
+        "entropy": 4.112342097856778,
+        "hashes": {
+          "md4": "2bd338c38bedc8c1213d734d8782307a",
+          "md5": "2f65265d6ca3ee6d2c02f4642efe955f",
+          "sha1": "9e8ad1f54f8f80749743627a210faae3886dd94a",
+          "sha224": "7684a54df313437c86e82bcf0663e25654a98b51ea9b8c3c74fa1ae8",
+          "sha256": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+          "sha384": "d3684869dff743b82bc1bd827800d4020d3b096afbbc04165fd8eb814dafd01c1f42b724e3e03cacdd8848a0e6bfab42",
+          "sha512": "e0a30c67115426fdcb718fa1c7735ce7384b8555ab7caaf65edbc33db05d744bcf131d29db6049b6e4251e2ceb4f825b262d83423d71bad0d0f35d96b125aa3d"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "212",
+          "values": [
+            {
+              "info": "LF",
+              "name": "Plain text",
+              "string": "Format: Plain text [LF]",
+              "type": "format",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+      "size": 212
+    },
+    "universal.bin": {
+      "analysis": {
+        "entropy": 0.13157797802516563,
+        "hashes": {
+          "md4": "0a1cecc079b2ce33b13092387dea99db",
+          "md5": "745bfedf91c47fb24e3b93a74fcc4021",
+          "sha1": "8a6c5d5c9801f7256412a8ea8cfb18d63cd5ec8f",
+          "sha224": "d7f7a6efe27c19b9578b193652e01874890c9024ad235d2955ae09ad",
+          "sha256": "1d539323bfb3820f71b6b42313e28a7dbc957516547fe2d963212b80dd9a2233",
+          "sha384": "4e2b755cf4d2526c724b94a2b1cc7f447fd28175a3c698d56a0eff2bef8d79d3f91fb096ee32d13eb0a15351279c3b4a",
+          "sha512": "517a83753360e8c56a021df9f3294ddb44498cf345e2a4e31e0c7949c194074cb1ebb01e07bf60cc4585db6e79dbe26cb9feab5cb972682bce8d65b8e4d59cd7"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Mach-O FAT",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "8552",
+          "values": [
+            {
+              "info": "",
+              "name": "lipo",
+              "string": "Converter: lipo",
+              "type": "converter",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "1d539323bfb3820f71b6b42313e28a7dbc957516547fe2d963212b80dd9a2233",
+      "size": 8552
+    },
+    "utf16.txt": {
+      "analysis": {
+        "entropy": 3.089588146072881,
+        "hashes": {
+          "md4": "7724b4a843be41d0b34cc2f30c5e6531",
+          "md5": "2a26d8aa25855db8d77a75ab11e270f5",
+          "sha1": "bddde598d76ea8b98fef6249660b9fbd429a2abc",
+          "sha224": "c30bce128a27991b9280b31039ae3b239d4eec0871865640b1fecbbd",
+          "sha256": "022eda5e15c37a07040acf847facea878dd0042fdb9ada826d28b350c92d818b",
+          "sha384": "8531e3b2ea423e7f7bccc7073369e5dc762628cefd09f89f7a1318833d011d92d42ec1bdcc8c2dd90c82cb2059e0af35",
+          "sha512": "fcdc79d69a923cec4948499bfe4ffc6e4c640f4fe52c9f0df7228d6699d29741433151bbfa570becf108c69cfa7e06b903173d113849267ef23ebcaa10d8f3f4"
+        }
+      },
+      "detects": [
+        {
+          "filetype": "Binary",
+          "info": "",
+          "offset": "0",
+          "parentfilepart": "Header",
+          "size": "426",
+          "values": [
+            {
+              "info": "",
+              "name": "Unknown",
+              "string": "Unknown: Unknown",
+              "type": "Unknown",
+              "version": ""
+            }
+          ]
+        }
+      ],
+      "sha256": "022eda5e15c37a07040acf847facea878dd0042fdb9ada826d28b350c92d818b",
+      "size": 426
+    }
+  },
+  "reference_exe": "b4b4ae5a1ad3d896f31a637858fcde12f7f2c717fc0501a8b27c02564106b2e2",
+  "reference_version": "4.1.0 beta",
+  "reference_zip": "e47d07146ead19d5101e3e9427b4763b96ef9297902bbc11b7e3439dfa97a186"
+}

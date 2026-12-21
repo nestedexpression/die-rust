@@ -1,0 +1,25 @@
+// Detect It Easy: detection rule file
+// Author: BJNFNE <bjnfne@web.de>
+
+// https://github.com/4D4J/Custom-PE-Packer
+meta("packer", "ASmdead");
+
+function detect() {
+    if (PE.is32()) return; // Doesn't support x86
+
+    var lastSection = PE.section[PE.getNumberOfSections() - 1];
+
+    if (lastSection && lastSection.Name === ".stub" && PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "EFBEADDE") && PE.getNumberOfImports() === 0 && PE.getNumberOfResources() === 0) {
+        bDetected = true;
+    }
+
+    if (!bDetected && lastSection && lastSection.FileSize > 0x110 &&
+        PE.getEntryPointOffset() === lastSection.FileOffset + 0x110 &&
+        PE.compare("EFBEADDE00000000", lastSection.FileOffset) &&
+        PE.compare("1FBB31CFFBF0BF5F970F2C38", lastSection.FileOffset + 0x28) &&
+        PE.getNumberOfImports() === 0) {
+        bDetected = true;
+    }
+
+    return result();
+}

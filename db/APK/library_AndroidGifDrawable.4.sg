@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/koral--/android-gif-drawable/blob/dev/android-gif-drawable/src/main/c/CMakeLists.txt
+
+meta("library", "Android GIF Drawable");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libpl_droidsonroids_gif\\.so$");
+
+    return result();
+}

@@ -1,0 +1,122 @@
+// Detect It Easy: detection rule file
+// Author: Levis <levintaeyeon@live.com> http://ltops9.wordpress.com/
+
+// https://github.com/letiemble/confuser
+// https://github.com/yck1509/ConfuserEx
+// https://github.com/mkaring/ConfuserEx
+meta("protector", "Confuser");
+
+function detect() {
+    if (PE.isNetObjectPresent("ConfusedByAttribute")) {
+        var coreVersion = getConfuserWatermark("Confuser.Core ");
+        var exVersion = getConfuserWatermark("ConfuserEx v");
+        var classicVersion = getConfuserWatermark("Confuser v");
+        if (coreVersion || exVersion) {
+            sName = "ConfuserEx";
+            sVersion = coreVersion || exVersion;
+        } else if (classicVersion) {
+            sVersion = classicVersion;
+        }
+        // An unversioned ConfusedByAttribute establishes the family only.
+        bDetected = true;
+    } else if (PE.isNet() && PE.section.length >= 2) {
+        // Preserve the older detector's marker-only ConfuserEx path for
+        // files whose original marker type has been removed or renamed.
+        var offset = PE.findString(PE.section[1].FileOffset, PE.section[1].FileSize, "ConfuserEx v");
+        if (offset !== -1) {
+            sName = "ConfuserEx";
+            sVersion = readConfuserVersion(offset + 12);
+            bDetected = true;
+        }
+    }
+
+    if (PE.getNetAssemblyName().indexOf("вє∂ѕ ρяσтє¢тσя") === 0) {
+        sName = "ConfuserEx";
+        sVersion = "Bed's mod";
+        bDetected = true;
+    } else if (bDetected && PE.isNetObjectPresent("DotNetPatcherPackerAttribute")) {
+        sName = "ConfuserEx";
+        sVersion = "DotNetPatcher mod";
+    } else if (bDetected && sName == "Confuser" && /^1\.9(?:\.|$)/.test(sVersion) && isClassicCompressor()) {
+        sOptions = "Compressor";
+    } else if (bDetected && sName == "ConfuserEx" && /^1\.6(?:\.|$)/.test(sVersion)) {
+        sOptions = confuserExProfile();
+    }
+
+    return result();
+}
+
+function isClassicCompressor() {
+    if (!PE.isNetObjectPresent("CompressShell") || !PE.isNetObjectPresent("LoadModule") ||
+        !PE.isNetObjectPresent("GetManifestResourceStream") || !PE.isNetObjectPresent("ResolveMethod") ||
+        !PE.isNetObjectPresent("RijndaelManaged") || !PE.isNetObjectPresent("CreateDecryptor")) return false;
+    var count = PE.getNumberOfNetMethods();
+    if (count > 0x10000) return false;
+    var main = false, decrypt = false, power = false, initializer = false;
+    for (var i = 1; i <= count; ++i) {
+        var method = PE.getNetMethodInfo(i);
+        if (!method || method.typeName != "CompressShell" || !method.hasBody || !(method.flags & 0x10)) continue;
+        var signature = method.signature.toUpperCase();
+        if (method.name == "Main" && signature == "0001081D0E" && method.hasExceptionHandlers &&
+            method.codeSize >= 0x90 && method.codeSize <= 0x200) {
+            var load = PE.findSignature(method.codeOffset, method.codeSize, "72......70..6F......0A80......04");
+            main = load >= 0 && PE.getNetUserString(PE.readDword(load + 1)) == "___.netmodule";
+        } else if (method.name == "Decrypt" && signature == "00011D051D05" && method.hasExceptionHandlers &&
+            method.codeSize >= 0x100 && method.codeSize <= 0x400) {
+            decrypt = true;
+        } else if (method.name == "modPow" && signature == "00030B0B0B0B" && method.codeSize <= 0x80) {
+            power = true;
+        } else if (method.name == ".cctor" && method.codeSize == 25 &&
+            PE.compare("72......7080......0421................80......042A", method.codeOffset)) {
+            initializer = true;
+        }
+    }
+    return main && decrypt && power && initializer;
+}
+
+function readConfuserVersion(offset) {
+    var text = PE.getString(offset, 0x40), version = String();
+    for (var i = 0; i < text.length; i++) {
+        var c = text.charCodeAt(i);
+        if ((c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) ||
+            (c >= 0x61 && c <= 0x7a) || c === 0x2e || c === 0x2b || c === 0x2d) {
+            version += text.charAt(i);
+        } else {
+            break;
+        }
+    }
+    return version.length && version.charCodeAt(0) >= 0x30 &&
+        version.charCodeAt(0) <= 0x39 ? version : String();
+}
+
+function getConfuserWatermark(prefix) {
+    // The producer stores this serialized attribute argument in #Blob,
+    // rather than in application user strings or a fixed PE section.
+    var offset = PE.findSignatureInBlob_NET("'" + prefix + "'");
+    return offset !== -1 ? readConfuserVersion(offset + prefix.length) : String();
+}
+
+function confuserExProfile() {
+    var compressor = PE.isNetObjectPresent("ResolveSignature") && PE.isNetObjectPresent("GCHandle") &&
+        PE.isNetObjectPresent("Decompress");
+    var constants = PE.isNetObjectPresent("InitializeArray") && PE.isNetObjectPresent("GetString");
+    var count = PE.getNumberOfNetMethods();
+    if ((!compressor && !constants) || count > 0x10000) return "";
+    var decrypt = false, main = false, decode = 0, initializer = false;
+    for (var i = 1; i <= count; ++i) {
+        var method = PE.getNetMethodInfo(i);
+        if (!method || !method.hasBody || !(method.flags & 0x10)) continue;
+        var signature = method.signature.toUpperCase();
+        if (compressor && method.name == "Main" && signature == "0001081D0E") main = true;
+        if (compressor && method.name == "Decrypt" && /^000211(?:[0-9A-F]{2}){1,4}1D0909$/.test(signature) &&
+            PE.isSignaturePresent(method.codeOffset, method.codeSize, "2089C03F14") &&
+            PE.isSignaturePresent(method.codeOffset, method.codeSize, "20FB564D44")) decrypt = true;
+        if (constants && method.owner == 1) {
+            if (method.name == ".cctor") initializer = true;
+            if (/^1001011E000[89]$/.test(signature)) ++decode;
+        }
+    }
+    if (main && decrypt) return "Compressor loader";
+    if (!compressor && initializer && decode == 1) return "Normal string constants";
+    return "";
+}

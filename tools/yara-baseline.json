@@ -1,0 +1,1739 @@
+{
+  "classic_engine": "4.5.2",
+  "fixtures": {
+    "archive.bz2": "cc857b996c2decb06582a45ffe0dc8469f6fce1d78b36dd57fc8c5df2581373f",
+    "archive.gz": "d6461088ff7a0f655172d0d8db63a290fd6dfe06aaa0e5f582f46491e2f64bf6",
+    "archive.tar": "fdb61063adca98eee8bf17bde37488a3ef29e3add7e087c929572be50cf17463",
+    "archive.xz": "80df6a7661bd8ac6b45fcac2fcc2c9c6c4074e97b481a0c64c21369ad87db07f",
+    "archive.zip": "630b9753ab5a8f64349924486128683baa302d3ad6b9ba579b1bc9d9a8c6f178",
+    "audio.wav": "453fb369a4b3cdbc5d44af862e4a69288f03aa39b9e51aa748a22ebebb086fc0",
+    "bitmap.bmp": "9cb9e6b276d18f2cef7607d7f81ba7074b658cd64a93493d78aa7a5a501e1860",
+    "data.json": "ae60ccebc8df3ab8c05a21dfa5e76976a14010aebc675164b6532e9184596633",
+    "digits.txt": "1bd8fd47297046f993e608e398d5905b00a33e163c6b1172dd38887fed05ed6a",
+    "document.pdf": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+    "document.rtf": "7d421dd48b6f5258b91a3b64d94c6ed1c701c9d22e52f3ad698ee292c726b3f1",
+    "elf32.bin": "68966f83df177b9b66a4c492dbc05949cdfbb39d2ce2334a5bff2665ffc65c58",
+    "elf64.bin": "646031f045991ad3330751d1fcfdadaa825317d92846d6e300a528c0efb26606",
+    "elf_be32.bin": "34bbd8869b77e64c48c66dde5491b7e65a4380521a498d4433bc61f774e47ecd",
+    "gif.gif": "6c63cc5063ac82d8bbc925f9a31adf3a87f1510c021e0fde51854d60484b5019",
+    "mach32.bin": "f7a34ea5717d90f469b1ac1b7eccd9abf2b328019b8bfabbcdcd73f1d9f56c57",
+    "mach64.bin": "a38960166f29361ddb4769f006154c2279361a807a04ee9604b9a81f9b3235c0",
+    "mach_data32.bin": "005200222f308b3e2ac3a18266145b422f220eab58b7daf67c37462e4b4e8b4c",
+    "mach_data64.bin": "6eb4589f28680ef6a0a636e75283ddce9986ca8924662ec0656901c438d8aa80",
+    "many.txt": "8f78329c59c3b88a73358e357d150823e61684e30f53d9588f3a060f6a139425",
+    "marker_elf32.bin": "a52a4f792870a94836487046ee7810752d47ae0a9fa36dd30d8b55f56f5652b4",
+    "marker_pe32.bin": "4983f615f245468731416d8c855532d3a28f266db3546b33c977cb58df91c99e",
+    "marker_pe64.bin": "15716985716ee7a8d631cb9914c325f98bf89396ddd561d3d9005360d811b0f4",
+    "mixed.txt": "2c30d418922ea0d9e94311b795088585f223456edefa883448da23971e7c1e6c",
+    "module.wasm": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+    "one.bin": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "pe32.bin": "3875d11c8c261b5737d780e4ffe1d5b3d79d52984ef489786327456dab28d1b3",
+    "pe64.bin": "33e6880b9fdbf70c602ba9f7e09f8198b152700034a8d7160bf267636b7a3636",
+    "photo.jpg": "9a0073a049805d17f3ed05de47f3bf2e7089bf531cda94aaec9580c2a4c9cb51",
+    "plain_compressed.bin": "c1ce5e8ebe49e0f11169e74d98901a4ba9608b201b4d53713119aba5792dfd6a",
+    "png.png": "cef3e14b095c5b860210d8453207f0513fb16cc89a01b86a69b685fa7ff7461e",
+    "sample.xml": "2a5ace6d506f4938a19cdf59df5bcf7d5be9d7a4b9b01e887ca1e100609a8a68",
+    "spectrum.bin": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+    "text.txt": "c84b88d13854cbe8d6a5bad65b9baf37f34efe763883c86eb5bed9e5e630cad9",
+    "text_patterns.txt": "23998573a8874585def24b516582f44c09cd1bf2176fc24e0fa8060a71dee6b3",
+    "two.bin": "4b3a43f592f577fcfcb5b0e1f42bec5182c9edc414e1f667528f56e7cf0be11d",
+    "universal.bin": "1d539323bfb3820f71b6b42313e28a7dbc957516547fe2d963212b80dd9a2233",
+    "utf16.txt": "022eda5e15c37a07040acf847facea878dd0042fdb9ada826d28b350c92d818b",
+    "wide_digits.bin": "790ed50f22c21e149b7686dc85913f97255c989533d879e8192fd7d25ea9dcd3",
+    "wide_hex_128.bin": "557cebd9345657633ba244008c0d9ba5e3cc4da4db3c0e13a1045f9495b4d9e4",
+    "wide_hex_256.bin": "0fe06eea77441e40c4bc065463a363889ca6dee878b6aee9bf758663c3db77a1",
+    "wide_hex_257.bin": "431a6bfa53c254480b5ffc41392bfe4432dab3f3466d1989d6612cfe36cffd3c",
+    "wide_hex_31.bin": "1637e677e8c8e13b23834628fc41754515393dce671e30c930f8381bd223147d",
+    "wide_hex_32.bin": "8a1c2fa5328458b7ac7da1f10af7bf3ca6815f2e8cf62452401871327a23054d",
+    "wide_hex_33.bin": "7e0251ac7dd85af0554330abd8ed3f851ad4f0b433104114fdf2cba273ca4416",
+    "wide_hex_63.bin": "0ae63d11f32a72faeee3fb138ff8b52f45fa1c6021265c8631c52e870ef34b2d",
+    "wide_hex_64.bin": "493b9562446170b9520368753bc94fb145934f9f61afcaf639c5ddd744b014c3",
+    "wide_hex_65.bin": "abe7e9fed67c309aa2cc5d09a7062d208f29943dba8b184dfa32d07e9b5c7145",
+    "wide_patterns.bin": "bd224c8630bfcae69a567d81ed3acaaffb4f4b5c291e8c65b971de6c0b0601e6",
+    "wide_word_0.bin": "ec278a38901287b2771a13739520384d43e4b078f78affe702def108774cce24",
+    "wide_word_1.bin": "cbe683f8d9ff0accdbe86f517457f089c62c7de47b2b7ad9ce794e5b48c8169c",
+    "wide_word_2.bin": "df33a2ad158c63a395a33593a0c3f3b20a5b4490e88805878c8a17db3d3365cb",
+    "wide_word_3.bin": "5a2d8cd24a18fbe7036c910a4f05c5553868f2abaa48b1c0a635272bfc0f412b",
+    "wide_word_4.bin": "88c6347542578912c77d5390bd2e54abde8858d51e18492da0bd474886ab27bb",
+    "wide_word_5.bin": "7e8e93611c2702c56bda4823cace2173de8edee9be7be849afbc638725b6ea82",
+    "zero.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "master_revision": "fee4b3d2be53fae7703ec64831b9102362f840fe",
+  "release_sha256": "e47d07146ead19d5101e3e9427b4763b96ef9297902bbc11b7e3439dfa97a186",
+  "suites": [
+    {
+      "classic_callbacks": 562072,
+      "classic_matches": 62,
+      "classic_patterns": 32,
+      "classic_warnings": 117,
+      "details": {
+        "archive.bz2": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.gz": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.tar": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.xz": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.zip": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audio.wav": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "bitmap.bmp": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "data.json": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "digits.txt": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "classic_sha256": "7353edaebf8965519e679388ee572bc1942200c3ff6544d9ec74f3c0e37f59b9",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "rust_sha256": "7353edaebf8965519e679388ee572bc1942200c3ff6544d9ec74f3c0e37f59b9"
+        },
+        "document.pdf": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document.rtf": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf_be32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "gif.gif": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach_data32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach_data64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "many.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "marker_elf32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "marker_pe32.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "c178927b783d96f5767f0bd24354818217f21d3556625037fc76ec654a702e86",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "c178927b783d96f5767f0bd24354818217f21d3556625037fc76ec654a702e86"
+        },
+        "marker_pe64.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "18ba3092c1a51234f71ff27220d24ce82d673a81c3d209b78d57e3b836ee8db2",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "18ba3092c1a51234f71ff27220d24ce82d673a81c3d209b78d57e3b836ee8db2"
+        },
+        "mixed.txt": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers0",
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "classic_sha256": "2a5c2c6ac1b6d776a14ae0c49a49d1a15272a454de04697ab9d609030f436e46",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers0",
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "rust_sha256": "2a5c2c6ac1b6d776a14ae0c49a49d1a15272a454de04697ab9d609030f436e46"
+        },
+        "module.wasm": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "one.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "pe32.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "bcc64e7d498890e754614caeb04d5b6c31de38e7ae732b9761b2d82ef3f0d2c1",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "bcc64e7d498890e754614caeb04d5b6c31de38e7ae732b9761b2d82ef3f0d2c1"
+        },
+        "pe64.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "1c295b5da53d4d61eae32d49dd3d1d968597b7142617ed38581dbe4ddf10933c",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "1c295b5da53d4d61eae32d49dd3d1d968597b7142617ed38581dbe4ddf10933c"
+        },
+        "photo.jpg": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "classic_sha256": "a8942167b8a7ae164c3e479209857b20847765e343cdac8ab8d4acbfe04490cd",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "rust_sha256": "a8942167b8a7ae164c3e479209857b20847765e343cdac8ab8d4acbfe04490cd"
+        },
+        "plain_compressed.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "png.png": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sample.xml": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spectrum.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "text.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "text_patterns.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "two.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "universal.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "utf16.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_digits.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "classic_sha256": "485019e0a6441d89836822dd8f4b6ee761a767a7bb1256dfd0645e453cea2a1d",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "rust_sha256": "485019e0a6441d89836822dd8f4b6ee761a767a7bb1256dfd0645e453cea2a1d"
+        },
+        "wide_hex_128.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4"
+          ],
+          "classic_sha256": "fa095ebb7f844a45ab1aa729d7354a8d5723f4e9831cac4f97cb262b0d3d1161",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4"
+          ],
+          "rust_sha256": "fa095ebb7f844a45ab1aa729d7354a8d5723f4e9831cac4f97cb262b0d3d1161"
+        },
+        "wide_hex_256.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "classic_sha256": "f7b77dd765e53f2b2bce68db6908ab053c6229dc003063492441b73fa6865382",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "rust_sha256": "f7b77dd765e53f2b2bce68db6908ab053c6229dc003063492441b73fa6865382"
+        },
+        "wide_hex_257.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "classic_sha256": "fd7b7b0d91e4a78c81b3c9f403cfc2fb5d069f530a1cfe069622af0f84cbf2e9",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "rust_sha256": "fd7b7b0d91e4a78c81b3c9f403cfc2fb5d069f530a1cfe069622af0f84cbf2e9"
+        },
+        "wide_hex_31.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_hex_32.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "classic_sha256": "b54a835fe6a8cf7a795ad514538cb5cb4cad3c2ac1bdc641d4ca3458fbb88cca",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "rust_sha256": "b54a835fe6a8cf7a795ad514538cb5cb4cad3c2ac1bdc641d4ca3458fbb88cca"
+        },
+        "wide_hex_33.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "classic_sha256": "2e4c7110b4daebe0e7adc7678561d6b2061e7e74c85a9e9fa54207447215aa13",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "rust_sha256": "2e4c7110b4daebe0e7adc7678561d6b2061e7e74c85a9e9fa54207447215aa13"
+        },
+        "wide_hex_63.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "classic_sha256": "611ebb1ba25f6f313b69c3630e9e748709790fccfd6f1079326652beef929cb4",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "rust_sha256": "611ebb1ba25f6f313b69c3630e9e748709790fccfd6f1079326652beef929cb4"
+        },
+        "wide_hex_64.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "classic_sha256": "84b8027532007ce8b348bc93067c5776c442b2dae1750a8e1549d4e14816a797",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "rust_sha256": "84b8027532007ce8b348bc93067c5776c442b2dae1750a8e1549d4e14816a797"
+        },
+        "wide_hex_65.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "classic_sha256": "dd8bd295c6d0277c99e34ccff5ea980824112712c0f1ead4614427a16a0aec1c",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "rust_sha256": "dd8bd295c6d0277c99e34ccff5ea980824112712c0f1ead4614427a16a0aec1c"
+        },
+        "wide_patterns.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_0.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_1.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_2.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_3.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_4.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_5.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "zero.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "differences": [],
+      "files": {
+        "DiE_BasicHeuristics_by_DosX.yar": "c5d3328834caf26fbc5dc4f2012ddbe2f79d009a980ef3a9dbdef2b0c6321329",
+        "DiE_EnhancedHeuristics_by_DosX.yar": "42dc3d4f36bb96c3954d8555448ee2a544c6063637502a83d3a3e464504e0e8b",
+        "DiE_InterestingThings_by_DosX.yar": "f09ad82c090bf8b675cf06785a16a35c2db9750d95695450a6dee3950cf33002",
+        "crypto_signature.yar": "137585b849e8ebfdc108e7cebd505c8a2ddb257bd8ea3c28f50c1bc89e6f8247",
+        "malware_analisys.yar": "c5a166c1de527105308e4f6d44cb0413deef6f6ea880947eeee87df8634a5ea2",
+        "packer.yar": "588911fc536c730de69a97b2e066aeda8a3c79206f34db368a2507019c60738b",
+        "packer_compiler_signatures.yar": "5bfb0e30c60802c471e7025705aa4901247fdcb3f08722c9ea94e2b51e9bef82",
+        "peid.yar": "092ba6a9ab91b8f5c4e0e2dbefd8e7a3d5b283f7f00b94dc529f21647ae28718"
+      },
+      "outcome": "identical-on-fixtures",
+      "root_count": 8,
+      "rules": 10045,
+      "rust_matches": 62,
+      "rust_patterns": 32,
+      "rust_warnings": 358,
+      "scans": 56,
+      "suite": "master"
+    },
+    {
+      "classic_diagnostics": [
+        "DiE_EnhancedHeuristics_by_DosX.yar:182: unreferenced string \"$np\"",
+        "DiE_EnhancedHeuristics_by_DosX.yar:367: unterminated regular expression",
+        "DiE_EnhancedHeuristics_by_DosX.yar:367: syntax error, unexpected end of file, expecting '}'"
+      ],
+      "differences": [],
+      "files": {
+        "DiE_BasicHeuristics_by_DosX.yar": "13569babb0011cc8e4a1d178ecc37ee55c750e03cd13824961dab136ad8bb1ca",
+        "DiE_EnhancedHeuristics_by_DosX.yar": "5630dcac6074a55b8a743f04db9407237092159768f6da099d977df3741ece1c",
+        "DiE_InterestingThings_by_DosX.yar": "33937658bc7f6fbdaa661c2f639ca5f9752beba7034dc6896d1826668d065727",
+        "DosX_Heuristic.yar": "c0290039b30f50ca428fe0bf78f1147b51e7081c1595c85dbf8252fa62228322",
+        "crypto_signature.yar": "acc343f2727df74cd5cde4dc4f5f5e9dfe0efa8bc38a22040e077b386f3dcb61",
+        "malware_analisys.yar": "4ec402292537c6a582adad4966e95b60434b9165e0e309a8df16f9a94c16ade6",
+        "packer.yar": "a461f85779534a7490d3b70fb9d9dbfb9f64268b9eb0ddb59cd88b9da5c42a7d",
+        "packer_compiler_signatures.yar": "d2feabb3bb531a78613f666f3f0f30b806e6da8b1397749de3225bc18984936e"
+      },
+      "native_diagnostics": [
+        "error[E022]: unused pattern `$np`",
+        "error[E001]: syntax error",
+        "error[E001]: syntax error"
+      ],
+      "outcome": "both-reject-invalid-source",
+      "root_count": 8,
+      "scans": 0,
+      "suite": "release-original"
+    },
+    {
+      "classic_callbacks": 136360,
+      "classic_matches": 62,
+      "classic_patterns": 32,
+      "classic_warnings": 15,
+      "details": {
+        "archive.bz2": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.gz": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.tar": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.xz": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.zip": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audio.wav": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "bitmap.bmp": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "data.json": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "digits.txt": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "classic_sha256": "7353edaebf8965519e679388ee572bc1942200c3ff6544d9ec74f3c0e37f59b9",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "rust_sha256": "7353edaebf8965519e679388ee572bc1942200c3ff6544d9ec74f3c0e37f59b9"
+        },
+        "document.pdf": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document.rtf": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf_be32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "gif.gif": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach_data32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach_data64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "many.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "marker_elf32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "marker_pe32.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "c178927b783d96f5767f0bd24354818217f21d3556625037fc76ec654a702e86",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "c178927b783d96f5767f0bd24354818217f21d3556625037fc76ec654a702e86"
+        },
+        "marker_pe64.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "18ba3092c1a51234f71ff27220d24ce82d673a81c3d209b78d57e3b836ee8db2",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__EntryPointInNonCodeSection",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "18ba3092c1a51234f71ff27220d24ce82d673a81c3d209b78d57e3b836ee8db2"
+        },
+        "mixed.txt": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers0",
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "classic_sha256": "2a5c2c6ac1b6d776a14ae0c49a49d1a15272a454de04697ab9d609030f436e46",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers0",
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "rust_sha256": "2a5c2c6ac1b6d776a14ae0c49a49d1a15272a454de04697ab9d609030f436e46"
+        },
+        "module.wasm": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "one.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "pe32.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "bcc64e7d498890e754614caeb04d5b6c31de38e7ae732b9761b2d82ef3f0d2c1",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE32",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "bcc64e7d498890e754614caeb04d5b6c31de38e7ae732b9761b2d82ef3f0d2c1"
+        },
+        "pe64.bin": {
+          "classic_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "classic_sha256": "1c295b5da53d4d61eae32d49dd3d1d968597b7142617ed38581dbe4ddf10933c",
+          "rust_ids": [
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__ZeroTimestamp",
+            "DiE_EnhancedHeuristics_by_DosX:Anomaly__DOSStubCustom",
+            "packer_compiler_signatures:IsPE64",
+            "packer_compiler_signatures:IsDLL",
+            "packer_compiler_signatures:IsConsole",
+            "packer_compiler_signatures:ImportTableIsBad",
+            "packer_compiler_signatures:HasModified_DOS_Message"
+          ],
+          "rust_sha256": "1c295b5da53d4d61eae32d49dd3d1d968597b7142617ed38581dbe4ddf10933c"
+        },
+        "photo.jpg": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "classic_sha256": "a8942167b8a7ae164c3e479209857b20847765e343cdac8ab8d4acbfe04490cd",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers0"
+          ],
+          "rust_sha256": "a8942167b8a7ae164c3e479209857b20847765e343cdac8ab8d4acbfe04490cd"
+        },
+        "plain_compressed.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "png.png": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sample.xml": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spectrum.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "text.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "text_patterns.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "two.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "universal.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "utf16.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_digits.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "classic_sha256": "485019e0a6441d89836822dd8f4b6ee761a767a7bb1256dfd0645e453cea2a1d",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "rust_sha256": "485019e0a6441d89836822dd8f4b6ee761a767a7bb1256dfd0645e453cea2a1d"
+        },
+        "wide_hex_128.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4"
+          ],
+          "classic_sha256": "fa095ebb7f844a45ab1aa729d7354a8d5723f4e9831cac4f97cb262b0d3d1161",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4"
+          ],
+          "rust_sha256": "fa095ebb7f844a45ab1aa729d7354a8d5723f4e9831cac4f97cb262b0d3d1161"
+        },
+        "wide_hex_256.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "classic_sha256": "f7b77dd765e53f2b2bce68db6908ab053c6229dc003063492441b73fa6865382",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "rust_sha256": "f7b77dd765e53f2b2bce68db6908ab053c6229dc003063492441b73fa6865382"
+        },
+        "wide_hex_257.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "classic_sha256": "fd7b7b0d91e4a78c81b3c9f403cfc2fb5d069f530a1cfe069622af0f84cbf2e9",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3",
+            "crypto_signature:Big_Numbers4",
+            "crypto_signature:Big_Numbers5"
+          ],
+          "rust_sha256": "fd7b7b0d91e4a78c81b3c9f403cfc2fb5d069f530a1cfe069622af0f84cbf2e9"
+        },
+        "wide_hex_31.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_hex_32.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "classic_sha256": "b54a835fe6a8cf7a795ad514538cb5cb4cad3c2ac1bdc641d4ca3458fbb88cca",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "rust_sha256": "b54a835fe6a8cf7a795ad514538cb5cb4cad3c2ac1bdc641d4ca3458fbb88cca"
+        },
+        "wide_hex_33.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "classic_sha256": "2e4c7110b4daebe0e7adc7678561d6b2061e7e74c85a9e9fa54207447215aa13",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1"
+          ],
+          "rust_sha256": "2e4c7110b4daebe0e7adc7678561d6b2061e7e74c85a9e9fa54207447215aa13"
+        },
+        "wide_hex_63.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "classic_sha256": "611ebb1ba25f6f313b69c3630e9e748709790fccfd6f1079326652beef929cb4",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2"
+          ],
+          "rust_sha256": "611ebb1ba25f6f313b69c3630e9e748709790fccfd6f1079326652beef929cb4"
+        },
+        "wide_hex_64.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "classic_sha256": "84b8027532007ce8b348bc93067c5776c442b2dae1750a8e1549d4e14816a797",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "rust_sha256": "84b8027532007ce8b348bc93067c5776c442b2dae1750a8e1549d4e14816a797"
+        },
+        "wide_hex_65.bin": {
+          "classic_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "classic_sha256": "dd8bd295c6d0277c99e34ccff5ea980824112712c0f1ead4614427a16a0aec1c",
+          "rust_ids": [
+            "crypto_signature:Big_Numbers1",
+            "crypto_signature:Big_Numbers2",
+            "crypto_signature:Big_Numbers3"
+          ],
+          "rust_sha256": "dd8bd295c6d0277c99e34ccff5ea980824112712c0f1ead4614427a16a0aec1c"
+        },
+        "wide_patterns.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_0.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_1.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_2.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_3.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_4.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_5.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "zero.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "differences": [],
+      "files": {
+        "DiE_BasicHeuristics_by_DosX.yar": "13569babb0011cc8e4a1d178ecc37ee55c750e03cd13824961dab136ad8bb1ca",
+        "DiE_EnhancedHeuristics_by_DosX.yar": "c5e35a53a3789e3759d8fe369655670c112a77bbefd4cc6d99d44ab3a00be4ef",
+        "DiE_InterestingThings_by_DosX.yar": "33937658bc7f6fbdaa661c2f639ca5f9752beba7034dc6896d1826668d065727",
+        "DosX_Heuristic.yar": "c0290039b30f50ca428fe0bf78f1147b51e7081c1595c85dbf8252fa62228322",
+        "crypto_signature.yar": "acc343f2727df74cd5cde4dc4f5f5e9dfe0efa8bc38a22040e077b386f3dcb61",
+        "malware_analisys.yar": "4ec402292537c6a582adad4966e95b60434b9165e0e309a8df16f9a94c16ade6",
+        "packer.yar": "a461f85779534a7490d3b70fb9d9dbfb9f64268b9eb0ddb59cd88b9da5c42a7d",
+        "packer_compiler_signatures.yar": "d2feabb3bb531a78613f666f3f0f30b806e6da8b1397749de3225bc18984936e"
+      },
+      "outcome": "identical-on-fixtures",
+      "root_count": 8,
+      "rules": 2443,
+      "rust_matches": 62,
+      "rust_patterns": 32,
+      "rust_warnings": 106,
+      "scans": 56,
+      "suite": "release-repaired"
+    },
+    {
+      "classic_callbacks": 1120,
+      "classic_matches": 89,
+      "classic_patterns": 773,
+      "classic_warnings": 5,
+      "details": {
+        "archive.bz2": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.gz": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.tar": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "ed497a44168005f773666ba47b872a2e722744ca08cb93728fa5090a97193d56",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "ed497a44168005f773666ba47b872a2e722744ca08cb93728fa5090a97193d56"
+        },
+        "archive.xz": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "archive.zip": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "cb52cf80fd5061b343fadf0399ed02a074fd53418155e7bbcc89a766dcfc9ef0",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "cb52cf80fd5061b343fadf0399ed02a074fd53418155e7bbcc89a766dcfc9ef0"
+        },
+        "audio.wav": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "9c2d1a8f1ec104abcafd17ed0c1531d1bc12ec7c598962dfa4cd83af003250ce",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "9c2d1a8f1ec104abcafd17ed0c1531d1bc12ec7c598962dfa4cd83af003250ce"
+        },
+        "bitmap.bmp": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "data.json": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "digits.txt": {
+          "classic_ids": [
+            "beta:repeated"
+          ],
+          "classic_sha256": "0146657a8f6e32223a80a6911fc75fb706fa7d16d66066ec54644c5d4e0294ab",
+          "rust_ids": [
+            "beta:repeated"
+          ],
+          "rust_sha256": "0146657a8f6e32223a80a6911fc75fb706fa7d16d66066ec54644c5d4e0294ab"
+        },
+        "document.pdf": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document.rtf": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "elf_be32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "gif.gif": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach_data32.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "mach_data64.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "many.txt": {
+          "classic_ids": [
+            "beta:lengths",
+            "beta:unnamed",
+            "beta:not_listed",
+            "beta:anchored"
+          ],
+          "classic_sha256": "130fc08c00a39e3374c47838ed83a8d21ef39d984d32a36d090cef0377066073",
+          "rust_ids": [
+            "beta:lengths",
+            "beta:unnamed",
+            "beta:not_listed",
+            "beta:anchored"
+          ],
+          "rust_sha256": "130fc08c00a39e3374c47838ed83a8d21ef39d984d32a36d090cef0377066073"
+        },
+        "marker_elf32.bin": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:z_first",
+            "beta:unnamed"
+          ],
+          "classic_sha256": "403c0d38e5f6bcdc011cbeea55ec1b3a312e298ad8ed73ca3d5f181eea58ac17",
+          "rust_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:z_first",
+            "beta:unnamed"
+          ],
+          "rust_sha256": "403c0d38e5f6bcdc011cbeea55ec1b3a312e298ad8ed73ca3d5f181eea58ac17"
+        },
+        "marker_pe32.bin": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:z_first",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "classic_sha256": "bd26d42e14be9700237db0af760c3f250d2c4c247219d16b82c6b4d02aa7738b",
+          "rust_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:z_first",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "rust_sha256": "bd26d42e14be9700237db0af760c3f250d2c4c247219d16b82c6b4d02aa7738b"
+        },
+        "marker_pe64.bin": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:z_first",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "classic_sha256": "ad99502bb7d2e274cf4bfc2a6d8283f461b0fec61d83cf1cb09a89e277aa1dd2",
+          "rust_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:z_first",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "rust_sha256": "ad99502bb7d2e274cf4bfc2a6d8283f461b0fec61d83cf1cb09a89e277aa1dd2"
+        },
+        "mixed.txt": {
+          "classic_ids": [
+            "beta:class_long",
+            "beta:repeated"
+          ],
+          "classic_sha256": "17475cae82f66c7c02d9e1acc50b7e48209fb48a8c5b0606935294284605f9e9",
+          "rust_ids": [
+            "beta:class_long",
+            "beta:repeated"
+          ],
+          "rust_sha256": "17475cae82f66c7c02d9e1acc50b7e48209fb48a8c5b0606935294284605f9e9"
+        },
+        "module.wasm": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "one.bin": {
+          "classic_ids": [
+            "beta:metadata"
+          ],
+          "classic_sha256": "1aa43769baaf34c56eee6051333f4bf54935a05119e55384739ddc3fb6f480a4",
+          "rust_ids": [
+            "beta:metadata"
+          ],
+          "rust_sha256": "1aa43769baaf34c56eee6051333f4bf54935a05119e55384739ddc3fb6f480a4"
+        },
+        "pe32.bin": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "classic_sha256": "207c229cec8de02edf7d670c37b13382b51637aa20cd48144a982c544e5a53fa",
+          "rust_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "rust_sha256": "207c229cec8de02edf7d670c37b13382b51637aa20cd48144a982c544e5a53fa"
+        },
+        "pe64.bin": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "classic_sha256": "d5efcc86d3258b4c0b7562424993163da77cc489b13b41fe3caf0ecccbe5d265",
+          "rust_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:pe_file",
+            "beta:class_mixed",
+            "beta:unnamed"
+          ],
+          "rust_sha256": "d5efcc86d3258b4c0b7562424993163da77cc489b13b41fe3caf0ecccbe5d265"
+        },
+        "photo.jpg": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "cd49b435a78f9755366b1a3597152d651046b9ab615d9e9f237fb73e86c2fb98",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "cd49b435a78f9755366b1a3597152d651046b9ab615d9e9f237fb73e86c2fb98"
+        },
+        "plain_compressed.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "png.png": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "ae25810f14f6da04576481d2ccd06c8b52fe314ee66741dc78023db88046ee21",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "ae25810f14f6da04576481d2ccd06c8b52fe314ee66741dc78023db88046ee21"
+        },
+        "sample.xml": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spectrum.bin": {
+          "classic_ids": [
+            "beta:repeated"
+          ],
+          "classic_sha256": "bfb8c255ff3652c3c4204b83a3bd122fd921fe6fa5b4ed2303aeaac963a7cb76",
+          "rust_ids": [
+            "beta:repeated"
+          ],
+          "rust_sha256": "bfb8c255ff3652c3c4204b83a3bd122fd921fe6fa5b4ed2303aeaac963a7cb76"
+        },
+        "text.txt": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "text_patterns.txt": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:class_mixed",
+            "beta:repeated",
+            "beta:unnamed"
+          ],
+          "classic_sha256": "765f1e3a35ad11f5814a6aac3dcdef22c3d3a57f08a2b1af5e9d9d9de4e82471",
+          "rust_ids": [
+            "Alpha:z_first",
+            "Alpha:a_second",
+            "Alpha:cross_file",
+            "Alpha:positions",
+            "beta:class_mixed",
+            "beta:repeated",
+            "beta:unnamed"
+          ],
+          "rust_sha256": "765f1e3a35ad11f5814a6aac3dcdef22c3d3a57f08a2b1af5e9d9d9de4e82471"
+        },
+        "two.bin": {
+          "classic_ids": [
+            "beta:console_smoke",
+            "beta:tags"
+          ],
+          "classic_sha256": "373f99d71e4f74eb87ab65ea0e98efd065be04849429d22262169de1fc0c71f4",
+          "rust_ids": [
+            "beta:console_smoke",
+            "beta:tags"
+          ],
+          "rust_sha256": "373f99d71e4f74eb87ab65ea0e98efd065be04849429d22262169de1fc0c71f4"
+        },
+        "universal.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "utf16.txt": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "e2ede3ea5870256845113cd7d7b9b600ca48fafac209a94735bdcfd59834b60e",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "e2ede3ea5870256845113cd7d7b9b600ca48fafac209a94735bdcfd59834b60e"
+        },
+        "wide_digits.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "c86b7c156d56fd6a1e89dff81122b4edffd0344ea57a297171c7574cf9c33e24",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "c86b7c156d56fd6a1e89dff81122b4edffd0344ea57a297171c7574cf9c33e24"
+        },
+        "wide_hex_128.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "5615d3fa30f1c0302e63cd86a332a8a76878eb070333c1ee11939003659d3187",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "5615d3fa30f1c0302e63cd86a332a8a76878eb070333c1ee11939003659d3187"
+        },
+        "wide_hex_256.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "054095eb818ab398aa1c03d09c44091648575dfa8a8333ab75e8727031c2cc3a",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "054095eb818ab398aa1c03d09c44091648575dfa8a8333ab75e8727031c2cc3a"
+        },
+        "wide_hex_257.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "a2644acc3024753d61eaff0c12a47bb0242ba19038bc6f0de074897dbf285ce1",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "a2644acc3024753d61eaff0c12a47bb0242ba19038bc6f0de074897dbf285ce1"
+        },
+        "wide_hex_31.bin": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "589d28e1190b6eb4bdaf4cdc91308ffb374ed8fb1a46891995c33543043dffa6",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "589d28e1190b6eb4bdaf4cdc91308ffb374ed8fb1a46891995c33543043dffa6"
+        },
+        "wide_hex_32.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "01f20b833f410446018f404915dd819273ca0ee8409bb7b324bddc78da4da6e4",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "01f20b833f410446018f404915dd819273ca0ee8409bb7b324bddc78da4da6e4"
+        },
+        "wide_hex_33.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "cf0871d73742a7d12592cb177eb93616ff8d0975c7abfbe652021ccd003e4adc",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "cf0871d73742a7d12592cb177eb93616ff8d0975c7abfbe652021ccd003e4adc"
+        },
+        "wide_hex_63.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "7aeb7b0f34948e17fa2966183491e79d9266565b78bf9cf8233f3615ffdd1d24",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "7aeb7b0f34948e17fa2966183491e79d9266565b78bf9cf8233f3615ffdd1d24"
+        },
+        "wide_hex_64.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "31c950452ee5a62bec36b412ecf6d53a26d7969bbdb22309634c0834419275db",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "31c950452ee5a62bec36b412ecf6d53a26d7969bbdb22309634c0834419275db"
+        },
+        "wide_hex_65.bin": {
+          "classic_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "classic_sha256": "19076506a8fd9ba0ff0763dd09fb238f0cdcd5769b42dc7d6428233e8afe11bb",
+          "rust_ids": [
+            "beta:class_mixed",
+            "beta:class_long"
+          ],
+          "rust_sha256": "19076506a8fd9ba0ff0763dd09fb238f0cdcd5769b42dc7d6428233e8afe11bb"
+        },
+        "wide_patterns.bin": {
+          "classic_ids": [
+            "Alpha:z_first",
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "8e060cae6d4b95f46d4f9e5a75e1929376bbc55782a88a2818a68b76998cf4ea",
+          "rust_ids": [
+            "Alpha:z_first",
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "8e060cae6d4b95f46d4f9e5a75e1929376bbc55782a88a2818a68b76998cf4ea"
+        },
+        "wide_word_0.bin": {
+          "classic_ids": [
+            "beta:class_count",
+            "beta:class_dependent",
+            "beta:class_wide"
+          ],
+          "classic_sha256": "52804464794aa5caa1393290e180dfb8f7ae0da6b2a893101dd4e34ee8c6037b",
+          "rust_ids": [
+            "beta:class_count",
+            "beta:class_dependent",
+            "beta:class_wide"
+          ],
+          "rust_sha256": "52804464794aa5caa1393290e180dfb8f7ae0da6b2a893101dd4e34ee8c6037b"
+        },
+        "wide_word_1.bin": {
+          "classic_ids": [
+            "beta:class_wide"
+          ],
+          "classic_sha256": "454b4866a9b0081ef7de0800610c12f7775e181274278117f1edaba0fd3ff19a",
+          "rust_ids": [
+            "beta:class_wide"
+          ],
+          "rust_sha256": "454b4866a9b0081ef7de0800610c12f7775e181274278117f1edaba0fd3ff19a"
+        },
+        "wide_word_2.bin": {
+          "classic_ids": [
+            "beta:class_wide"
+          ],
+          "classic_sha256": "454b4866a9b0081ef7de0800610c12f7775e181274278117f1edaba0fd3ff19a",
+          "rust_ids": [
+            "beta:class_wide"
+          ],
+          "rust_sha256": "454b4866a9b0081ef7de0800610c12f7775e181274278117f1edaba0fd3ff19a"
+        },
+        "wide_word_3.bin": {
+          "classic_ids": [],
+          "classic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rust_ids": [],
+          "rust_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wide_word_4.bin": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "801fdb4a8956c2bfeac5317f5d1ec1083760bfe8a9b55cc2351ac5fef7e52c38",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "801fdb4a8956c2bfeac5317f5d1ec1083760bfe8a9b55cc2351ac5fef7e52c38"
+        },
+        "wide_word_5.bin": {
+          "classic_ids": [
+            "beta:class_mixed"
+          ],
+          "classic_sha256": "8328a0a9df7948745f4061f7e2163c1a79e568d5e92ba9b4bf64a96e346e463a",
+          "rust_ids": [
+            "beta:class_mixed"
+          ],
+          "rust_sha256": "8328a0a9df7948745f4061f7e2163c1a79e568d5e92ba9b4bf64a96e346e463a"
+        },
+        "zero.bin": {
+          "classic_ids": [
+            "beta:empty"
+          ],
+          "classic_sha256": "2462db774b53256bd72006ac3c5efd5517c4d48f5ed2db482b1e57b6249f301d",
+          "rust_ids": [
+            "beta:empty"
+          ],
+          "rust_sha256": "2462db774b53256bd72006ac3c5efd5517c4d48f5ed2db482b1e57b6249f301d"
+        }
+      },
+      "differences": [],
+      "files": {
+        "Alpha.v1.yar": "6428da8e7a8f3eef07c06c1b16f018a3afddf2dd1090348dc75c8f721142b498",
+        "Alpha.v2.yar": "e89c339ee06378e2e31bf56ea654fad545cfe1c573bccbbc455992cf3ba36fb0",
+        "beta.yar": "4e49ed488c75178888b27c5ba931220836cc54b1ac8b1644b770efc9f923b274",
+        "ignored.yara": "516a938bbbb037785a3cadd56d8bdb70677ac77f198dea0826d14def53fe4523",
+        "nested/ignored.yar": "516a938bbbb037785a3cadd56d8bdb70677ac77f198dea0826d14def53fe4523"
+      },
+      "outcome": "identical-on-fixtures",
+      "root_count": 3,
+      "rules": 21,
+      "rust_matches": 89,
+      "rust_patterns": 773,
+      "rust_warnings": 1,
+      "scans": 56,
+      "suite": "probes"
+    }
+  ],
+  "xyara_revision": "4b67cb558ac1e6164ec9a4f4f9efa046f7ce8e0d"
+}

@@ -1,0 +1,65 @@
+Usage: {{EXECUTABLE}} [options] target
+BinaryFacet v4.1.0
+Copyright(C) 2006-2008 Hellsp@wn 2012-2026 hors<horsicq@gmail.com> Web: http://ntinfo.biz
+
+
+Options:
+  -?, -h, --help                             Displays help on commandline
+                                             options.
+  --help-all                                 Displays help including Qt
+                                             specific options.
+  -v, --version                              Displays version information.
+  -r, --recursivescan                        Scan directories recursively
+  -d, --deepscan                             Enable deep scanning for thorough
+                                             analysis
+  -u, --heuristicscan                        Enable heuristic scanning methods
+  -b, --verbose                              Show verbose output with detailed
+                                             information
+  -g, --aggressivecscan                      Enable aggressive scanning mode
+  -a, --alltypes                             Scan all file types
+  --profiling                                Profile signatures during scan
+  -M, --messages                             Display scan messages and warnings
+  -U, --hideunknown                          Hide unknown file types from
+                                             results
+  -e, --entropy                              Display file entropy information
+  -i, --info                                 Display file information
+  -S, --struct <struct>                      Show special file information
+                                             using specified structure (e.g.,
+                                             'Hash' or 'Hash#MD5')
+  -x, --xml                                  Output results in XML format
+  -j, --json                                 Output results in JSON format
+  -c, --csv                                  Output results in CSV format
+  -t, --tsv                                  Output results in TSV format
+  -p, --plaintext                            Output results as plain text
+  --format <layout>                          Output format: text (default),
+                                             json, xml, csv, or tsv.
+  -D, --database <path>                      Set database path
+  --showdatabase                             Show database information
+  -C, --customdatabase <path>                Set custom database path
+  -O, --overlayscan                          Scan file overlay
+  -R, --resourcesscan                        Scan file resources
+  -A, --archivesscan                         Scan file archives
+  -F, --filetype <filetype>                  Force file type (e.g. PE, ELF,
+                                             DEX)
+  -W, --firstwrapperonly                     Stop after the first wrapper
+                                             detection
+  -w, --showstructs                          Display all available special
+                                             structures for the file
+  --nocolor                                  Disable color output
+  --includetags, --include-tags <TAG1;TAG2>  Run signatures matching any
+                                             semicolon-separated tag.
+  --excludetags, --exclude-tags <TAG1;TAG2>  Skip signatures matching any
+                                             semicolon-separated tag.
+  --test <directory>                         Test signatures in specified
+                                             directory
+  --createtest <filename>                    Create test case with filename,
+                                             detect string, and directory
+  --createtar <path>                         Create TAR archive from database
+  --checkupdate                              Check for a database update (exit
+                                             code 1: available)
+  --update                                   Download and install a database
+                                             update
+  -E, --extradatabase <path>                 Removed extra database option
+
+Arguments:
+  target                                     The file or directory to open.

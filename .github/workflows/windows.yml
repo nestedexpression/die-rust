@@ -1,0 +1,21 @@
+name: Windows build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -I -B tools/check_public_source.py
+      - run: python -I -B tools/verify_bench_readme.py .
+      - run: rustup toolchain install 1.100.0 --profile minimal
+      - run: cargo +1.100.0 test --locked --all-features --lib --bins -- --test-threads=1
+      - run: cargo +1.100.0 build --release --locked --features gui --bin binaryfacet-gui
+      - run: cargo +1.100.0 build --release --locked --bin binaryfacet --bin binaryfacet-update
+      - run: python -I -B tools/public_smoke.py target\release\binaryfacet.exe

@@ -1,0 +1,14 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/githubXiaowangzi/NP-Manager
+
+meta("protector", "NP Manager");
+
+function detect() {
+    if (DEX.isDexItemStringPresent("Lnp/dcc/protect/EntryPoint;")) {
+        sOptions = "Dex2C";
+        bDetected = true;
+    }
+
+    return result();
+}

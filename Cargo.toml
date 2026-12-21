@@ -1,0 +1,64 @@
+[package]
+name = "binaryfacet"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Native Rust static file identification and signature scanner"
+
+[features]
+default = []
+gui = ["dep:eframe", "dep:rfd", "dep:cpp_demangle", "dep:rustc-demangle", "iced-x86/gas", "dep:raw-window-handle", "dep:strata-winui", "dep:tree-sitter", "dep:tree-sitter-javascript", "dep:winapi-util", "dep:capstone", "dep:strata-disasm-extra"]
+gui-capture = ["gui"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4.6", features = ["derive"] }
+yara-x = { version = "=1.24.0", default-features = false, features = ["constant-folding", "exact-atoms", "fast-regexp", "generate-proto-code", "native-code-serialization", "pe-module", "console-module", "math-module", "elf-module", "hash-module", "string-module", "time-module"] }
+yara-x-parser = "=1.24.0"
+boa_engine = "=0.20.0"
+boa_gc = "=0.20.0"
+aho-corasick = "1"
+regex = "1"
+memchr = "2"
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "=0.11.0"
+crc32fast = "1"
+flate2 = "1"
+tempfile = "=3.27.0"
+reqwest = { version = "=0.12.28", default-features = false, features = ["blocking", "rustls-tls"] }
+zip = { version = "=9.8.1", default-features = false, features = ["deflate-flate2"] }
+time = { version = "0.3", features = ["formatting", "parsing", "local-offset"] }
+iced-x86 = { version = "=1.22.0", default-features = false, features = ["std", "decoder", "intel"] }
+eframe = { version = "=0.31.1", default-features = false, features = ["glow", "default_fonts", "x11"], optional = true }
+rfd = { version = "=0.15.4", optional = true }
+cpp_demangle = { version = "=0.5.1", optional = true }
+rustc-demangle = { version = "=0.1.28", optional = true }
+tree-sitter = { version = "=0.25.10", optional = true }
+tree-sitter-javascript = { version = "=0.23.1", optional = true }
+capstone = { version = "=0.14.0", optional = true, default-features = false, features = ["std", "full", "arch_x86", "arch_arm", "arch_arm64", "arch_mips", "arch_powerpc", "arch_riscv", "arch_sparc", "arch_m68k", "arch_sysz", "arch_m680x", "arch_mos65xx", "arch_evm", "arch_tms320c64x", "arch_xcore"] }
+strata-disasm-extra = { path = "crates/disasm-extra", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = { version = "=0.6.2", optional = true }
+strata-winui = { path = "crates/winui", optional = true }
+winapi-util = { version = "=0.1.11", optional = true }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "binaryfacet"
+path = "src/main.rs"
+
+[[bin]]
+name = "binaryfacet-gui"
+path = "src/bin/binaryfacet-gui.rs"
+required-features = ["gui"]
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = "debuginfo"

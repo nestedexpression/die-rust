@@ -1,0 +1,36 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+// https://www.win-rar.com
+meta("sfx", "WinRAR");
+
+function detect() {
+    if (PE.isNet()) return; // Doesn't support .NET
+
+    var isPkOverlay = PE.compareOverlay("'PK'");
+
+    if (isPkOverlay || PE.compareOverlay("'Rar!'")) {
+        if (PE.resource["STARTDLG"] && PE.resource["LICENSEDLG"] || PE.resource["INSTALL"] && PE.resource["SETUP"]) {
+            if (isPkOverlay) {
+                sOptions = "ZIP";
+            }
+
+            bDetected = true;
+        }
+    }
+    if (PE.compareEP("e8$$$$$$$$53bb........e8........85c074..33d28a1083fa..75..40eb")) {
+        if (PE.compareOverlay("'Rar!'1a")) {
+            bDetected = true;
+        }
+    }
+
+    // Ported from Nauz File Detector (SpecAbstract modules/nfd_pe.cpp:4295-4302): the manifest names WinRAR,
+    // the overlay is the SFX module's '***messages***' block or a ZIP.
+    if (!bDetected && (PE.compareOverlay("'***messages***'") || PE.compareOverlay("'PK'0304") || PE.compareOverlay("'PK'0506"))) {
+        if (PE.getManifest().indexOf("WinRAR") != -1) {
+            bDetected = true;
+        }
+    }
+
+    return result();
+}

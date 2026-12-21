@@ -1,0 +1,11 @@
+// Detect It Easy: detection rule file
+// Author: hors<horsicq@gmail.com>
+// https://github.com/arthenica/ffmpeg-kit/blob/main/android/README.md
+
+meta("library", "FFmpegKit");
+
+function detect() {
+    bDetected = APK_isRecordExp("^lib/[^/]+/libffmpegkit(_armv7a_neon)?\\.so$");
+
+    return result();
+}

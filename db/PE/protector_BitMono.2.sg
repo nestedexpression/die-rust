@@ -1,0 +1,73 @@
+// Detect It Easy: detection rule file
+
+// https://github.com/bitmono-project/BitMono
+meta("protector", "BitMono");
+
+function detect() {
+    if (!PE.isNet()) return;
+
+    if (hasBitMonoRenamedMembers()) {
+        sOptions = "FullRenamer";
+        bDetected = true;
+    }
+
+    if (PE.isNetObjectPresent("GetTypeFromHandle") &&
+        PE.isNetObjectPresent("ResolveMethod") && PE.isNetObjectPresent("get_MethodHandle") &&
+        PE.isNetObjectPresent("GetFunctionPointer") && isBitMonoCalliPresent()) {
+        sOptions = sOptions.append("CallToCalli");
+        bDetected = true;
+    }
+
+    return result();
+}
+
+function hasBitMonoRenamedMembers() {
+    // The default renamer joins its token list into "<a> <b> <c>.<d>".
+    // Require both a renamed type and a renamed method to reject lookalikes.
+    var count = PE.getNumberOfNetMethods();
+
+    if (count < 1 || count > 0x10000) return false;
+    var renamedType = false,
+        renamedMethod = false;
+
+    for (var i = 1; i <= count; i++) {
+        var method = PE.getNetMethodInfo(i);
+
+        if (method == null) continue;
+        if (!method.nameTruncated && isBitMonoRenamedName(method.name)) renamedMethod = true;
+        if (!method.typeNameTruncated && isBitMonoRenamedName(method.typeName)) renamedType = true;
+        if (renamedType && renamedMethod) return true;
+    }
+
+    return false;
+}
+
+function isBitMonoRenamedName(name) {
+    return /^\S+ \S+ \S+\.\S+$/.test(name);
+}
+
+function isBitMonoCalliPresent() {
+    // Original CallToCalli: module type -> reflection MethodDef lookup ->
+    // RuntimeMethodHandle local -> GetFunctionPointer -> StandAloneSig calli.
+    // Metadata RIDs and local indexes are deliberately not sample-specific.
+    var prefix = "D00100000228......0A6F......0A20......0628......0A6F......0A";
+    var tails = [
+        "..12..28......0A29......11",
+        "13..12..28......0A29......11",
+        "FE0E....FE0D....28......0A29......11"
+    ];
+
+    var count = PE.getNumberOfNetMethods();
+
+    if (count > 0x10000) return false;
+
+    for (var i = 1; i <= count; i++) {
+        var method = PE.getNetMethodInfo(i);
+        if (method == null || !method.hasBody) continue;
+        for (var j = 0; j < tails.length; j++) {
+            if (PE.findSignature(method.codeOffset, method.codeSize, prefix + tails[j]) != -1) return true;
+        }
+    }
+
+    return false;
+}

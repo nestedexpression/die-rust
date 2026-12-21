@@ -1,0 +1,70 @@
+// Detect It Easy: detection rule file
+// Author: hypn0 <hypn0@mail.ru>
+
+// https://installsite.org/pftw/default.htm
+meta("installer", "PackageForTheWeb");
+
+function detect() {
+    if (PE.compareEP("558bec6a..68........68........64a1........50648925........83....5356578965..ff15")) {
+        if (PE.compareOverlay("....0000dcedbd")) {
+            sOptions = "InstallShield";
+            bDetected = true;
+        }
+    }
+
+    // Older PackageForTheWeb 1.x stores the cabinet in a dedicated PE section.
+    var cabinetSection = PE.section["_cabinet"];
+    if (cabinetSection && PE.getVersionStringInfo("FileDescription") == "PackageForTheWeb Stub") {
+        var nSection = cabinetSection.FileOffset;
+        var nSize = cabinetSection.FileSize;
+        var nEmbedded = PE.findSignature(nSection, Math.min(nSize, 0x1000), "'MSCF'00000000");
+        if (nEmbedded != -1 && nEmbedded >= nSection && nEmbedded <= nSection + nSize - 36) {
+            var nEmbeddedSize = PE.readDword(nEmbedded + 8);
+            var nEmbeddedTable = PE.readDword(nEmbedded + 16);
+            if (nEmbeddedSize >= 36 && nEmbeddedSize <= nSection + nSize - nEmbedded &&
+                nEmbeddedTable >= 36 && nEmbeddedTable <= nEmbeddedSize - 17) {
+                bDetected = true;
+                sVersion = PE.getVersionStringInfo("FileVersion");
+                sOptions = "InstallShield, embedded cabinet";
+            }
+        }
+    }
+
+    // Earlier stubs carry a length-prefixed 32 21 24 65 header and an appended cabinet.
+    var nOverlaySize = PE.getOverlaySize();
+    if (nOverlaySize < 44 || !PE.compareOverlay("........32212465") ||
+        PE.getVersionStringInfo("FileDescription") != "PackageForTheWeb Stub") return result();
+
+    var nOverlay = PE.getOverlayOffset();
+    var nPrefix = PE.readDword(nOverlay);
+    if (nPrefix < 4 || nPrefix > nOverlaySize - 40) return result();
+    var nCab = nOverlay + 4 + nPrefix;
+    if (!PE.compare("'MSCF'00000000", nCab)) return result();
+
+    var nCabSize = PE.readDword(nCab + 8);
+    var nTable = PE.readDword(nCab + 16);
+    if (nCabSize < 36 || nCabSize > nOverlaySize - 4 - nPrefix || nTable < 36 || nTable > nCabSize - 17)
+        return result();
+
+    bDetected = true;
+    sVersion = PE.getVersionStringInfo("FileVersion");
+    sOptions = "InstallShield";
+
+    // The NHL workflow handles this patch only. Identify its three cabinet members.
+    if (PE.readWord(nCab + 28) == 3) {
+        var nOffset = nCab + nTable;
+        var nEnd = nCab + nCabSize;
+        var aNames = [];
+        for (var i = 0; i < 3 && nOffset <= nEnd - 17; ++i) {
+            var nName = nOffset + 16;
+            var sFile = PE.getString(nName, Math.min(256, nEnd - nName));
+            if (!sFile || nName + sFile.length >= nEnd || PE.readByte(nName + sFile.length) != 0) break;
+            aNames.push(sFile.replace(/^\\/, "").toLowerCase());
+            nOffset = nName + sFile.length + 1;
+        }
+        if (aNames.indexOf("nhlroster2.exe") != -1 && aNames.indexOf("nhl99000.dbf") != -1 &&
+            aNames.indexOf("nhl99001.dbf") != -1) sOptions = "NHL 99 Roster Update II";
+    }
+
+    return result();
+}
